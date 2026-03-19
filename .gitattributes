@@ -1,0 +1,43 @@
+# Auto detect text files and normalize line endings
+* text=auto
+
+# Ensure these files use LF line endings (Unix-style)
+*.sh text eol=lf
+/mvnw text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.properties text eol=lf
+*.java text eol=lf
+*.js text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.xml text eol=lf
+
+# Ensure these files use CRLF line endings (Windows-style)
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary files that should not be modified
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.jar binary
+*.war binary
+*.class binary
+*.keystore binary
+
+# Special handling for Windows files
+*.sln text eol=crlf
+*.vcxproj text eol=crlf
+*.vcxproj.* text eol=crlf
+
+# Git merge strategy for specific files
+*.sql merge=union
+*.css merge=union
+*.html merge=union
+*.xml merge=union
+*.json merge=union

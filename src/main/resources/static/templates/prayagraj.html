@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prayagraj</title>
+
+    <link href="/libs/bootstrap-5.1.3-dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/libs/v6.13.0-dist/ol.css">
+    <link rel="stylesheet" href="/libs/ol-layerswitcher-master/dist/ol-layerswitcher.css" />
+    <link rel="sylesheet" href="/libs/ol-geocoder/ol-geocoder.css" />
+    <!-- <link rel="stylesheet" href="/libs/ol-popup/ol-popup.css"/> -->
+    <link rel="stylesheet" href="/libs/jquery-ui-1.12.1/jquery-ui.css">
+
+    <script src="/libs/bootstrap-5.1.3-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/libs/jquery.js"></script>
+    <script src="/libs/v6.13.0-dist/ol.js"></script>
+    <script src="/libs/ol-layerswitcher-master/dist/ol-layerswitcher.js"></script>
+    <script src="/libs/ol-geocoder/ol-geocoder.js"></script>
+    <script src="/libs/ol-popup/ol-popup.js"></script>
+    <script src="/libs/jquery-ui-1.12.1/external/jquery/jquery.js"></script>
+    <script src="/libs/jquery-ui-1.12.1/jquery-ui.js"></script>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v9.2.4/ol.css" integrity="sha384-PpyAaiUdY+s8ycCAmYsYkyq9cQgPWrtjtiv4/NzjY5FHo+7R5wdgdpqPAOl+No0J" crossorigin="anonymous">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+			        integrity="sha384-5e2ESR8Ycmos6g3gAKr1Jvwye8sW4U1u/cAKulfVJnkakCcMqhOudbtPnvJ+nbv7" crossorigin="anonymous">
+		<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js" integrity="sha384-d3UHjPdzJkZuk5H3qKYMLRyWLAQBJbby2yr2Q58hXXtAGF8RSNO9jpLDlKKPv5v3" crossorigin="anonymous"></script>
+
+
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" integrity="sha384-OXVF05DQEe311p6ohU11NwlnX08FzMCsyoXzGOaL+83dKAb3qS17yZJxESl8YrJQ" crossorigin="anonymous">
+					
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" integrity="sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw" crossorigin="anonymous"></script>
+					
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" integrity="sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H" crossorigin="anonymous"></script>
+		<!-- 1️⃣ jsPDF CORE (UMD build) -->
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+		<!-- 2️⃣ jsPDF AutoTable plugin -->
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
+
+    <link rel="shortcut icon" type="image/x-icon" class="fabicon" href="../assets/icons/logo_tree.png" />
+
+    <link rel="stylesheet" href="../style/prayagraj.css">
+    <link rel="stylesheet" href="../style/responsive.css">
+</head>
+
+<body>
+    <!---------------------- header section start -------------------------->
+    <div class="header">
+        <i class="fas fa-bars hamburger"></i>
+        <div class="center-content">
+            <img src="../assets/logo/Prayag_logo.jpg" class="logo" alt="" />
+            <h2 class="title">Prayagraj Nagar Nigam</h2>
+            <img src="../assets/logo/images.jpg" class="logo" alt="dp" />
+            <img src="../assets/logo/download.png" class="logo1" alt="dp" />
+
+        </div>
+        <div class="search-container" id="search-bar">  
+            <!-- <i class="search-icon">&#128269;</i>  Unicode for search icon -->
+           <select id="roadNamesDropdown"></select>
+        </div>
+		<button class="back-icon" title="Back">
+										    <i class="fa fa-arrow-circle-left"></i>
+										</button>
+
+
+    </div>
+    <!---------------------- header section end -------------------------->
+
+    <!---------------------- sidebar section start -------------------------->
+    <div class="sidebar">
+        <span><i class="fas fa-times cancel-icon"></i></span>
+
+        <!-- Bootstrap Tabs -->
+        <ul class="nav nav-tabs" id="sidebarTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="amenities-tab" data-bs-toggle="tab" data-bs-target="#amenities"
+                    type="button" role="tab" aria-controls="amenities" aria-selected="true"> Amenities </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="data-tab" data-bs-toggle="tab" data-bs-target="#data" type="button"
+                    role="tab" aria-controls="data" aria-selected="false"> Network </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="utilities-tab" data-bs-toggle="tab" data-bs-target="#utilities"
+                    type="button" role="tab" aria-controls="utilities" aria-selected="false">
+                    Others
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="assets-tab" data-bs-toggle="tab" data-bs-target="#assets" type="button"
+                    role="tab" aria-controls="assets" aria-selected="false">
+                    Road Analysis
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="sidebarTabsContent">
+            <!-- Amenities Tab Content -->
+            <div class="tab-pane fade show active" id="amenities" role="tabpanel" aria-labelledby="amenities-tab">
+                <h2></h2>
+                <form>
+                    <label>
+                        <i class="icon fas fa-university" style="margin-right: 14px;"></i>
+                        <input type="checkbox" id="showBanks" class="main-option" name="option3" />
+                        <span class="text">Banks - 385</span>
+                    </label>
+                    <label>
+                        <i class="icon fas fa-hotel" style="margin-right: 13.8px;"></i>
+                                        <input type="checkbox" id="showHotel" class="main-option" name="option13" />
+                        <span class="text">Hotels - 199</span>
+                    </label>
+                    <label>
+                        <i class="icon fas fa-hospital" ></i>
+                        <input type="checkbox" id="showHospital" class="main-option" name="option4" />
+                        <span class="text">Hospitals - 194</span>
+                    </label>
+                    <label>
+                        <i class="icon fas fa-tree" style="margin-right: 15.5px;"></i>
+                        <input type="checkbox" id="showParks" class="main-option" name="option8" />
+                        <span class="text">Parks - 52</span>
+                    </label>
+                    <label>
+                        <i class="icon fas fa-bus" style="margin-right: 12px;"></i>
+                        <input type="checkbox" id="showBus" class="main-option" name="option11" />
+                        <span class="text">Bus Stops - 01</span>
+                    </label>
+                    <!-- <label>
+                        <i class="icon fas fa-charging-station" style="margin-right: 12px;"></i>
+                        <input type="checkbox" id="showCar" class="main-option" name="option5" />
+                        <span class="text">Electric Substation - 12</span>
+                    </label>  -->
+                
+                    <label>
+                        <i class="icon fas fa-gas-pump" style="margin-right: 12px;"></i>
+                        <input type="checkbox" id="showPetrol" class="main-option" name="option5" />
+                        <span class="text">Petrol Pump - 87</span>
+                    </label>
+                    <label>
+                        <i class="icon fas fa-hockey-puck" style="margin-right: 11px;"></i>
+                        <input type="checkbox" id="showStadium" class="main-option" name="option9" />
+                        <span class="text">Stadium - 14</span>
+                    </label> 
+
+                    <label>
+                        <i class="icon fas fa-hockey-puck" style="margin-right: 11px;"></i>
+                        <input type="checkbox" id="showLandmark" class="main-option" name="option9" />
+                        <span class="text">Landmark - 11</span>
+                    </label>
+                    <label>
+                        <i class="icon fas fa-cross" style="margin-right: 14.5px;"></i>
+                        <input type="checkbox" id="showGraveyard" class="main-option" name="option14" />
+                        <span class="text">Graveyard - 28</span>
+                    </label>
+                   
+                   
+                </form>
+            </div>
+
+            <!-- Network Tab Content -->
+            <div class="tab-pane fade" id="data" role="tabpanel" aria-labelledby="data-tab">
+                <!-- <h2>Network</h2> -->
+                <form>
+                    <label>
+                        <i class="icon fas fa-route"></i>
+                        <input type="checkbox" id="ShowRoads"  class="main-option" name="option1" />
+                        <span class="text">Roads</span>
+                    </label> 
+                    <!-- <label>
+                        <i class="icon fas fa-bacon"></i>
+                        <input type="checkbox" id="ShowDrainage" class="main-option" name="option2" />
+                        <span class="text">Drainage</span>
+                    </label> -->
+                 </form>
+            </div>  
+
+            <!-- Others Tab Content -->
+            <div class="tab-pane fade" id="utilities" role="tabpanel" aria-labelledby="utilities-tab">
+                <!-- <h2>others</h2> -->
+                <form>
+                    <label>
+                        <i class="icon fas fa-book-open"></i>                       <!-- <i class="icon fas fa-school"></i> -->
+                        <input type="checkbox" id="showEducation" class="main-option" name="option2" />
+                        <span class="text">Educational Institutes - 259</span>
+                    </label>
+                    <label>
+                        <i class="fa-sharp fa-solid fa-gopuram" style="color: #050505; margin-right: 16px;" ></i>
+                        <input type="checkbox" id="showReligious" class="main-option" name="option10" />
+                        <span class="text">Religious Places - 335</span>
+                    </label>
+                    <label>
+                        <i class="icon fas fa-envelope" style="margin-right: 14px;"></i>
+                        <input type="checkbox" id="showPostOffice" class="main-option" name="option12" />
+                        <span class="text">Post Offices - 50</span>
+                    </label>
+                    <label>
+                         <i class="icon fas fa-building" style="margin-right: 16px;"></i>
+                        <input type="checkbox" id="showStateGov" class="main-option" name="option1" />
+                        <span class="text">State Government Offices - 79</span>
+                    </label>
+                    <label>
+                        <i class="icon fas fa-building" style="margin-right: 15px;"></i>
+                        <input type="checkbox" id="showCentralGov" class="main-option" name="option1" />
+                        <span class="text"> Central Government Offices- 07</span>
+
+                    </label>
+                  
+                </form>
+            </div>
+
+            <!-- Assets Tab Content -->
+            <div class="tab-pane fade" id="assets" role="tabpanel" aria-labelledby="assets-tab">
+                <!-- <h2>Assets</h2> -->
+                <form>
+                    <!-- <label>
+                        <i class="icon fas fa-building"></i>
+                        <input type="checkbox" id="Slum_Boundary" class="main-option" name="option1" />
+                        <span class="text">Slum Boundary - 41</span>
+
+                    </label>
+                    <label>
+                        <i class="icon fas fa-building"></i>
+                        <input type="checkbox" id="Slum_Road" class="main-option" name="option1" />
+                        <span class="text">Slum Road - 716</span>
+
+                    </label> -->
+                    <label>
+                        <i class="icon fas fa-building"></i>
+                        <input type="checkbox" id="Education_Road"  class="main-option" name="option1" />
+                        <span class="text">Education's Road</span>
+                    </label>
+                    <label>
+                        <i class="icon fas fa-building"></i>
+                        <input type="checkbox" id="Bank_Road"   class="main-option" name="option1" />
+                        <span class="text">Bank's Road</span>
+
+                    </label>
+                    <label>
+                        <i class="icon fas fa-building"></i>
+                        <input type="checkbox" id="Hospital_Road"  class="main-option" name="option1" />
+                        <span class="text">Hospital's Road</span>
+
+                    </label>
+                    <label>
+                        <i class="icon fas fa-building"></i>
+                        <input type="checkbox" id="Park_Road"  class="main-option" name="option1" />
+                        <span class="text">Park's Road</span>
+                    </label>
+                    <label>
+                        <i class="icon fas fa-building"></i>
+                        <input type="checkbox" id="Hotel_Road"  class="main-option" name="option1" />
+                        <span class="text">Hotel's Road</span>
+
+                    </label>
+                 
+                </form>
+            </div>
+        </div>
+    </div>
+    <!---------------------- sidebar section end -------------------------->
+
+    <!---------------------- main-container section start -------------------------->
+    <div class="main-container">
+        <!---------------------- map section start ------------------>
+        <div id="map">
+            <div class="map-icons-left">
+                <button class="map-icon" id="View_point" title="Street View" onclick="street_view()">
+                    <i class="fas fa-street-view"></i></button>
+                        <!-- <h6 class="h6">Street View</h6> -->
+                   
+                <button class="map-icon" title="Data Analysis" onclick="data_analysis()">
+                    <i class="fas fa-chart-simple"></i></a></button>
+                        
+                <button class="map-icon" id="road_btn" title="Zone wise Road" onclick="road_filter()">
+                    <i class="fas fa-road"></i></button>
+                        
+                <button class="map-icon" title="Decision Support System " onclick="re_direct()">
+                    <i class="fa-solid fa-chart-area"></i></button>
+					
+					<button class="map-icon" id="showBoxBtn" title="Road Selection" onclick="showSelectedRoadsLayer1()"><i
+							         class="fa-solid fa-worm"></i></button>
+                      
+                <!-- <button class="map-icon" title="Drain" onclick="drain_filter()"><i class="fa-solid fa-worm"></i></button><h6 class="h6">Drain Filter</h6> -->
+            </div>
+            <div class="map-icons">
+                <button class="map-icon" id="search-icon" title="Search"><i class="fas fa-search"></i></button>
+                        
+                <!-- <button class="map-icon" id="measure-icon" onclick="measure_tab()" title="Measure Tool"><i class="fas fa-ruler"></i></button> -->
+                <!-- <button class="map-icon" id="basemap-icon" title="Toggle Basemap"><i class="fas fa-map"></i></button> -->
+
+                <button class="map-icon" id="table_icon" title="Summary Data" onclick="summary_table()">
+                    <i class="fas fa-table "></i></button>
+
+                <button class="map-icon" id="query_btn" onclick="query_panel1()" title="Query Panel">
+                    <i class="fas fa-window-maximize"></i></button>
+                        
+					<button class="map-icon" id="information-icon" title="Information" onclick="showSelectedRoadsLayer1()"><i
+					            class="fa fa-info"></i></button>
+								
+                <button class="map-icon" id="clear-icon" title="Clear" onclick="delete_layers()"><i
+                                class="fa fa-trash"></i></button>
+                        
+            </div>
+        </div>
+        <!-------------------- map section end -------------------->
+		<div id="iframe-container" style="display:none;">
+			 <button id="close-btn" onclick="closeReport()">Close Report</button>
+		<iframe id="data-iframe" width="100%" height="100%"
+		 src="https://lookerstudio.google.com/embed/reporting/7782797d-8581-4211-87ad-f568a81b0092/page/p_51v983yrrd" frameborder="0" style="border:0"></iframe>
+										
+		 </div>
+        <!---------------------- query panel section start -------------------------->
+        <div id="query_tab" class="query-tab">
+            <span class="tab-cancel-icon"><i class="fas fa-times cancel-icon"></i></span>
+            <nav>
+                <div class="nav nav-tabs" id="nav-tab" role="tablist" style="font-size:11px;">
+                    <button class="nav-link " id="nav-attributes-tab" data-bs-toggle="tab"
+                        data-bs-target="#nav-attributes" type="button" role="tab" aria-controls="nav-attributes"
+                        aria-selected="true" style="font-size:12px;color:white">Select by Attributes</button>
+                    <button class="nav-link" id="nav-draw-tab" data-bs-toggle="tab" data-bs-target="#nav-draw"
+                        type="button" role="tab" aria-controls="nav-draw" aria-selected="false"
+                        style="font-size:12px;color:white">Select by Draw</button>
+                </div>
+            </nav>
+            <div class="tab-content" id="nav-tabContent">
+                <div class="tab-pane fade show active" id="nav-attributes" role="tabpanel"
+                    aria-labelledby="nav-attributes-tab">
+                    
+                    <select id="layer" class="form-select form-select-sm" aria-label=".form-select-sm example">
+                        <option selected>Select Layer</option>
+                    </select>
+                    <br>
+               
+                    <select id="attributes" class="form-select form-select-sm" aria-label=".form-select-sm example">
+                        <option selected>Select Attribute</option>
+                    </select>
+                    <br>
+                
+                    <select id="operator" class="form-select form-select-sm" aria-label=".form-select-sm example">
+                        <option selected>Select Operator</option>
+                    </select>
+                    <br>
+               
+                    <input type="text" class="form-control form-select-sm" id="value" placeholder="Enter Value"
+                        name="value">
+                    <br>
+                    <button id="load-layer" onclick="query()" type="button" style="margin-left:10px;"
+                        class="btn btn-danger btn-sm">Load Layer</button>
+                    <br><br>
+                </div>
+
+                <div class="tab-pane fade" id="nav-draw" role="tabpanel" aria-labelledby="nav-draw-tab">
+                  
+                    <select id="layer1" class="form-select form-select-sm" aria-label=".form-select-sm example">
+                        <option selected>Select Layer</option>
+                    </select>
+                    <br>
+                  
+                    <select id="draw_type" class="form-select form-select-sm" aria-label=".form-select-sm example">
+                        <option value="select">Select Shape</option>
+                        <option value="Square">Square</option>
+                        <option value="Box">Box</option>
+                        <option value="Polygon">Polygon</option>
+                        <option value="Star">Star</option>
+                        <option value="clear">Clear</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div id="table_data" style="font-size:15px;"></div>
+        <!------------------ query panel section end--------------------->
+
+        <!------------------ measure-options section start ----------------->
+        <!-- <div class="measure-options" id="measure-tab">
+            <span class="tab-cancel-icon"><i class="fas fa-times cancel-icon"></i></span>
+            <label for="layer" style="margin-left:15px;">Measure Options</label>
+            <button onclick="startLineString()"><b>Line String</b></button>
+            <button onclick="startPolygon()"><b>Polygon</b></button>
+            <button onclick="clearMeasurement()"><b>Clear Measurement</b></button>
+        </div> -->
+        <!------------------- measure-options section end ----------------->
+
+        <!-------------------- zone wise road filter start -------------------------->
+        <div id="road-filter" class="road-filter">
+            <ul>
+                <label style="margin-left:20px;"><b>Select Roads</b></label>
+                <li><a class="dropdown"> Prayagraj All Roads &raquo;</a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown" id="Condition"
+                                onclick="updateAyodhyaRoadLayer('condition'); updateNavBarWithFunctionName('Prayagraj Road Condition');"> Road Condition &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Good"><a class="dropdown-item"
+                                        onclick="Prayagraj_Condition_cat('condition','Good'); updateNavBarWithFunctionName('Road Condition : Good');"> Good </a></li>
+                                <li id="Moderate"><a class="dropdown-item"
+                                        onclick="Prayagraj_Condition_cat('condition','Moderate'); updateNavBarWithFunctionName('Road Condition : Moderate');"> Moderate </a></li>
+                                <li id="Poor"><a class="dropdown-item"
+                                        onclick="Prayagraj_Condition_cat('condition','Poor'); updateNavBarWithFunctionName('Road Condition : Poor');"> Poor </a></li>
+                                <li id="NA"><a class="dropdown-item"
+                                        onclick="Prayagraj_Condition_cat('condition','NA'); updateNavBarWithFunctionName('Road Condition : Not Define');"> NA </a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="category"
+                                onclick="updateAyodhyaRoadLayer('category'); updateNavBarWithFunctionName('Prayagraj Road category');"> Road category &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="NA"><a class="dropdown-item"
+                                        onclick="Prayagraj_TypeSub_cat('category','NA'); updateNavBarWithFunctionName('Road Category : Not Define');"> NA </a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Material"
+                                onclick="updateAyodhyaRoadLayer('material'); updateNavBarWithFunctionName('Prayagraj Road Material');">Road Material &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Bitumen"><a class="dropdown-item"
+                                        onclick="Prayagraj_Material_cat('material','Bitumen'); updateNavBarWithFunctionName('Road Material :  Bitumen');">Bitumen</a></li>
+                                <li id="BOE"><a class="dropdown-item"
+                                        onclick="Prayagraj_Material_cat('material','BOE'); updateNavBarWithFunctionName('Road Material :  BOE');">BOE</a></li>
+                                <li id="CC"><a class="dropdown-item"
+                                        onclick="Prayagraj_Material_cat('material','CC'); updateNavBarWithFunctionName('Road Material :  CC');">CC</a></li>
+                                <li id="Interlocking"><a class="dropdown-item"
+                                        onclick="Prayagraj_Material_cat('material','Interlocking'); updateNavBarWithFunctionName('Road Material :  Interlocking');">Interlocking</a></li>
+                                <li id="Kachcha"><a class="dropdown-item"
+                                        onclick="Prayagraj_Material_cat('material','Kachcha'); updateNavBarWithFunctionName('Road Material :  Kachcha');">Kachcha</a></li>
+                                <li id="NA"><a class="dropdown-item"
+                                            onclick="Prayagraj_Material_cat('material','NA'); updateNavBarWithFunctionName('Road Material :  Not Define');">NA</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Ownership"
+                                onclick="updateAyodhyaRoadLayer('ownership'); updateNavBarWithFunctionName('Prayagraj Road Ownership');">Road
+                                Ownership &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu ward-list">
+                                <li id="NHAI"><a class="dropdown-item"
+                                        onclick="Prayagraj_Ownership_cat('ownership','NHAI'); updateNavBarWithFunctionName('Road Ownership :  National Highways Authority of India(NHAI)');">NHAI </a></li>
+                                <li id="PNN"><a class="dropdown-item"
+                                        onclick="Prayagraj_Ownership_cat('ownership','PNN'); updateNavBarWithFunctionName('Road Ownership :  Prayagraj Nagar Nigam(PNN)');">Prayagraj Nagar Nigam </a></li>
+                                <li id="Private Road"><a class="dropdown-item"
+                                        onclick="Prayagraj_Ownership_cat('ownership','Private Road'); updateNavBarWithFunctionName('Road Ownership :  Private Road');">Private Road</a></li>
+                                <li id="PWD"><a class="dropdown-item"
+                                        onclick="Prayagraj_Ownership_cat('ownership','PWD'); updateNavBarWithFunctionName('Road Ownership :  PWD');">PWD </a></li>
+                                <li id="Defence"><a class="dropdown-item"
+                                        onclick="Prayagraj_Ownership_cat('ownership','Defence'); updateNavBarWithFunctionName('Road Ownership :  Defence');"> Defence </a></li>
+                                
+                                <li id="Development Authority"><a class="dropdown-item"
+                                        onclick="Prayagraj_Ownership_cat('ownership','Development Authority'); updateNavBarWithFunctionName('Road Ownership :  Development Authority');"> Development Authority </a></li>
+                                <li id="Department Roads"><a class="dropdown-item"
+                                        onclick="Prayagraj_Ownership_cat('ownership','Department Roads'); updateNavBarWithFunctionName('Road Ownership :  Department Roads');"> Department Roads </a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="CUS"
+                                onclick="updateAyodhyaRoadLayer('cus'); updateNavBarWithFunctionName('Prayagraj Road CUS ');"> Road CUS &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu ward-list">
+                                 <li id="PWD"><a class="dropdown-item"
+                                        onclick="Prayagraj_CUS_cat('cus','PWD'); updateNavBarWithFunctionName('Road CUS : PWD');">PWD</a></li>
+                                   <li id="15th_Finance"><a class="dropdown-item"
+                                        onclick="Prayagraj_CUS_cat('cus','15th Finance'); updateNavBarWithFunctionName('Road CUS : 15th Finance');">15th Finance</a></li>
+                                <li id="Nagar_Nigam_Nidhi"><a class="dropdown-item"
+                                        onclick="Prayagraj_CUS_cat('cus','Nagar Nigam Nidhi'); updateNavBarWithFunctionName('Road CUS : Nagar Nigam Nidhi');">Nagar Nigam Nidhi</a></li>
+							    <li id="15th_Finance"><a class="dropdown-item"
+										onclick="Prayagraj_CUS_cat('cus','Nagar Panchayat'); updateNavBarWithFunctionName('Road CUS : Nagar Panchayat');">Nagar Panchayat</a></li>
+								<li id="15th_Finance"><a class="dropdown-item"
+										onclick="Prayagraj_CUS_cat('cus','SFC'); updateNavBarWithFunctionName('Road CUS : SFC');">SFC</a></li>
+								<li id="15th_Finance"><a class="dropdown-item"
+										onclick="Prayagraj_CUS_cat('cus','NA'); updateNavBarWithFunctionName('Road CUS : NA');">NA</a></li>
+								<li id="15th_Finance"><a class="dropdown-item"
+										onclick="Prayagraj_CUS_cat('cus_class','others'); updateNavBarWithFunctionName('Road CUS : others');">others</a></li>
+																																							                             
+								</ul>
+                        </li>
+                    </ul>
+                </li>
+                <li><a class="dropdown" id="Zone1"
+                        onclick="Prayagraj_Zone_no('zone_no','1'); updateNavBarWithFunctionName('Zone 1 Road ');">  Zone 1 &raquo;</a>
+                    <ul class="dropdown-menu">
+                       <li>
+                            <a class="dropdown" id="Ward">Wards &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu ward-list">
+                                <li id="Ward28">
+                                    <a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','28'); updateNavBarWithFunctionName('Ward 28 Road ');"> Ward 28 </a></li>
+                                <li id="Ward44">
+                                    <a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','44'); updateNavBarWithFunctionName('Ward 44 Road ');"> Ward 44</a></li>
+                                <li id="Ward53">
+                                    <a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','53'); updateNavBarWithFunctionName('Ward 53 Road ');"> Ward 53 </a></li>
+                                <li id="Ward54">
+                                    <a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','54'); updateNavBarWithFunctionName('Ward 54 Road ');"> Ward 54 </a></li>
+                                <li id="Ward71">
+                                    <a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','71'); updateNavBarWithFunctionName('Ward 71 Road ');"> Ward 71 </a></li>
+                                <li id="Ward74">
+                                    <a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','74'); updateNavBarWithFunctionName('Ward 74 Road ');"> Ward 74 </a></li>
+                                <li id="Ward82">
+                                    <a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','82'); updateNavBarWithFunctionName('Ward 82 Road ');"> Ward 82  </a></li>
+                                <li id="Ward91">
+                                    <a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','91'); updateNavBarWithFunctionName('Ward 91 Road ');"> Ward 91 </a></li>
+                                <li id="Ward93">
+                                    <a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','93'); updateNavBarWithFunctionName('Ward 93 Road ');"> Ward 93 </a></li>
+                                <li id="Ward96">
+                                    <a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','96'); updateNavBarWithFunctionName('Ward 96 Road ');"> Ward 96 </a></li>
+                                <li id="Ward99">
+                                    <a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','99'); updateNavBarWithFunctionName('Ward 99 Road ');"> Ward 99 </a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="AyodhayaDham_type"
+                                onclick="Prayagraj_TypeSub_cat('zone_no','1'); updateNavBarWithFunctionName('Zone 1 Category wise Road ');">Road Category &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <!-- <li id="Zone1_type_major"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('1','category','Local Street'); updateNavBarWithFunctionName('Zone 1 Road Category : Local Street');">Local Street</a></li>
+                                <li id="Zone1_type_Collector"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('1','category','Collector'); updateNavBarWithFunctionName('Zone 1 Road Category : Collector');">Collector</a></li>
+                                <li id="Zone1_type_Arterial"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('1','category','Arterial'); updateNavBarWithFunctionName('Zone 1 Road Category : Arterial');">Arterial</a></li>
+                                <li id="Zone1_type_Sub Arterial"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('1','category','Subarterial'); updateNavBarWithFunctionName('Zone 1 Road Category : Sub Arterial');">Sub Arterial</a> </li> -->
+                                <li id="Zone1_type_NA"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('1','category','NA'); updateNavBarWithFunctionName('Zone 1 Road Category : NA');">NA</a></li>                          
+                            </ul>
+                        </li>
+                       
+                        <li>
+                            <a class="dropdown" id="CivilLine_condition"
+                                onclick="Prayagraj_Condition_cat('zone_no','1'); updateNavBarWithFunctionName('Zone 1 Condition wise Road ');"> Road Condition &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Zone1_condition_good"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('1','condition','Good'); updateNavBarWithFunctionName('Zone 1 Road Condition : Good');">Good</a></li>
+                                <li id="Zone1_condition_moderate"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('1','condition','Moderate'); updateNavBarWithFunctionName('Zone 1 Road Condition : Moderate');">Moderate</a></li>
+                                <li id="Zone1_condition_poor"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('1','condition','Poor'); updateNavBarWithFunctionName('Zone 1 Road Condition : Poor');">Poor</a></li>
+                                <li id="Zone1_condition_NA"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('1','condition','NA'); updateNavBarWithFunctionName('Zone 1 Road Condition : NA');">NA</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="CivilLine_material"
+                                onclick="Prayagraj_Material_cat('zone_no','1'); updateNavBarWithFunctionName('Zone 1 Material wise Road ');">Road
+                                Material &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="CivilLine_material_bitumen"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('1','material','Bitumen'); updateNavBarWithFunctionName('Zone 1 Road Material : Bitumen');">Bitumen</a></li>
+                                <li id="CivilLine_material_BOE"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('1','material','BOE'); updateNavBarWithFunctionName('Zone 1 Road Material : BOE');">BOE</a></li>
+                                <li id="CivilLine_material_CC"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('1','material','CC'); updateNavBarWithFunctionName('Zone 1 Road Material : CC');">CC</a></li>
+                                <li id="CivilLine_material_interlocking"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('1','material','Interlocking'); updateNavBarWithFunctionName('Zone 1 Road Material : Interlocking');">Interlocking</a></li>
+                                <li id="CivilLine_material_kachcha"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('1','material','Kachcha'); updateNavBarWithFunctionName('Zone 1 Road Material : Kachcha');">Kachcha</a></li>
+                                <li id="CivilLine_material_NA"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('1','material','NA'); updateNavBarWithFunctionName('Zone 1 Road Material : NA');">NA</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="CivilLine_ownership"
+                                onclick="Prayagraj_Ownership_cat('zone_no','1'); updateNavBarWithFunctionName('Zone 1 Ownership wise Road ');">Road Ownership &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                               
+                                <li id="Zone1_ownership_PNN"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('1','ownership','PNN'); updateNavBarWithFunctionName('Zone 1 Road Ownership : Prayagraj Nagar Nigam');">Prayagraj Nagar Nigam </a></li>                      
+                                <li id="Zone1_ownership_PWD"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('1','ownership','PWD'); updateNavBarWithFunctionName('Zone 1 Road Ownership : PWD');">PWD</a></li>
+                                <li id="Zone1_ownership_PrivateRoad"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('1','ownership','Private Road'); updateNavBarWithFunctionName('Zone 1 Road Ownership : Private Road');">Private Road </a></li>
+                               </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="CUS"
+                                onclick="Prayagraj_CUS_cat('zone_no','1'); updateNavBarWithFunctionName('Zone 1 Road CUS');"> Road CUS &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu  ward-list">
+										<li id="PWD"><a class="dropdown-item"
+										                                       onclick="Prayagraj_Zone_CUS('1','cus','PWD'); updateNavBarWithFunctionName('Zone 1 Road CUS : PWD');">PWD</a></li>
+										                                  <li id="15th_Finance"><a class="dropdown-item"
+										                                       onclick="Prayagraj_Zone_CUS('1','cus','15th Finance'); updateNavBarWithFunctionName('Zone 1 Road CUS : 15th Finance');">15th Finance</a></li>
+										                               <li id="Nagar_Nigam_Nidhi"><a class="dropdown-item"
+										                                       onclick="Prayagraj_Zone_CUS('1','cus','Nagar Nigam Nidhi'); updateNavBarWithFunctionName('Zone 1 Road CUS : Nagar Nigam Nidhi');">Nagar Nigam Nidhi</a></li>
+																    <li id="15th_Finance"><a class="dropdown-item"
+																			onclick="Prayagraj_Zone_CUS('1','cus','SFC'); updateNavBarWithFunctionName('Zone 1 Road CUS : SFC');">SFC</a></li>
+																	<li id="15th_Finance"><a class="dropdown-item"
+																			onclick="Prayagraj_Zone_CUS('1','cus','NA'); updateNavBarWithFunctionName('Zone 1 Road CUS : NA');">NA</a></li>
+																	<li id="15th_Finance"><a class="dropdown-item"
+																			onclick="Prayagraj_Zone_CUS('1','cus_class','others'); updateNavBarWithFunctionName('Zone 1 Road CUS : others');">others</a></li>
+																					 </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li><a id="Zone 2" class="dropdown"
+                        onclick="Prayagraj_Zone_no('zone_no','2'); updateNavBarWithFunctionName('Zone 2 Road ');">  Zone 2 &raquo;</a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown" onclick="">Wards &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu ward-list">
+                               <li id="Ward57"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','57'); updateNavBarWithFunctionName('Ward 57 Road ');"> Ward 57 </a></li>
+                                <li id="Ward60"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','60'); updateNavBarWithFunctionName('Ward 60 Road ');"> Ward 60 </a></li>
+                                <li id="Ward76"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','76'); updateNavBarWithFunctionName('Ward 76 Road ');"> Ward 76 </a></li>
+                                <li id="Ward77"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','77'); updateNavBarWithFunctionName('Ward 77 Road ');"> Ward 77 </a></li>
+                                <li id="Ward80"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','80'); updateNavBarWithFunctionName('Ward 80 Road ');"> Ward 80 </a></li>
+                                <li id="Ward83"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','83'); updateNavBarWithFunctionName('Ward 83 Road ');"> Ward 83 </a></li>
+                                <li id="Ward84"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','84'); updateNavBarWithFunctionName('Ward 84 Road ');"> Ward 84 </a></li>
+                                <li id="Ward86"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','86'); updateNavBarWithFunctionName('Ward 86 Road ');"> Ward 86 </a></li>
+                                <li id="Ward87"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','87'); updateNavBarWithFunctionName('Ward 87 Road ');"> Ward 87 </a></li>
+                                <li id="Ward88"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','88'); updateNavBarWithFunctionName('Ward 88 Road ');"> Ward 88 </a></li>
+                                <li id="Ward90"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','90'); updateNavBarWithFunctionName('Ward 90 Road ');"> Ward 90 </a></li>
+                                <li id="Ward92"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','92'); updateNavBarWithFunctionName('Ward 92 Road ');"> Ward 92 </a></li>
+                                <li id="Ward95"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','95'); updateNavBarWithFunctionName('Ward 95 Road ');"> Ward 95 </a></li>
+                                <li id="Ward97"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','97'); updateNavBarWithFunctionName('Ward 97 Road ');"> Ward 97 </a></li>
+                                <li id="Ward98"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','98'); updateNavBarWithFunctionName('Ward 98 Road ');"> Ward 98 </a></li>
+                                <li id="Ward100"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','100'); updateNavBarWithFunctionName('Ward 100 Road ');"> Ward 100 </a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="AyodhayaDham_type"
+                                onclick="Prayagraj_TypeSub_cat('zone_no','2'); updateNavBarWithFunctionName('Zone 2 Category wise Road  ');">Road
+                                Category &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <!-- <li id="Zone2_type_major"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('2','category','Local Street'); updateNavBarWithFunctionName('Zone 2 Road Category : Local Street');">Local
+                                        Street</a></li>
+                                <li id="Zone2_type_Collector"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('2','category','Collector'); updateNavBarWithFunctionName('Zone 2 Road Category : Collector');">Collector</a></li>
+                                <li id="Zone2_type_Arterial"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('2','category','Arterial'); updateNavBarWithFunctionName('Zone 2 Road Category : Arterial');">Arterial</a></li>
+                                <li id="Zone2_type_Sub Arterial"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('2','category','Subarterial'); updateNavBarWithFunctionName('Zone 2 Road Category : Sub Arterial');">Sub Arterial</a></li> -->
+                                <li id="Zone2_type_NA"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('2','category','NA'); updateNavBarWithFunctionName('Zone 2 Road Category : NA');">NA</a></li>
+                            </ul>
+                        </li>
+                       
+                        <li>
+                            <a class="dropdown" id="Zone2_condition"
+                                onclick="Prayagraj_Condition_cat('zone_no','2'); updateNavBarWithFunctionName('Zone 2 Condition wise Road ');">
+                                Road Condition &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Zone2_condition_good"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('2','condition','Good'); updateNavBarWithFunctionName('Zone 2 Road Condition : Good ');">Good</a></li>
+                                <li id="Zone2_condition_moderate"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('2','condition','Moderate'); updateNavBarWithFunctionName('Zone 2 Road Condition : Moderate ');">Moderate</a></li>
+                                <li id="Zone2_condition_poor"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('2','condition','Poor'); updateNavBarWithFunctionName('Zone 2 Road Condition : Poor ');">Poor</a></li>
+                                <li id="Zone2_condition_NA"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('2','condition','NA'); updateNavBarWithFunctionName('Zone 2 Road Condition : NA ');">NA</a></li>                          
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone2_material"
+                                onclick="Prayagraj_Material_cat('zone_no','2'); updateNavBarWithFunctionName('Zone 2 Material wise Road ');">Road
+                                Material &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Zone2_material_bitumen"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('2','material','Bitumen'); updateNavBarWithFunctionName('Zone 2 Road Material : Bitumen');">Bitumen</a></li>
+                                <li id="Zone2_material_BOE"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('2','material','BOE'); updateNavBarWithFunctionName('Zone 2 Road Material : BOE');">BOE</a></li>
+                                <li id="Zone2_material_CC"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('2','material','CC'); updateNavBarWithFunctionName('Zone 2 Road Material : CC');">CC</a></li>
+                                <li id="Zone2_material_interlocking"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('2','material','Interlocking'); updateNavBarWithFunctionName('Zone 2 Road Material : Interlocking');">Interlocking</a></li>
+                                <li id="Zone2_material_kachcha"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('2','material','Kachcha'); updateNavBarWithFunctionName('Zone 2 Road Material : Kachcha');">Kachcha</a></li>
+                                <li id="Zone2_material_kachcha"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('2','material','NA'); updateNavBarWithFunctionName('Zone 2 Road Material : NA');">NA</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone2_ownership"
+                                onclick="Prayagraj_Ownership_cat('zone_no','2'); updateNavBarWithFunctionName('GovindNagar Ownership wise Road ');">Road Ownership &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Zone2_ownership_PNN"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('2','ownership','PNN'); updateNavBarWithFunctionName('Zone 2 Road Ownership : Prayagraj Nagar Nigam');">Prayagraj Nagar Nigam </a></li>                              
+                                <li id="Zone2_ownership_PrivateRoad"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('2','ownership','Private Road'); updateNavBarWithFunctionName('Zone 2 Road Ownership : Private Road');">Private Road</a></li>
+                                <li id="Zone2_ownership_PWD"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('2','ownership','PWD'); updateNavBarWithFunctionName('Zone 2 Road Ownership : PWD');">PWD </a></li>
+										</ul>       
+                        </li>
+                        <li>
+                            <a class="dropdown" id="CUS"
+                                onclick="Prayagraj_Zone_CUS('1','zone_no','2'); updateNavBarWithFunctionName('Zone 2 Road CUS');">Road CUS &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu  ward-list">
+                                 	<li id="PWD"><a class="dropdown-item"
+																						                                       onclick="Prayagraj_Zone_CUS('2','cus','PWD'); updateNavBarWithFunctionName('Zone 2 Road CUS : PWD');">PWD</a></li>
+																						                                  <li id="15th_Finance"><a class="dropdown-item"
+																						                                       onclick="Prayagraj_Zone_CUS('2','cus','15th Finance'); updateNavBarWithFunctionName('Zone 2 Road CUS : 15th Finance');">15th Finance</a></li>
+																						                               <li id="Nagar_Nigam_Nidhi"><a class="dropdown-item"
+																						                                       onclick="Prayagraj_Zone_CUS('2','cus','Nagar Nigam Nidhi'); updateNavBarWithFunctionName('Zone 2 Road CUS : Nagar Nigam Nidhi');">Nagar Nigam Nidhi</a></li>
+																												    <li id="15th_Finance"><a class="dropdown-item"
+																															onclick="Prayagraj_Zone_CUS('2','cus','SFC'); updateNavBarWithFunctionName('Zone 2 Road CUS : SFC');">SFC</a></li>
+																													<li id="15th_Finance"><a class="dropdown-item"
+																															onclick="Prayagraj_Zone_CUS('2','cus','NA'); updateNavBarWithFunctionName('Zone 2 Road CUS : NA');">NA</a></li>
+																													<li id="15th_Finance"><a class="dropdown-item"
+																															onclick="Prayagraj_Zone_CUS('2','cus_class','others'); updateNavBarWithFunctionName('Zone 2 Road CUS : others');">others</a></li>
+																																	 </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li><a id="Zone 3" class="dropdown"
+                        onclick="Prayagraj_Zone_no('zone_no','3'); updateNavBarWithFunctionName('Zone 3 Road ');">  Zone 3 &raquo;</a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown" onclick="">Wards &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu  ward-list">
+                               <li id="Ward7"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','7'); updateNavBarWithFunctionName('Ward 7 Road ');"> Ward 7 </a></li>
+                                <li id="Ward12"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','12'); updateNavBarWithFunctionName('Ward 12 Road ');"> Ward 12 </a></li>
+                                <li id="Ward21"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','21'); updateNavBarWithFunctionName('Ward 21 Road ');"> Ward 21 </a></li>
+                                <li id="Ward23"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','23'); updateNavBarWithFunctionName('Ward 23 Road ');"> Ward 23 </a></li>
+                                <li id="Ward24"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','24'); updateNavBarWithFunctionName('Ward 24 Road ');"> Ward 24 </a></li>
+                                <li id="Ward26"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','26'); updateNavBarWithFunctionName('Ward 26 Road ');"> Ward 26 </a></li>
+                                <li id="Ward27"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','27'); updateNavBarWithFunctionName('Ward 27 Road ');"> Ward 27 </a></li>
+                                <li id="Ward34"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','34'); updateNavBarWithFunctionName('Ward 34 Road ');"> Ward 34 </a></li>
+                                <li id="Ward41"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','41'); updateNavBarWithFunctionName('Ward 41 Road ');"> Ward 41 </a></li>
+                                <li id="Ward42"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','42'); updateNavBarWithFunctionName('Ward 42 Road ');"> Ward 42 </a></li>
+                                <li id="Ward55"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','55'); updateNavBarWithFunctionName('Ward 55 Road ');"> Ward 55 </a></li>
+                                <li id="Ward58"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','58'); updateNavBarWithFunctionName('Ward 58 Road ');"> Ward 58 </a></li>
+                                <li id="Ward61"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','61'); updateNavBarWithFunctionName('Ward 61 Road ');"> Ward 61 </a></li>
+                                <li id="Ward63"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','63'); updateNavBarWithFunctionName('Ward 63 Road ');"> Ward 63 </a></li>
+                                <li id="Ward64"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','64'); updateNavBarWithFunctionName('Ward 64 Road ');"> Ward 64 </a></li>
+                                <li id="Ward68"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','68'); updateNavBarWithFunctionName('Ward 68 Road ');"> Ward 68 </a></li>
+                                <li id="Ward72"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','72'); updateNavBarWithFunctionName('Ward 72 Road ');"> Ward 72 </a></li>
+                                <li id="Ward78"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','78'); updateNavBarWithFunctionName('Ward 78 Road ');"> Ward 78 </a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="AyodhayaDham_type"
+                                onclick="Prayagraj_TypeSub_cat('zone_no','3'); updateNavBarWithFunctionName('Zone 3 Category wise Road  ');">Road Category &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <!-- <li id="Zone3_type_major"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('3','category','Local Street'); updateNavBarWithFunctionName('Zone 3 Road Category : Local Street');">Local  Street</a></li>
+                                <li id="Zone3_type_Collector"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('3','category','Collector'); updateNavBarWithFunctionName('Zone 3 Road Category : Collector');">Collector</a></li>
+                                <li id="Zone3_type_Arterial"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('3','category','Arterial'); updateNavBarWithFunctionName('Zone 3 Road Category : Arterial');">Arterial</a></li>
+                                <li id="Zone3_type_Sub Arterial"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('3','category','Subarterial'); updateNavBarWithFunctionName('Zone 3 Road Category : Sub Arterial');">Sub Arterial</a></li> -->
+                                <li id="Zone3_type_NA"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('3','category','NA'); updateNavBarWithFunctionName('Zone 3 Road Category : NA');">NA</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone3_condition"
+                                onclick="Prayagraj_Condition_cat('zone_no','3'); updateNavBarWithFunctionName('Zone 3 Condition wise Road ');"> Road Condition &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Zone3_condition_good"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('3','condition','Good'); updateNavBarWithFunctionName('Zone 3 Road Condition : Good ');">Good</a></li>
+                                <li id="Zone3_condition_moderate"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('3','condition','Moderate'); updateNavBarWithFunctionName('Zone 3 Road Condition : Moderate ');">Moderate</a></li>
+                                <li id="Zone3_condition_poor"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('3','condition','Poor'); updateNavBarWithFunctionName('Zone 3 Road Condition : Poor ');">Poor</a></li>
+                                <li id="Zone3_condition_NA"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('3','condition','NA'); updateNavBarWithFunctionName('Zone 3 Road Condition : NA ');">NA</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone3_material"
+                                onclick="Prayagraj_Material_cat('zone_no','3'); updateNavBarWithFunctionName('Zone 3 Material wise Road ');">Road Material &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Zone3_material_bitumen"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('3','material','Bitumen'); updateNavBarWithFunctionName('Zone 3 Road Material : Bitumen ');">Bitumen</a></li>
+                                <li id="Zone3_material_BOE"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('3','material','BOE'); updateNavBarWithFunctionName('Zone 3 Road Material :BOE ');">BOE</a></li>
+                                <li id="Zone3_material_CC"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('3','material','CC'); updateNavBarWithFunctionName('Zone 3 Road Material :CC ');">CC</a></li>
+                                <li id="Zone3_material_interlocking"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('3','material','Interlocking'); updateNavBarWithFunctionName('Zone 3 Road Material :Interlocking ');">Interlocking</a></li>
+                                <li id="Zone3_material_kachcha"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('3','material','Kachcha'); updateNavBarWithFunctionName('Zone 3 Road Material :Kachcha ');">Kachcha</a></li>
+                                <li id="Zone3_material_NA"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('3','material','NA'); updateNavBarWithFunctionName('Zone 3 Road Material :NA ');">NA</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone3_ownership"
+                                onclick="Prayagraj_Ownership_cat('zone_no','3'); updateNavBarWithFunctionName('Zone 3 Ownership wise Road ');">Road Ownership &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu  ward-list">
+                                <li id="Zone3_ownership_Defence"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('3','ownership','Defence'); updateNavBarWithFunctionName('Zone 3 Road Ownership : Defence');">Defence</a></li>
+                                <li id="Zone3_ownership_PNN"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('3','ownership','PNN'); updateNavBarWithFunctionName('Zone 3 Road Ownership : Prayagraj Nagar Nigam');">Prayagraj Nagar Nigam</a></li>
+										                   
+										 <li id="Zone3_ownership_PrivateRoad"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('3','ownership','Private Road'); updateNavBarWithFunctionName('Zone 3 Road Ownership : Private Road');">Private Road</a></li>
+                                <li id="Zone3_ownership_PWD"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('3','ownership','PWD'); updateNavBarWithFunctionName('Zone 3 Road Ownership : PWD');">PWD</a></li>
+                                <li id="Zone3_ownership_DepartmentalRoad"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('3','ownership','Development Authority'); updateNavBarWithFunctionName('Zone 3 Road Ownership : Development Authority');">  Development Authority </a></li>
+                                <li id="Zone3_ownership_InstitutionalRoad"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('3','ownership','Department Roads'); updateNavBarWithFunctionName('Zone 3 Road Ownership : Department Roads');"> Department Roads </a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="CUS"
+                                onclick="Prayagraj_CUS_cat('zone_no','3'); updateNavBarWithFunctionName('Zone 3 Zone CUS');">
+                                Road CUS &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu  ward-list">
+								<li id="PWD"><a class="dropdown-item"
+																														                                       onclick="Prayagraj_Zone_CUS('3','cus','PWD'); updateNavBarWithFunctionName('Zone 3 Road CUS : PWD');">PWD</a></li>
+																														                                  <li id="15th_Finance"><a class="dropdown-item"
+																														                                       onclick="Prayagraj_Zone_CUS('3','cus','15th Finance'); updateNavBarWithFunctionName('Zone 3 Road CUS : 15th Finance');">15th Finance</a></li>
+																														                               <li id="Nagar_Nigam_Nidhi"><a class="dropdown-item"
+																														                                       onclick="Prayagraj_Zone_CUS('3','cus','Nagar Nigam Nidhi'); updateNavBarWithFunctionName('Zone 3 Road CUS : Nagar Nigam Nidhi');">Nagar Nigam Nidhi</a></li>
+																																				    <li id="15th_Finance"><a class="dropdown-item"
+																																							onclick="Prayagraj_Zone_CUS('3','cus','Nagar Panchayat'); updateNavBarWithFunctionName('Zone 3 Road CUS : Nagar Panchayat');">Nagar Panchayat</a></li>
+																																					<li id="15th_Finance"><a class="dropdown-item"
+																																							onclick="Prayagraj_Zone_CUS('3','cus','SFC'); updateNavBarWithFunctionName('Zone 3 Road CUS : SFC');">SFC</a></li>
+																																					<li id="15th_Finance"><a class="dropdown-item"
+																																							onclick="Prayagraj_Zone_CUS('3','cus','NA'); updateNavBarWithFunctionName('Zone 3 Road CUS : NA');">NA</a></li>
+																																					<li id="15th_Finance"><a class="dropdown-item"
+																																							onclick="Prayagraj_Zone_CUS('3','cus_class','others'); updateNavBarWithFunctionName('Zone 3 Road CUS : others');">others</a></li>
+																																									  </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li><a id="Zone4" class="dropdown"
+                        onclick="Prayagraj_Zone_no('zone_no','4'); updateNavBarWithFunctionName('Zone 4 Road ');"> Zone 4 &raquo;</a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown" onclick="">Wards &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu  ward-list">
+                               <li id="Ward13"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','13'); updateNavBarWithFunctionName('Ward 13 Road ');"> Ward 13 </a></li>
+                                <li id="Ward30"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','30'); updateNavBarWithFunctionName('Ward 30 Road ');"> Ward 30 </a></li>
+                                <li id="Ward32"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','32'); updateNavBarWithFunctionName('Ward 32 Road ');"> Ward 32 </a></li>
+                                <li id="Ward36"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','36'); updateNavBarWithFunctionName('Ward 36 Road ');"> Ward 36 </a></li>
+                                <li id="Ward38"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','38'); updateNavBarWithFunctionName('Ward 38 Road ');"> Ward 38 </a></li>
+                                <li id="Ward43"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','43'); updateNavBarWithFunctionName('Ward 43 Road ');"> Ward 43 </a></li>
+                                <li id="Ward46"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','46'); updateNavBarWithFunctionName('Ward 46 Road ');"> Ward 46 </a></li>
+                                <li id="Ward48"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','48'); updateNavBarWithFunctionName('Ward 48 Road ');"> Ward 48 </a></li>
+                                <li id="Ward62"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','62'); updateNavBarWithFunctionName('Ward 62 Road ');"> Ward 62 </a></li>
+                                <li id="Ward65"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','65'); updateNavBarWithFunctionName('Ward 65 Road ');"> Ward 65 </a></li>
+                                <li id="Ward69"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','69'); updateNavBarWithFunctionName('Ward 69 Road ');"> Ward 69 </a></li>
+                                <li id="Ward73"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','73'); updateNavBarWithFunctionName('Ward 73 Road ');"> Ward 73 </a></li>
+                                <li id="Ward89"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','89'); updateNavBarWithFunctionName('Ward 89 Road ');"> Ward 89 </a></li>
+                                <li id="Ward94"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','94'); updateNavBarWithFunctionName('Ward 94 Road ');"> Ward 94 </a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="AyodhayaDham_type"
+                                onclick="Prayagraj_TypeSub_cat('zone_no','4'); updateNavBarWithFunctionName('Zone 4 Category wise Road  ');">Road Category &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <!-- <li id="Zone4_type_major"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('4','category','Local Street'); updateNavBarWithFunctionName('Zone 4 Road Category : Local Street');">Local Street</a></li>
+                                <li id="Zone4_type_Collector"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('4','category','Collector'); updateNavBarWithFunctionName('Zone 4 Road Category : Collector');">Collector</a></li>
+                                <li id="Zone4_type_Arterial"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('4','category','Arterial'); updateNavBarWithFunctionName('Zone 4 Road Category : Arterial');">Arterial</a></li>
+                                <li id="Zone4_type_Sub Arterial"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('4','category','Subarterial'); updateNavBarWithFunctionName('Zone 4 Road Category : Sub Arterial');">Sub Arterial</a></li> -->
+                                <li id="Zone4_type_NA"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('4','category','NA'); updateNavBarWithFunctionName('Zone 4 Road Category : NA');">NA</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone4_condition"
+                                onclick="Prayagraj_Condition_cat('zone_no','4'); updateNavBarWithFunctionName('Zone 4 Condition wise Road ');"> Road Condition &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Zone4_condition_good"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('4','condition','Good'); updateNavBarWithFunctionName('Zone 4 Road Condition : Good ');">Good</a></li>
+                                <li id="Zone4_condition_moderate"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('4','condition','Moderate'); updateNavBarWithFunctionName('Zone 4 Road Condition : Moderate ');">Moderate</a></li>
+                                <li id="Zone4_condition_poor"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('4','condition','Poor'); updateNavBarWithFunctionName('Zone 4 Road Condition : Poor ');">Poor</a></li>
+                                <li id="Zone4_condition_NA"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('4','condition','NA'); updateNavBarWithFunctionName('Zone 4 Road Condition : NA ');">NA</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone4_material"
+                                onclick="Prayagraj_Material_cat('zone_no','4'); updateNavBarWithFunctionName('Zone 4 Material wise Road ');">Road Material &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Zone4_material_bitumen"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('4','material','Bitumen'); updateNavBarWithFunctionName('Zone 4 Road Material : Bitumen ');">Bitumen</a></li>
+                                <li id="Zone4_material_BOE"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('4','material','BOE'); updateNavBarWithFunctionName('Zone 4 Road Material :BOE ');">BOE</a></li>
+                                <li id="Zone4_material_CC"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('4','material','CC'); updateNavBarWithFunctionName('Zone 4 Road Material :CC ');">CC</a></li>
+                                <li id="Zone4_material_interlocking"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('4','material','Interlocking'); updateNavBarWithFunctionName('Zone 4 Road Material :Interlocking ');">Interlocking</a></li>
+                                <li id="Zone4_material_kachcha"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('4','material','Kachcha'); updateNavBarWithFunctionName('Zone 4 Road Material :Kachcha ');">Kachcha</a></li>
+                                <li id="Zone4_material_NA"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('4','material','NA'); updateNavBarWithFunctionName('Zone 4 Road Material :NA ');">NA</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone4_ownership"
+                                onclick="Prayagraj_Ownership_cat('zone_no','4'); updateNavBarWithFunctionName('Zone 4 Ownership wise Road ');">Road Ownership &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu  ward-list">
+                              <li id="Zone4_ownership_PNN"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('4','ownership','PNN'); updateNavBarWithFunctionName('Zone 4 Road Ownership : Prayagraj Nagar Nigam');">PrayagrajNagar Nigam</a></li>
+                                <li id="Zone4_ownership_PrivateRoad"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('4','ownership','Private Road'); updateNavBarWithFunctionName('Zone 4 Road Ownership : Private Road');">PrivateRoad</a></li>
+                                <li id="Zone4_ownership_PWD"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('4','ownership','PWD'); updateNavBarWithFunctionName('Zone 4 Road Ownership : PWD');">PWD</a></li>
+                                 <li id="Zone4_ownership_Defence"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('4','ownership','Defence'); updateNavBarWithFunctionName('Zone 4 Road Ownership : Defence');"> Defence </a></li>
+                                 <li id="Zone4_ownership_InstitutionalRoad"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('4','ownership','Department Roads'); updateNavBarWithFunctionName('Zone 4 Road Ownership : Department Roads');"> Department Roads </a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="CUS"
+                                onclick="Prayagraj_CUS_cat('zone_no','4'); updateNavBarWithFunctionName('Zone 4 Road CUS');"> Road CUS &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu  ward-list">
+								<li id="PWD"><a class="dropdown-item"
+																																						                                       onclick="Prayagraj_Zone_CUS('4','cus','PWD'); updateNavBarWithFunctionName('Zone 4 Road CUS : PWD');">PWD</a></li>
+																																						                                  <li id="15th_Finance"><a class="dropdown-item"
+																																						                                       onclick="Prayagraj_Zone_CUS('4','cus','15th Finance'); updateNavBarWithFunctionName('Zone 4 Road CUS : 15th Finance');">15th Finance</a></li>
+																																						                               <li id="Nagar_Nigam_Nidhi"><a class="dropdown-item"
+																																						                                       onclick="Prayagraj_Zone_CUS('4','cus','Nagar Nigam Nidhi'); updateNavBarWithFunctionName('Zone 4 Road CUS : Nagar Nigam Nidhi');">Nagar Nigam Nidhi</a></li>
+																																												  <li id="15th_Finance"><a class="dropdown-item"
+																																															onclick="Prayagraj_Zone_CUS('4','cus','SFC'); updateNavBarWithFunctionName('Zone 4 Road CUS : SFC');">SFC</a></li>
+																																													<li id="15th_Finance"><a class="dropdown-item"
+																																															onclick="Prayagraj_Zone_CUS('4','cus','NA'); updateNavBarWithFunctionName('Zone 4 Road CUS : NA');">NA</a></li>
+																																													<li id="15th_Finance"><a class="dropdown-item"
+																																															onclick="Prayagraj_Zone_CUS('4','cus_class','others'); updateNavBarWithFunctionName('Zone 4 Road CUS : others');">others</a></li>
+																																																	     </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li><a id="Zone5" class="dropdown"
+                        onclick="Prayagraj_Zone_no('zone_no','5'); updateNavBarWithFunctionName('Zone 5  Road ');"> Zone 5 &raquo;</a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown" onclick="">Wards &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu  ward-list">
+
+                               <li id="Ward1"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','1'); updateNavBarWithFunctionName('Ward 1 Road ');"> Ward 1 </a></li>
+                                <li id="Ward4"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','4'); updateNavBarWithFunctionName('Ward 4 Road ');"> Ward 4 </a></li>
+                                <li id="Ward8"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','8'); updateNavBarWithFunctionName('Ward 8 Road ');"> Ward 8 </a></li>
+                                <li id="Ward17"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','17'); updateNavBarWithFunctionName('Ward 17 Road ');"> Ward 17 </a></li>
+                                <li id="Ward20"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','20'); updateNavBarWithFunctionName('Ward 20 Road ');"> Ward 20 </a></li>
+                                <li id="Ward22"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','22'); updateNavBarWithFunctionName('Ward 22 Road ');"> Ward 22 </a></li>
+                                <li id="Ward29"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','29'); updateNavBarWithFunctionName('Ward 29 Road ');"> Ward 29 </a></li>
+                                <li id="Ward31"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','31'); updateNavBarWithFunctionName('Ward 31 Road ');"> Ward 31 </a></li>
+                                <li id="Ward33"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','33'); updateNavBarWithFunctionName('Ward 33 Road ');"> Ward 33 </a></li>
+                                <li id="Ward40"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','40'); updateNavBarWithFunctionName('Ward 40 Road ');"> Ward 40 </a></li>
+                                <li id="Ward47"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','47'); updateNavBarWithFunctionName('Ward 47 Road ');"> Ward 47 </a></li>
+                                <li id="Ward66"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','66'); updateNavBarWithFunctionName('Ward 66 Road ');"> Ward 66 </a></li>
+                                <li id="Ward67"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','67'); updateNavBarWithFunctionName('Ward 67 Road ');"> Ward 67 </a></li>
+                                <li id="Ward70"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','70'); updateNavBarWithFunctionName('Ward 70 Road ');"> Ward 70 </a></li>
+                                <li id="Ward81"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','81'); updateNavBarWithFunctionName('Ward 81 Road ');"> Ward 81 </a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="AyodhayaDham_type"
+                                onclick="Prayagraj_TypeSub_cat('zone_no','5'); updateNavBarWithFunctionName('Zone 5 Category wise Road  ');">Road Category &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <!-- <li id="Zone5_type_major"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('5','category','Local Street'); updateNavBarWithFunctionName('Zone 5 Road Category : Local Street');">Local
+                                        Street</a></li>
+                                <li id="Zone5_type_Collector"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('5','category','Collector'); updateNavBarWithFunctionName('Zone 5 Road Category : Collector');">Collector</a></li>
+                                <li id="Zone5_type_Arterial"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('5','category','Arterial'); updateNavBarWithFunctionName('Zone 5 Road Category : Arterial');">Arterial</a></li>
+                                <li id="Zone5_type_Sub Arterial"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('5','category','Subarterial'); updateNavBarWithFunctionName('Zone 5 Road Category : Sub Arterial');">Sub Arterial</a></li> -->
+                                <li id="Zone5_type_NA"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('5','category','NA'); updateNavBarWithFunctionName('Zone 5 Road Category : NA');">NA</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone5_condition"
+                                onclick="Prayagraj_Condition_cat('zone_no','5'); updateNavBarWithFunctionName('Zone 5 Condition wise Road ');"> Road Condition &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Zone5_condition_good"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('5','condition','Good'); updateNavBarWithFunctionName('Zone 5 Road Condition : Good ');">Good</a></li>
+                                <li id="Zone5_condition_moderate"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('5','condition','Moderate'); updateNavBarWithFunctionName('Zone 5 Road Condition : Moderate ');">Moderate</a></li>
+                                <li id="Zone5_condition_poor"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('5','condition','Poor'); updateNavBarWithFunctionName('Zone 5 Road Condition : Poor ');">Poor</a></li>
+                                <li id="Zone5_condition_NA"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('5','condition','NA'); updateNavBarWithFunctionName('Zone 5 Road Condition : NA ');">NA</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone5_material"
+                                onclick="Prayagraj_Material_cat('zone_no','5'); updateNavBarWithFunctionName('Zone 5 Material wise Road');">Road Material &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Zone5_material_bitumen"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('5','material','Bitumen'); updateNavBarWithFunctionName('Zone 5 Road Material : Bitumen ');">Bitumen</a></li>
+                                <li id="Zone5_material_BOE"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('5','material','BOE'); updateNavBarWithFunctionName('Zone 5 Road Material :BOE ');">BOE</a></li>
+                                <li id="Zone5_material_CC"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('5','material','CC'); updateNavBarWithFunctionName('Zone 5 Road Material :CC ');">CC</a></li>
+                                <li id="Zone5_material_interlocking"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('5','material','Interlocking'); updateNavBarWithFunctionName('Zone 5 Road Material :Interlocking ');">Interlocking</a></li>
+                                <li id="Zone5_material_kachcha"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('5','material','Kachcha'); updateNavBarWithFunctionName('Zone 5 Road Material :Kachcha ');">Kachcha</a></li>
+                                <li id="Zone5_material_NA"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('5','material','NA'); updateNavBarWithFunctionName('Zone 5 Road Material :NA ');">NA</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone5_ownership"
+                                onclick="Prayagraj_Ownership_cat('zone_no','5'); updateNavBarWithFunctionName('Zone 5 Ownership wise Road ');">Road
+                                Ownership &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">  
+                                <li id="Zone5_ownership_NNA"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('5','ownership','PNN'); updateNavBarWithFunctionName('Zone 5 Road Ownership : Prayagraj Nagar Nigam');">Prayagraj Nagar Nigam </a></li>
+                                <li id="Zone5_ownership_PrivateRoad"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('5','ownership','Private Road'); updateNavBarWithFunctionName('Zone 5 Road Ownership : Private Road');">Private  Road</a></li>
+                                <li id="Zone5_ownership_PWD"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('5','ownership','PWD'); updateNavBarWithFunctionName('Zone 5 Road Ownership : PWD');">PWD</a></li>
+                                   <li id="Zone5_ownership_NHAI"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('5','ownership','NHAI'); updateNavBarWithFunctionName('Zone 5 Road Ownership : NHAI');"> NHAI </a></li>
+                                </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="CUS"
+                                onclick="Prayagraj_CUS_cat('zone_no','5'); updateNavBarWithFunctionName('Zone5 Road CUS');">Road CUS &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu  ward-list">
+								<li id="PWD"><a class="dropdown-item"
+																                        onclick="Prayagraj_Zone_CUS('5','cus','PWD'); updateNavBarWithFunctionName('Zone 5 Road CUS : PWD');">PWD</a></li>
+																                   <li id="15th_Finance"><a class="dropdown-item"
+																                        onclick="Prayagraj_Zone_CUS('5','cus','15th Finance'); updateNavBarWithFunctionName('Zone 5 Road CUS : 15th Finance');">15th Finance</a></li>
+																                <li id="Nagar_Nigam_Nidhi"><a class="dropdown-item"
+																                        onclick="Prayagraj_Zone_CUS('5','cus','Nagar Nigam Nidhi'); updateNavBarWithFunctionName('Zone 5 Road CUS : Nagar Nigam Nidhi');">Nagar Nigam Nidhi</a></li>
+																																    <li id="15th_Finance"><a class="dropdown-item"
+																																			onclick="Prayagraj_Zone_CUS('5','cus','Nagar Panchayat'); updateNavBarWithFunctionName('Zone 5 Road CUS : Nagar Panchayat');">Nagar Panchayat</a></li>
+																																	<li id="15th_Finance"><a class="dropdown-item"
+																																			onclick="Prayagraj_Zone_CUS('5','cus','SFC'); updateNavBarWithFunctionName('Zone 5 Road CUS : SFC');">SFC</a></li>
+																																	<li id="15th_Finance"><a class="dropdown-item"
+																																			onclick="Prayagraj_Zone_CUS('5','cus','NA'); updateNavBarWithFunctionName('Zone 5 Road CUS : NA');">NA</a></li>
+																																	<li id="15th_Finance"><a class="dropdown-item"
+																																			onclick="Prayagraj_Zone_CUS('5','cus_class','others'); updateNavBarWithFunctionName('Zone 5 Road CUS : others');">others</a></li>
+																																																									</ul>
+                        </li>
+                    </ul>
+                </li>
+                <li><a id="Zone6" class="dropdown"
+                        onclick="Prayagraj_Zone_no('zone_no','6'); updateNavBarWithFunctionName('Zone 6 Road ');">  Zone 6 &raquo;</a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown" onclick="">Wards &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu  ward-list">
+                                <li id="Ward2"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','2'); updateNavBarWithFunctionName('Ward 2 Road ');"> Ward 2 </a></li>
+                                <li id="Ward3"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','3'); updateNavBarWithFunctionName('Ward 3 Road ');"> Ward 3 </a></li>
+                                <li id="Ward5"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','5'); updateNavBarWithFunctionName('Ward 5 Road ');"> Ward 5 </a></li>
+                                <li id="Ward15"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','15'); updateNavBarWithFunctionName('Ward 15 Road ');"> Ward 15 </a></li>
+                                <li id="Ward18"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','18'); updateNavBarWithFunctionName('Ward 18 Road ');"> Ward 18 </a></li>
+                                <li id="Ward35"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','35'); updateNavBarWithFunctionName('Ward 35 Road ');"> Ward 35 </a></li>
+                                <li id="Ward49"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','49'); updateNavBarWithFunctionName('Ward 49 Road ');"> Ward 49 </a></li>
+                                <li id="Ward51"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','51'); updateNavBarWithFunctionName('Ward 51 Road ');"> Ward 51 </a></li>
+                                <li id="Ward59"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','59'); updateNavBarWithFunctionName('Ward 59 Road ');"> Ward 59 </a></li>
+                                <li id="Ward79"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','79'); updateNavBarWithFunctionName('Ward 79 Road ');"> Ward 79 </a></li>
+                            </ul>
+                        </li>
+                         <li>
+                            <a class="dropdown" id="AyodhayaDham_type"
+                                onclick="Prayagraj_TypeSub_cat('zone_no','6'); updateNavBarWithFunctionName('Zone 6 Category wise Road  ');">Road
+                                Category &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <!-- <li id="Zone6_type_major"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('6','category','Local Street'); updateNavBarWithFunctionName('Zone 6 Road Category : Local Street');">Local Street</a></li>
+                                <li id="Zone6_type_Collector"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('6','category','Collector'); updateNavBarWithFunctionName('Zone 6 Road Category : Collector');">Collector</a></li>
+                                <li id="Zone6_type_Arterial"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('6','category','Arterial'); updateNavBarWithFunctionName('Zone 6 Road Category : Arterial');">Arterial</a></li>
+                                <li id="Zone6_type_Sub Arterial"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('6','category','Subarterial'); updateNavBarWithFunctionName('Zone 6 Road Category : Sub Arterial');">Sub Arterial</a></li> -->
+                                <li id="Zone6_type_NA"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('6','category','NA'); updateNavBarWithFunctionName('Zone 6 Road Category : NA');">NA</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone6_condition"
+                                onclick="Prayagraj_Condition_cat('zone_no','6'); updateNavBarWithFunctionName('Zone 6 Condition wise Road ');"> Road Condition &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Zone6_condition_good"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('6','condition','Good'); updateNavBarWithFunctionName('Zone 6 Road Condition : Good ');">Good</a></li>
+                                <li id="Zone6_condition_moderate"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('6','condition','Moderate'); updateNavBarWithFunctionName('Zone 6 Road Condition : Moderate ');">Moderate</a></li>
+                                <li id="Zone6_condition_poor"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('6','condition','Poor'); updateNavBarWithFunctionName('Zone 6 Road Condition : Poor ');">Poor</a></li>
+                                <li id="Zone6_condition_NA"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('6','condition','NA'); updateNavBarWithFunctionName('Zone 6 Road Condition : NA ');">NA</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone6_material"
+                                onclick="Prayagraj_Material_cat('zone_no','6'); updateNavBarWithFunctionName('Zone 6 Material wise Road ');">Road Material &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Zone6_material_bitumen"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('6','material','Bitumen'); updateNavBarWithFunctionName('Zone 6 Road Material : Bitumen ');">Bitumen</a></li>
+                                <li id="Zone6_material_BOE"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('6','material','BOE'); updateNavBarWithFunctionName('Zone 6 Road Material :BOE ');">BOE</a></li>
+                                <li id="Zone6_material_CC"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('6','material','CC'); updateNavBarWithFunctionName('Zone 6 Road Material :CC ');">CC</a></li>
+                                <li id="Zone6_material_interlocking"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('6','material','Interlocking'); updateNavBarWithFunctionName('Zone 6 Road Material :Interlocking ');">Interlocking</a></li>
+                                <li id="Zone6_material_kachcha"><a class="dropdown-item"   
+                                         onclick="Prayagraj_Zone_Material('6','material','Kachcha'); updateNavBarWithFunctionName('Zone 6 Road Material :Kachcha ');">Kachcha</a></li>
+                                <li id="Zone6_material_NA"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('6','material','NA'); updateNavBarWithFunctionName('Zone 6 Road Material : NA ');">NA</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone6_ownership"
+                                onclick="Prayagraj_Ownership_cat('zone_no','6'); updateNavBarWithFunctionName('Zone 6 Ownership wise Road ');">Road Ownership &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu"> 
+                                <li id="Zone6_ownership_PNN"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('6','ownership','PNN'); updateNavBarWithFunctionName('Zone 6 Road Ownership : Prayagraj Nagar Nigam');">Prayagraj Nagar Nigam</a></li>
+                                <li id="Zone6_ownership_PWD"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('6','ownership','PWD'); updateNavBarWithFunctionName('Zone 6 Road Ownership : PWD');">PWD</a></li>
+										<li id="Zone6_ownership_Defence"><a class="dropdown-item"
+										                                        onclick="Prayagraj_Zone_Ownership('6','ownership','Defence'); updateNavBarWithFunctionName('Zone 6 Road Ownership : Defence');">PWD</a></li>
+																			     <li id="Zone6_ownership_PrivateRoad"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('6','ownership','Private Road'); updateNavBarWithFunctionName('Zone 6 Road Ownership : Private Roads');"> Private Roads </a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="CUS"
+                                onclick="Prayagraj_CUS_cat('zone_no','6'); updateNavBarWithFunctionName('Zone 6 Road CUS');"> Road CUS &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu cus-list1 ">
+								<li id="PWD"><a class="dropdown-item"
+																																																						                                       onclick="Prayagraj_Zone_CUS('6','cus','PWD'); updateNavBarWithFunctionName('Zone 6 Road CUS : PWD');">PWD</a></li>
+																																																						                                  <li id="15th_Finance"><a class="dropdown-item"
+																																																						                                       onclick="Prayagraj_Zone_CUS('6','cus','15th Finance'); updateNavBarWithFunctionName('Zone 6 Road CUS : 15th Finance');">15th Finance</a></li>
+																																																						                               <li id="Nagar_Nigam_Nidhi"><a class="dropdown-item"
+																																																						                                       onclick="Prayagraj_Zone_CUS('6','cus','Nagar Nigam Nidhi'); updateNavBarWithFunctionName('Zone 6 Road CUS : Nagar Nigam Nidhi');">Nagar Nigam Nidhi</a></li>
+																																																												    <li id="15th_Finance"><a class="dropdown-item"
+																																																															onclick="Prayagraj_Zone_CUS('6','cus','Nagar Panchayat'); updateNavBarWithFunctionName('Zone 6 Road CUS : Nagar Panchayat');">Nagar Panchayat</a></li>
+																																																													<li id="15th_Finance"><a class="dropdown-item"
+																																																															onclick="Prayagraj_Zone_CUS('6','cus','SFC'); updateNavBarWithFunctionName('Zone 6 Road CUS : SFC');">SFC</a></li>
+																																																													<li id="15th_Finance"><a class="dropdown-item"
+																																																															onclick="Prayagraj_Zone_CUS('6','cus','NA'); updateNavBarWithFunctionName('Zone 6 Road CUS : NA');">NA</a></li>
+																																																													<li id="15th_Finance"><a class="dropdown-item"
+																																																															onclick="Prayagraj_Zone_CUS('6','cus_class','others'); updateNavBarWithFunctionName('Zone 6 Road CUS : others');">others</a></li>
+																																																																	</ul>
+                        </li>
+                    </ul>
+                </li>
+                <li><a id="Zone7" class="dropdown"
+                        onclick="Prayagraj_Zone_no('zone_no','7'); updateNavBarWithFunctionName('Zone 7 Zone Road ');">  Zone 7 &raquo;</a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown" onclick="">Wards &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu  ward-list">
+                                <li id="Ward10"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','10'); updateNavBarWithFunctionName('Ward 10 Road ');"> Ward 10 </a></li>
+                                <li id="Ward14"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','14'); updateNavBarWithFunctionName('Ward 14 Road ');"> Ward 14 </a></li>
+                                <li id="Ward16"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','16'); updateNavBarWithFunctionName('Ward 16 Road ');"> Ward 16 </a></li>
+                                <li id="Ward37"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','37'); updateNavBarWithFunctionName('Ward 37 Road ');"> Ward 37 </a></li>
+                                <li id="Ward39"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','39'); updateNavBarWithFunctionName('Ward 39 Road ');"> Ward 39 </a></li>
+                                <li id="Ward56"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','56'); updateNavBarWithFunctionName('Ward 56 Road ');"> Ward 56 </a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="AyodhayaDham_type"
+                                onclick="Prayagraj_TypeSub_cat('zone_no','7'); updateNavBarWithFunctionName('Zone 7 Category wise Road  ');">Road Category &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                            <!--     <li id="Zone7_type_major"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('7','category','Local Street'); updateNavBarWithFunctionName('Zone 7 Road Category : Local Street');">Local Street</a></li>
+                                <li id="Zone7_type_Collector"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('7','category','Collector'); updateNavBarWithFunctionName('Zone 7 Road Category : Collector');">Collector</a></li>
+                                <li id="Zone7_type_Arterial"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('7','category','Arterial'); updateNavBarWithFunctionName('Zone 7 Road Category : Arterial');">Arterial</a></li>
+                                <li id="Zone7_type_Sub Arterial"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('7','category','Subarterial'); updateNavBarWithFunctionName('Zone 7 Road Category : Sub Arterial');">Sub Arterial</a></li> -->
+                                <li id="Zone7_type_NA"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('7','category','NA'); updateNavBarWithFunctionName('Zone 7 Road Category : NA');">NA</a></li>    
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone7_condition"
+                                onclick="Prayagraj_Condition_cat('zone_no','7'); updateNavBarWithFunctionName('Zone 7 Condition wise Road ');">Road Condition &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Zone7_condition_good"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('7','condition','Good'); updateNavBarWithFunctionName('Zone 7 Road Condition : Good ');">Good</a></li>
+                                <li id="Zone7_condition_moderate"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('7','condition','Moderate'); updateNavBarWithFunctionName('Zone 7 Road Condition : Moderate ');">Moderate</a></li>
+                                <li id="Zone7_condition_poor"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('7','condition','Poor'); updateNavBarWithFunctionName('Zone 7 Road Condition : Poor ');">Poor</a></li>
+                                <li id="Zone7_condition_NA"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('7','condition','NA'); updateNavBarWithFunctionName('Zone 7 Road Condition : NA ');">NA</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone7_material"
+                                onclick="Prayagraj_Material_cat('zone_no','7'); updateNavBarWithFunctionName('Zone 7 Material wise Road ');">Road Material &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu cus-list">
+                                <li id="Zone7_material_bitumen"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('7','material','Bitumen'); updateNavBarWithFunctionName('Zone 7 Road Material : Bitumen ');">Bitumen</a></li>
+                                <li id="Zone7_material_BOE"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('7','material','BOE'); updateNavBarWithFunctionName('Zone 7 Road Material :BOE ');">BOE</a></li>
+                                <li id="Zone7_material_CC"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('7','material','CC'); updateNavBarWithFunctionName('Zone 7 Road Material :CC ');">CC</a></li>
+                                <li id="Zone7_material_interlocking"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('7','material','Interlocking'); updateNavBarWithFunctionName('Zone 7 Road Material :Interlocking ');">Interlocking</a></li>
+                                <li id="Zone7_material_kachcha"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('7','material','Kachcha'); updateNavBarWithFunctionName('Zone 7 Road Material :Kachcha ');">Kachcha</a></li>
+                                <li id="Zone7_material_NA"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('7','material','NA'); updateNavBarWithFunctionName('Zone 7 Road Material : NA ');">NA</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone7_ownership"
+                                onclick="Prayagraj_Ownership_cat('zone_no','7'); updateNavBarWithFunctionName('Zone 7 Ownership wise Road ');">Road Ownership &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu cus-list1">
+                                <li id="Zone7_ownership_NHAI"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('7','ownership','NHAI'); updateNavBarWithFunctionName('Zone 7 Road Ownership : National Highways Authority of India');">NHAI</a></li>
+                                <li id="Zone7_ownership_NNA"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('7','ownership','PNN'); updateNavBarWithFunctionName('Zone 7 Road Ownership : Prayagraj Nagar Nigam');">Prayagraj Nagar Nigam</a></li>
+                                <li id="Zone7_ownership_PrivateRoad"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('7','ownership','Private Road'); updateNavBarWithFunctionName('Zone 7 Road Ownership : Private Road');">Private Road</a></li>
+                                <li id="Zone7_ownership_PWD"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('7','ownership','PWD'); updateNavBarWithFunctionName('Zone 7 Road Ownership : PWD');">PWD</a></li>
+                                <li id="Zone7_ownership_DepartmentalRoad"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('7','ownership','Development Authority'); updateNavBarWithFunctionName('Zone 7 Road Ownership : Development Authority');"> Development Authority </a></li>
+                                  </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="CUS"
+                                onclick="Prayagraj_CUS_cat('zone_no','7'); updateNavBarWithFunctionName('Zone 7 Road CUS');">Road CUS &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu cus-list1">
+								<li id="PWD"><a class="dropdown-item"
+																																																														                                       onclick="Prayagraj_Zone_CUS('7','cus','PWD'); updateNavBarWithFunctionName('Zone 7 Road CUS : PWD');">PWD</a></li>
+																																																														                                  <li id="15th_Finance"><a class="dropdown-item"
+																																																														                                       onclick="Prayagraj_Zone_CUS('7','cus','15th Finance'); updateNavBarWithFunctionName('Zone 7 Road CUS : 15th Finance');">15th Finance</a></li>
+																																																														                               <li id="Nagar_Nigam_Nidhi"><a class="dropdown-item"
+																																																														                                       onclick="Prayagraj_Zone_CUS('7','cus','Nagar Nigam Nidhi'); updateNavBarWithFunctionName('Zone 7 Road CUS : Nagar Nigam Nidhi');">Nagar Nigam Nidhi</a></li>
+																																																																				    <li id="15th_Finance"><a class="dropdown-item"
+																																																																							onclick="Prayagraj_Zone_CUS('7','cus','Nagar Panchayat'); updateNavBarWithFunctionName('Zone 7 Road CUS : Nagar Panchayat');">Nagar Panchayat</a></li>
+																																																																					<li id="15th_Finance"><a class="dropdown-item"
+																																																																							onclick="Prayagraj_Zone_CUS('7','cus','SFC'); updateNavBarWithFunctionName('Zone 7 Road CUS : SFC');">SFC</a></li>
+																																																																					<li id="15th_Finance"><a class="dropdown-item"
+																																																																							onclick="Prayagraj_Zone_CUS('7','cus','NA'); updateNavBarWithFunctionName('Zone 7 Road CUS : NA');">NA</a></li>
+																																																																					<li id="15th_Finance"><a class="dropdown-item"
+																																																																							onclick="Prayagraj_Zone_CUS('7','cus_class','others'); updateNavBarWithFunctionName('Zone 7 Road CUS : others');">others</a></li>
+																																																																									</ul>
+                        </li>
+                    </ul>
+                </li>
+                <li><a id="Zone8" class="dropdown"
+                        onclick="Prayagraj_Zone_no('zone_no','8'); updateNavBarWithFunctionName('Zone 8 Road ');">   Zone 8 &raquo;</a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown" onclick="">Wards &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu ward-list">
+                                <li id="Ward6"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','6'); updateNavBarWithFunctionName('Ward 6 Road ');"> Ward 6 </a></li>
+                                <li id="Ward9"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','9'); updateNavBarWithFunctionName('Ward 9 Road ');"> Ward 9 </a></li>
+                                <li id="Ward11"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','11'); updateNavBarWithFunctionName('Ward 11 Road ');"> Ward 11 </a></li>
+                                <li id="Ward19"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','19'); updateNavBarWithFunctionName('Ward 19 Road ');"> Ward 19 </a></li>
+                                <li id="Ward25"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','25'); updateNavBarWithFunctionName('Ward 25 Road ');"> Ward 25 </a></li>
+                                <li id="Ward45"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','45'); updateNavBarWithFunctionName('Ward 45 Road ');"> Ward 45 </a></li>
+                                <li id="Ward50"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','50'); updateNavBarWithFunctionName('Ward 50 Road ');"> Ward 50 </a></li>
+                                <li id="Ward52"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','52'); updateNavBarWithFunctionName('Ward 52 Road ');"> Ward 52 </a></li>
+                                <li id="Ward75"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','75'); updateNavBarWithFunctionName('Ward 75 Road ');"> Ward 75 </a></li>
+                                <li id="Ward85"><a class="dropdown-item" onclick="Prayagraj_Ward_no('ward_no','85'); updateNavBarWithFunctionName('Ward 85 Road ');"> Ward 85 </a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="AyodhayaDham_type"
+                                onclick="Prayagraj_TypeSub_cat('zone_no','8'); updateNavBarWithFunctionName('Zone 8 Category wise Road  ');">Road Category &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <!-- <li id="Zone8_type_major"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('8','category','Local Street'); updateNavBarWithFunctionName('Zone 8 Road Category : Local Street');">Local Street</a></li>
+                                <li id="Zone8_type_Collector"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('8','category','Collector'); updateNavBarWithFunctionName('Zone 8 Road Category : Collector');">Collector</a></li>
+                                <li id="Zone8_type_Arterial"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('8','category','Arterial'); updateNavBarWithFunctionName('Zone 8 Road Category : Arterial');">Arterial</a></li>
+                                <li id="Zone8_type_Sub Arterial"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('8','category','Subarterial'); updateNavBarWithFunctionName('Zone 8 Road Category : Sub Arterial');">Sub Arterial</a></li> -->
+                                <li id="Zone8_type_NA"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_TypeSub('8','category','NA'); updateNavBarWithFunctionName('Zone 8 Road Category : NA');">NA</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone8_condition"
+                                onclick="Prayagraj_Condition_cat('zone_no','8'); updateNavBarWithFunctionName('Zone 8 Condition wise Road ');"> Road Condition &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Zone8_condition_good"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('8','condition','Good'); updateNavBarWithFunctionName('Zone 8 Road Condition : Good ');">Good</a></li>
+                                <li id="Zone8_condition_moderate"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('8','condition','Moderate'); updateNavBarWithFunctionName('Zone 8 Road Condition : Moderate ');">Moderate</a></li>
+                                <li id="Zone8_condition_poor"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('8','condition','Poor'); updateNavBarWithFunctionName('Zone 8 Road Condition : Poor ');">Poor</a></li>
+                                <li id="Zone8_condition_NA"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Condition('8','condition','NA'); updateNavBarWithFunctionName('Zone 8 Road Condition : NA ');">NA</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone8_material"
+                                onclick="Prayagraj_Material_cat('zone_no','8'); updateNavBarWithFunctionName('Zone 8 Material wise Road ');">Road Material &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu cus-list">
+                                <li id="Zone8_material_bitumen"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('8','material','Bitumen'); updateNavBarWithFunctionName('Zone 8 Road Material : Bitumen ');">Bitumen</a></li>
+                                <li id="Zone8_material_BOE"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('8','material','BOE'); updateNavBarWithFunctionName('Zone 8 Road Material :BOE ');">BOE</a></li>
+                                <li id="Zone8_material_CC"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('8','material','CC'); updateNavBarWithFunctionName('Zone 8 Road Material :CC ');">CC</a></li>
+                                <li id="Zone8_material_interlocking"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('8','material','Interlocking'); updateNavBarWithFunctionName('Zone 8 Road Material :Interlocking ');">Interlocking</a></li>
+                                <li id="Zone8_material_kachcha"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('8','material','Kachcha'); updateNavBarWithFunctionName('Zone 8 Road Material :Kachcha ');">Kachcha</a></li>
+                                <li id="Zone8_material_NA"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Material('8','material','NA'); updateNavBarWithFunctionName('Zone 8 Road Material : NA ');">NA</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone8_ownership"
+                                onclick="Prayagraj_Ownership_cat('zone_no','8'); updateNavBarWithFunctionName('Zone 8 Ownership wise Road ');">Road Ownership &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu cus-list1">
+                                <li id="Zone8_ownership_NHAI"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('8','ownership','NHAI'); updateNavBarWithFunctionName('Zone 8 Road Ownership : National Highways Authority of India');">NHAI</a></li>
+                                <li id="Zone8_ownership_NNA"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('8','ownership','PNN'); updateNavBarWithFunctionName('Zone 8 Road Ownership : Prayagraj Nagar Nigam');">Prayagraj Nagar Nigam</a></li>
+                                <li id="Zone8_ownership_PrivateRoad"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('8','ownership','Private Road'); updateNavBarWithFunctionName('Zone 8 Road Ownership : Private Road');">Private Road</a></li>
+                                <li id="Zone8_ownership_PWD"><a class="dropdown-item"
+                                        onclick="Prayagraj_Zone_Ownership('8','ownership','PWD'); updateNavBarWithFunctionName('Zone 8 Road Ownership : PWD');">PWD</a></li>
+                                </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="CUS"
+                                onclick="Prayagraj_CUS_cat('zone_no','8'); updateNavBarWithFunctionName('Zone 8 Road CUS');"> Road CUS &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu cus-list1">
+								<li id="PWD"><a class="dropdown-item"
+																																																																					                                       onclick="Prayagraj_Zone_CUS('8','cus','PWD'); updateNavBarWithFunctionName('Zone 8 Road CUS : PWD');">PWD</a></li>
+																																																																					                                  <li id="15th_Finance"><a class="dropdown-item"
+																																																																					                                       onclick="Prayagraj_Zone_CUS('8','cus','15th Finance'); updateNavBarWithFunctionName('Zone 8 Road CUS : 15th Finance');">15th Finance</a></li>
+																																																																					                               <li id="Nagar_Nigam_Nidhi"><a class="dropdown-item"
+																																																																					                                       onclick="Prayagraj_Zone_CUS('8','cus','Nagar Nigam Nidhi'); updateNavBarWithFunctionName('Zone 8 Road CUS : Nagar Nigam Nidhi');">Nagar Nigam Nidhi</a></li>
+																																																																											    <li id="15th_Finance"><a class="dropdown-item"
+																																																																														onclick="Prayagraj_Zone_CUS('8','cus','Nagar Panchayat'); updateNavBarWithFunctionName('Zone 8 Road CUS : Nagar Panchayat');">Nagar Panchayat</a></li>
+																																																																												<li id="15th_Finance"><a class="dropdown-item"
+																																																																														onclick="Prayagraj_Zone_CUS('8','cus','SFC'); updateNavBarWithFunctionName('Zone 8 Road CUS : SFC');">SFC</a></li>
+																																																																												<li id="15th_Finance"><a class="dropdown-item"
+																																																																														onclick="Prayagraj_Zone_CUS('8','cus','NA'); updateNavBarWithFunctionName('Zone 8 Road CUS : NA');">NA</a></li>
+																																																																												<li id="15th_Finance"><a class="dropdown-item"
+																																																																														onclick="Prayagraj_Zone_CUS('8','cus_class','others'); updateNavBarWithFunctionName('Zone 8 Road CUS : others');">others</a></li>
+																																																																																 </ul>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <!-------------------- zone wise road filter end -------------------------->
+
+
+
+        <!--------------------- street view tab start ------------->
+        <!-- <div class="street-view" id="street-tab">
+        <span class="tab-cancel-icon" ><i class="fas fa-times cancel-icon"></i></span>
+        <label for="layer" style="margin-left:15px;">Available Layers</label>
+        <select id="layer">
+            Options will be dynamically populated here -->
+            <!-- </select>
+        <div class="button-group">
+            <button onclick="add_layer()"><b>Add Layer to Map</b></button>
+            <button onclick="clear_layer()"><b>Clear Layer</b></button>
+        </div>      
+        </div> -->
+        <!------------------------ street view tab end --------------->
+
+        <!----------------- Legend btn code start-------------->
+        <div class="legend-tab">
+            <!-- <button id="legendBtn">Show Legend</button> -->
+            <div id="live_legend" style="display: none;">
+                <h6>Legend</h6>
+            </div>
+            <div id="Condition_legend" Class="Legend_panel">
+                <h6>Legend By Condition</h6>
+                <ul>
+                    <li><span style="background-color: #139d2c; width: 20px; height: 2px; display: inline-block;"></span> Good Road</li>
+                    <li><span style="background-color: #e2e832; width: 20px; height: 2px; display: inline-block;"></span> Moderate Road</li>
+                    <li><span style="background-color: #e33232; width: 20px; height: 2px; display: inline-block;"></span> Poor Road</li>
+					<li><span style="background-color: rgb(235, 148, 222); width: 20px; height: 2px; display: inline-block;"></span> NA</li>
+
+					    <!-- Add more legend items as needed -->
+                </ul>
+            </div>
+            <div id="CUS_legend" Class="Legend_panel">
+                <h6>Legend By CUS</h6>
+                    <ul>
+                    
+                        <li><span style="background-color: #e63dee; width: 20px; height: 2px; display: inline-block;">
+							</span> 15th Finance</li>
+                        <li><span style="background-color: #14cee3; width: 20px; height: 2px; display: inline-block;">
+							</span> Nagar Nigam Nidhi</li>
+                        <li><span style="background-color: rgb(0, 0, 255); width: 20px; height: 2px; display: inline-block;">
+							</span> PWD</li>         
+                     
+                 		<li><span
+                             style="background-color: rgb(0, 255, 64); width: 20px; height: 2px; display: inline-block;"></span>
+                             Nagar Panchayat</li>
+							 <li><span
+							 style="background-color: rgb(255, 255, 0); width: 20px; height: 2px; display: inline-block;"></span>
+							 SFC</li>
+                        <li><span style="background-color: rgb(128, 0, 255); width: 20px; height: 2px; display: inline-block;">
+							</span> NA</li>
+                        <li><span style="background-color: #d18f0aff; width: 20px; height: 2px; display: inline-block;">
+							</span> Others</li>
+                        <!-- Add more legend items as needed -->
+                    </ul>
+                </div>
+                <div id="Material_legend" Class="Legend_panel">
+                        <h6>Legend By Material</h6>
+                        <ul>
+                        <li><span
+                                style="background-color: rgb(117, 14, 14); width: 20px; height: 2px; display: inline-block;"></span>
+                                Bitumen Road</li>
+                        <li><span
+                                style="background-color: #1ad7b0; width: 20px; height: 2px; display: inline-block;"></span>
+                                CC Road</li>
+                        <li><span
+                                style="background-color: #2392ed; width: 20px; height: 2px; display: inline-block;"></span>
+                                Interlocking Road</li>
+
+                        <li><span
+                                style="background-color: #6036d0; width: 20px; height: 2px; display: inline-block;"></span>
+                                Kachcha Road</li>
+                        <li><span
+                                style="background-color: #f228ab; width: 20px; height: 2px; display: inline-block;"></span>
+                                BOE Road</li>                      
+                        <li><span style="background-color: rgb(209, 216, 149); width: 20px; height: 2px; display: inline-block;"></span>
+                                NA</li>
+                        <!-- Add more legend items as needed -->
+                        </ul>
+                </div>
+                <div id="Ownership_legend" Class="Legend_panel">
+                        <h6>Legend By Ownership</h6>
+                        <ul>
+                        <li><span
+                                style="background-color: #335bee; width: 20px; height: 2px; display: inline-block;"></span>
+                                NHAI</li>
+                        <li><span
+                                style="background-color: #69e70f; width: 20px; height: 2px; display: inline-block;"></span>
+                                PWD</li>
+                        <li><span
+                                style="background-color: #ec2020; width: 20px; height: 2px; display: inline-block;"></span>
+                                Private Roads</li>
+
+                      
+                        <li><span
+                                style="background-color: #5aeee5; width: 20px; height: 2px; display: inline-block;"></span>
+                                Prayagraj Nagar Nigam</li>
+                        <li><span
+                                style="background-color: #f16a16; width: 20px; height: 2px; display: inline-block;"></span>
+                                Development Authority</li>
+                        <li><span
+                                style="background-color: #eec82e; width: 20px; height: 2px; display: inline-block;"></span>
+                                Defence</li>
+                      
+                        <li><span
+                                style="background-color: #168de7; width: 20px; height: 2px; display: inline-block;"></span>
+                                Department Roads</li>
+                        
+                        <!-- Add more legend items as needed -->
+                        </ul>
+                </div>
+                <div id="RoadCategory_legend" Class="Legend_panel">
+                        <h6>Legend By Road Category</h6>
+                        <ul>
+                        
+                        <li><span
+                                style="background-color: #ec1248; width: 20px; height: 2px; display: inline-block;"></span>
+                                NA</li>
+                        
+
+                        <!-- Add more legend items as needed -->
+                        </ul>
+                </div>
+        </div>
+        <!----------------- Legend btn code end --------------->
+
+        <!--------------------------show table on click table summary data---------->
+        <!--------spping boot live Road Table data getting----->
+         <div id="tableContainer_summary" class="tablediv">
+            <!-- Navigation Bar -->
+            <nav class="feature_nav">
+                <a >Feature Name - </a>
+                <a id="featureName" class="feature_name1"
+                  ></a>
+                <div style="display: flex; align-items: center; margin-left: auto;">
+					<div class="download-wrapper">
+										                       <i class="fa-solid fa-print" id="downloadBtn"
+										                           style="margin-right: 10px; color: rgb(0, 0, 0); cursor: pointer;"></i>  
+
+										                       <div id="downloadMenu" class="download-menu hidden">
+										                           <div data-type="excel">📊 Excel</div>
+										                           <div data-type="pdf">📄 PDF</div>
+										                           <div data-type="kml">🌍 KML</div>
+										                           <div data-type="print">🗺️ Print Map</div>
+										                       </div>
+										                   </div>    
+						<i class="fas fa-window-minimize" onclick="minimize1()"
+                        style="margin-right: 10px;color: rgb(0, 0, 0);"></i>
+                    <i class="fas fa-window-maximize" onclick="maximize1()"
+                        style="margin-right: 10px;color: rgb(0, 0, 0);"></i>
+                    <span class="table-cancel-btn1" style="color: rgb(0, 0, 0);">
+                        <i id="cancelbtn_table" class="fas fa-times cancel-btn"></i>
+                    </span>
+                </div>
+            </nav>
+            <table id="dataTable_summary">
+                <thead>
+                    <tr>
+                        <th> Gis Id </th>
+                        <th> Road Id </th>
+                        <th> Zone No </th>
+                        <th> Zone Name </th>
+                        <th> Ward No </th>
+                        <th> Ward Name </th>
+                        <th> Ownership </th>
+                        <th> Road Category </th>
+                        <th> Road Name </th>
+                        <th> Row (meter) </th>
+                        <th> Row Class </th>
+                        <th> Carriage Width </th>
+                        <th> Material </th>
+                        <th> Length (km) </th>
+                        <th> condition </th>
+                        <th> Year Of Construction/Relaying</th>
+                        <th> CUS &nbsp;&nbsp;</th>
+						
+                    </tr>
+                </thead>
+                <tbody id="dataBody_summary"></tbody>
+            </table>
+          
+        </div>
+
+        <div id="tableContainer_summaryfilter">
+            <nav class="feature_nav">
+                <a >Filter Data According to zone
+                    and Column </a>
+                <a id="featureName" ></a>
+                <div style="display: flex; align-items: center; margin-left: auto;">
+                    <i class="fas fa-window-minimize" onclick="minimize1()"
+                        style="margin-right: 10px;color: rgb(0, 0, 0);"></i>
+                    <i class="fas fa-window-maximize" onclick="maximize1()"
+                        style="margin-right: 10px;color: rgb(0, 0, 0);"></i>
+                    <span class="table-cancel-btn1" style="color: rgb(0, 0, 0);">
+                        <i id="cancelbtn_table" class="fas fa-times cancel-btn"></i>
+                    </span>
+                </div>
+            </nav>
+            <table id="dataTable_summaryfilter">
+                <thead>
+                    <tr>
+                        <th> Gis Id </th>
+                        <th> Road Id </th>
+                        <th> Zone No
+                            <select class="zone-dropdown" style="overflow-y:scroll" id="zoneSelect"></select>
+                        </th>
+                        <th> Zone Name </th>
+                        <th> Ward No
+                            <select class="ward-dropdown" style="overflow-y:scroll" id="wardSelect"></select>
+                        </th>
+                        <th> Ward Name </th>
+                        <th> Ownership
+                            <select class="ownership-dropdown">
+                                <option value="">Ownership</option>
+                                <option value="PNN">PNN</option>
+                                <option value="Private Road">PVT</option>
+                                <option value="NHAI">NHAI</option>
+                                <option value="PWD">PWD</option>
+                                <option value="Defence">Defence</option>
+                                <option value="Development Authority">Development Authority</option>
+                                <option value="Department Roads">Department Roads</option>
+                               
+								
+                                <!-- Add more ownership options here -->
+                            </select>
+                        </th>
+                        <th> Road Category 
+                            
+                        </th>
+                        <th> Road Name </th>
+                        <th> Row (meter) </th>
+                        <th> Row Class </th>
+                        <th> Carriage Width </th>
+                        <th> Material
+                            <select class="material-dropdown">
+                                <option value="">Material</option>
+                                <option value="Kachcha">Kachcha</option>
+                                <option value="Bitumen">Bitumen</option>
+                                <option value="CC">CC (Concrete)</option>
+                                <option value="Interlocking">Interlocking</option>
+                                <option value="BOE">BOE</option>
+                                <option value="NA">NA</option>
+                            </select>
+                        </th>
+                        <th> Length (km) </th>
+                        <th> Condition
+                            <select class="condition-dropdown">
+                                <option value="">Condition</option>
+                                <option value="Good">Good</option>
+                                <option value="Poor">Poor</option>
+                                <option value="Moderate">Moderate</option>
+                                <option value="NA">NA</option>   
+                            </select>    
+                        </th>
+                        <th> Year Of Construction/Relaying</th>
+                        <th> CUS &nbsp;&nbsp;</th>
+                    </tr>
+                </thead>
+                <tbody id="dataBody_summaryfilter"></tbody>
+            </table>
+        </div>
+
+        <!------------------------ live table end --------------------->
+
+
+        <!-- Your HTML content -->
+        <!-- <div id="popup" class="ol-popup"> </div> -->
+
+
+        <!-- popup for park polygon  -->
+        <div id="popup_1" class="popup_1"></div>
+
+        <!------------------------- summary table start ------------------->
+        <div class="table_summary" id="summary-table">
+            <div class="topnav" id="topnav">
+                <div class="nav-links">
+                    <a href="#Summary" id="summary_id" onclick="navigateTo('Summary')">Summary</a>
+                    <!-- Zones Dropdown -->
+                    <div class="dropdown">
+                        <a href="#Zones" class="dropbtn">Zones</a>
+                        <div class="dropdown-content" id="zonesDropdown">
+                            <!-- Dropdown content will be dynamically inserted here -->
+
+                        </div>
+                    </div>
+                    <div class="dropdown">
+                        <a href="#Wards" class="dropbtn">Wards</a>
+                        <div class="dropdown-content" id="zonesDropdownwards">
+                            <!-- Dropdown content will be dynamically inserted here -->
+                        </div>
+                    </div>    
+                </div>
+                <div class="icons">
+                    <i class="fas fa-window-minimize" onclick="minimize()"></i>
+                    <i class="fas fa-window-maximize" onclick="maximize()"></i>
+                    <i class="fas fa-window-close" onclick="closeNav()"></i>
+                </div>
+            </div>
+            <div class="content-wrapper" id="content-wrapper">
+                <div id="content" class="card-container">
+                    <!-- Cards will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+
+        <!------------------------ summary table end --------------------->
+
+    </div>
+    <!--------- main-container section end -------------->
+
+    <!----------- footer section start ---------->
+    <div class="footer">
+        &copy; 2024 UP Remote Sensing Applications Centre. All rights reserved.
+    </div>
+    <!--------- footer section end ----------->
+    <script src="../config.js"></script>
+    <script src="../javascript/prayagraj.js"></script>
+
+</body>
+
+</html>

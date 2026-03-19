@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>URBAN ROAD DIRECTORY PORTAL</title>
+	<link rel="shortcut icon" type="image/x-icon" class="fabicon" href="../assets/icons/logo_tree.png" />
+  <!--   <link rel="stylesheet" href="Login2.css" /> -->
+  <link rel="stylesheet" href="Login.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+</head>
+<body>
+
+    <!-- Header 
+    <header class="header">
+        <img src="logo/logo/URIDA.PNG" alt="URIDA Logo" />
+    </header>
+	-->
+	
+	
+	<header class="header">
+	    <picture>
+	        <source media="(max-width: 613px)" srcset="../login/logo/logo/URIDA_only.PNG">
+	        <img src="logo/logo/URIDA.PNG" alt="URIDA Logo">
+	    </picture>
+	</header>
+
+    <!-- Title -->
+    <h1>URBAN ROAD DIRECTORY PORTAL</h1>
+
+    <!-- Main Layout -->
+    <div class="main-content">
+
+
+
+    <!-- Left Side – Yogi Baba -->
+    <div class="left-side">
+        <div class="img-wrap large-circle">
+            <img src="logo/logo/CM-Yogi-PNG.png" alt="Chief Minister">
+            <div class="img-caption">Shri Yogi Adityanath</h3>
+                <p class="small-font1">
+                Hon'ble Chief Minister</br>
+                    Uttar Pradesh</p></div>
+        </div>
+    </div>
+
+    <!-- Center – Form -->
+     <div class="center-form" id="centerArea">
+         <img src="logo/logo/road image.png" alt="Form Placeholder" class="center-image">
+
+
+
+        <!-- Initial buttons -->
+        <div class="initial-buttons">
+            <button class="form__button" id="btnLogin">Nagar Nigam Login</button>
+            <!-- <button class="form__button" id="btnGoogle">Department Login</button> -->
+        </div>
+
+        <!-- Login Form (hidden initially) -->
+        <form class="form" id="loginForm" style="display: none;" autocomplete="off">
+            <h2 class="form__title">Login</h2>
+            <div class="form__message form__message--error"></div>
+            <div class="form__input-group">
+                <input type="text" id="loginUsername" class="form__input" placeholder="Username or email" autofocus autocomplete="off" />
+            </div>
+            <div class="form__input-group">
+                <input type="password" id="loginPassword" class="form__input" placeholder="Password" autocomplete="new-password" />
+                <div class="form__input-error-message"></div>
+            </div>
+            <button class="form__button" id="loginButton" type="submit">Login</button>
+        </form>
+    </div>
+
+    <!-- Right Side – 4 Images -->
+    <div class="right-side">
+        <div class="grid-images">
+            <div class="img-wrap small-circle">
+                <img src="logo/logo/urida minister.png" alt="Minister 1">
+                <div class="img-caption">Shri Arvind Kumar Sharma</h3>
+                    <p class="small-font">
+                    Hon'ble Minister</br>
+                    Urban Development Department,
+                    Uttar Pradesh</p></div>
+            </div>
+            <div class="img-wrap small-circle">
+                <img src="logo/logo/state_urban.png" alt="Minister 2">
+                <div class="img-caption">Shri Rakesh Rathor</h3>
+                    <p class="small-font">
+                    Hon'ble Minister of State<br>
+                    Urban Development Department,
+                    Uttar Pradesh
+                    </p></div>
+            </div>
+            <div class="img-wrap small-circle">
+                <img src="logo/logo/P_Guruprasad 1.jpg" alt="Secretary">
+                <div class="img-caption">Shri P Guruprasad (I.A.S.) </h3>
+                    <p class="small-font">
+                    Principal Secretary,
+                    Urban Development Department,<br>
+                    Urban Employment & Poverty 
+                    Alleviation , Uttar Pradesh
+                    </p></div>
+            </div>
+            <div class="img-wrap small-circle">
+                <img src="logo/logo/ceo.png" alt="CEO">
+                <div class="img-caption">Shri Mahendra Bahadur Singh (I.A.S.)</h3>
+                    <p class="small-font">
+                        CEO URIDA, 
+                        Special Secretary,
+                        Urban Development Department,
+                        Director of Urban Transport,
+                        Uttar Pradesh
+                    </p></div>
+            </div>
+        </div>
+    </div>
+</div>
+        <!-- End of Main Layout --> 
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+          <!-- <p>Developed by Urban Development Department, Uttar Pradesh</p> -->
+          <img src="/login/logo/logo/rsac_banner.png" alt="RSAC Logo" />
+        </div>
+    </footer>
+
+   <script src="Login.js"></script>
+</body>
+</html>
+

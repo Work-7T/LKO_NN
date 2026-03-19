@@ -1,0 +1,2576 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucknow</title>
+
+    <link href="/libs/bootstrap-5.1.3-dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/libs/v6.13.0-dist/ol.css">
+    <link rel="stylesheet" href="/libs/ol-layerswitcher-master/dist/ol-layerswitcher.css" />
+    <link rel="sylesheet" href="/libs/ol-geocoder/ol-geocoder.css" />
+    <!-- <link rel="stylesheet" href="/libs/ol-popup/ol-popup.css"/> -->
+    <link rel="stylesheet" href="/libs/jquery-ui-1.12.1/jquery-ui.css">
+
+	<script src="/libs/bootstrap-5.1.3-dist/js/bootstrap.bundle.min.js"></script>
+	    <script src="/libs/jquery.js"></script>
+	    <script src="/libs/v6.13.0-dist/ol.js"></script>
+	    <script src="/libs/ol-layerswitcher-master/dist/ol-layerswitcher.js"></script>
+	    <script src="/libs/ol-geocoder/ol-geocoder.js"></script>
+	    <script src="/libs/ol-popup/ol-popup.js"></script>
+	    <script src="/libs/jquery-ui-1.12.1/external/jquery/jquery.js"></script>
+	    <script src="/libs/jquery-ui-1.12.1/jquery-ui.js"></script>
+		
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v9.2.4/ol.css" integrity="sha384-PpyAaiUdY+s8ycCAmYsYkyq9cQgPWrtjtiv4/NzjY5FHo+7R5wdgdpqPAOl+No0J" crossorigin="anonymous">
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+				        integrity="sha384-5e2ESR8Ycmos6g3gAKr1Jvwye8sW4U1u/cAKulfVJnkakCcMqhOudbtPnvJ+nbv7" crossorigin="anonymous">
+			<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js" integrity="sha384-d3UHjPdzJkZuk5H3qKYMLRyWLAQBJbby2yr2Q58hXXtAGF8RSNO9jpLDlKKPv5v3" crossorigin="anonymous"></script>
+
+
+			<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" integrity="sha384-OXVF05DQEe311p6ohU11NwlnX08FzMCsyoXzGOaL+83dKAb3qS17yZJxESl8YrJQ" crossorigin="anonymous">
+						
+			<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" integrity="sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw" crossorigin="anonymous"></script>
+						
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
+
+			<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" integrity="sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H" crossorigin="anonymous"></script>
+			<!-- 1️⃣ jsPDF CORE (UMD build) -->
+			<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+			<!-- 2️⃣ jsPDF AutoTable plugin -->
+			<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
+   
+    <link rel="shortcut icon" type="image/x-icon" class="fabicon" href="../assets/icons/logo_tree.png" />
+
+    <link rel="stylesheet" href="../style/lucknow_new.css">
+    <link rel="stylesheet" href="../style/responsive.css">
+</head>
+
+<body>
+    <!---------------------- header section start -------------------------->
+    <div class="header">
+        <i class="fas fa-bars hamburger"></i>
+        <div class="center-content">
+            <img src="../assets/logo/lko.png" class="logo" alt="" />
+			
+            <h2 class="title">Lucknow Nagar Nigam</h2>
+            <img src="../assets/logo/images.jpg" class="logo" alt="dp" />
+			<img src="../assets/logo/UP_logo.png" class="logo1" alt="dp" />
+        </div>
+        <!-- <i class="fa-solid fa-print"></i> -->
+
+		<div class="search-container" id="search-bar">
+					<i class="fas fa-search" style="right: 5.7%;
+										      top: 35%;
+										      position: absolute;
+										      z-index: 1000;"></i> <!--  Unicode for search icon -->
+					<select id="roadNamesDropdown"></select>
+				</div>
+
+		<button class="back-icon" title="Back">
+						    <i class="fa fa-arrow-circle-left"></i>
+						</button>
+        <!-- <div id="popup-search" class="ol-popup-search">
+            <a href="#" id="popup-closer" class="ol-popup-closer"></a>
+            <div id="popup-content-search"></div>
+        </div> -->
+
+    </div>
+    <!---------------------- header section end -------------------------->
+
+    <!---------------------- sidebar section start -------------------------->
+    <div class="sidebar">
+        <span><i class="fas fa-times cancel-icon"></i></span>
+
+        <!-- Bootstrap Tabs -->
+        <ul class="nav nav-tabs" id="sidebarTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="amenities-tab" data-bs-toggle="tab" data-bs-target="#amenities"
+                    type="button" role="tab" aria-controls="amenities" aria-selected="true"> Amenities </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="data-tab" data-bs-toggle="tab" data-bs-target="#data" type="button"
+                    role="tab" aria-controls="data" aria-selected="false"> Network </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="utilities-tab" data-bs-toggle="tab" data-bs-target="#utilities"
+                    type="button" role="tab" aria-controls="utilities" aria-selected="false">
+                    Others
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="assets-tab" data-bs-toggle="tab" data-bs-target="#assets" type="button"
+                    role="tab" aria-controls="assets" aria-selected="false">
+                    Road Analysis
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="sidebarTabsContent">
+            <!-- Amenities Tab Content -->
+            <div class="tab-pane fade show active" id="amenities" role="tabpanel" aria-labelledby="amenities-tab">
+                <h2></h2>
+                <form>
+                    <label>
+                        <i class="icon fas fa-university" style="margin-right: 14px;"></i>
+                        <input type="checkbox" id="showBanks" class="main-option" name="option3" />
+                        <span class="text">Banks - 389</span>
+                    </label>
+                    <label>
+                        <i class="icon fas fa-hotel" style="margin-right: 13.8px;"></i>
+                        <input type="checkbox" id="showHotel" class="main-option" name="option13" />
+                        <span class="text">Hotels - 34</span>
+                    </label>
+                    <label>
+                        <i class="icon fas fa-hospital"></i>
+                        <input type="checkbox" id="showHospital" class="main-option" name="option4" />
+                        <span class="text">Hospitals - 193</span>
+                    </label>
+                    <label>
+                        <i class="icon fas fa-tree" style="margin-right: 15.5px;"></i>
+                        <input type="checkbox" id="showParks" class="main-option" name="option8" />
+                        <span class="text">Parks - 506</span>
+                    </label>
+                    <label>
+                        <i class="icon fas fa-bus" style="margin-right: 12px;"></i>
+                        <input type="checkbox" id="showBus" class="main-option" name="option11" />
+                        <span class="text">Bus Stops - 79</span>
+                    </label>
+
+
+                <!--   <label>
+                        <i class="icon fas fa-charging-station" style="margin-right: 12px;"></i>
+                        <input type="checkbox" id="showCar" class="main-option" name="option5" />
+                        <span class="text">Car charging Station - 17</span>
+                    </label>--> 
+
+                    <label>
+                        <i class="icon fas fa-gas-pump" style="margin-right: 12px;"></i>
+                        <input type="checkbox" id="showPetrol" class="main-option" name="option5" />
+                        <span class="text">Petrol Pump - 170</span>
+                    </label>
+
+                    <label>
+                        <i class="icon fas fa-hockey-puck" style="margin-right: 11px;"></i>
+                        <input type="checkbox" id="showStadium" class="main-option" name="option9" />
+                        <span class="text">Stadium - 8</span>
+                    </label>
+                  
+                    <label>
+                        <i class="icon fas fa-cross" style="margin-right: 14.5px;"></i>
+                        <input type="checkbox" id="showGraveyard" class="main-option" name="option14" />
+                        <span class="text">Graveyard - 17</span>
+                    </label>
+
+
+                </form>
+            </div>
+
+            <!-- Network Tab Content -->
+            <div class="tab-pane fade" id="data" role="tabpanel" aria-labelledby="data-tab">
+                <!-- <h2>Network</h2> -->
+                <form>
+                    <label>
+                        <i class="icon fas fa-route"></i>
+                        <input type="checkbox" id="ShowRoads" class="main-option" name="option1" />
+                        <span class="text">Roads</span>
+                    </label>
+				<!--	<label>
+					    <i class="icon fas fa-water"></i>
+					    <input type="checkbox" id="ShowSewage" class="main-option" name="option1" />
+					    <span class="text">Sewage</span>
+					</label>-->
+					
+					<!-- Sewage Layer Toggle -->
+					<label>
+					  <i class="icon fas fa-water"></i>
+					  <input type="checkbox" id="ShowSewage" class="main-option">
+					  <span class="text">Sewage</span>
+					</label>
+
+					<!-- Sewage Classification Mode -->
+					<div id="sewage-mode" style="margin-top:8px; display:none;">
+					  <label id="ShowSewage_diameter" style="margin-left:10px;">
+					    <input type="radio" name="sewageMode" value="diameter" checked>
+					     Diameter
+					  </label>
+					  <label id="ShowSewage_length" style="margin-left:10px;">
+					    <input type="radio" name="sewageMode" value="length">
+					     Length
+					  </label>
+					</div>
+
+
+                </form>
+            </div>
+
+            <!-- Others Tab Content -->
+            <div class="tab-pane fade" id="utilities" role="tabpanel" aria-labelledby="utilities-tab">
+                <!-- <h2>others</h2> -->
+                <form>
+                    <label>
+                        <i class="icon fas fa-book-open"></i> <!-- <i class="icon fas fa-school"></i> -->
+                        <input type="checkbox" id="showEducation" class="main-option" name="option2" />
+                        <span class="text">Educational Institutes - 129</span>
+                    </label>
+                    <label>
+                        <i class="fa-sharp fa-solid fa-gopuram" style="color: #050505; margin-right: 16px;"></i>
+                        <input type="checkbox" id="showReligious" class="main-option" name="option10" />
+                        <span class="text">Religious Places - 40</span>
+                    </label>
+                    <label>
+                        <i class="icon fas fa-envelope" style="margin-right: 14px;"></i>
+                        <input type="checkbox" id="showPostOffice" class="main-option" name="option12" />
+                        <span class="text">Post Offices - 12 </span>
+                    </label>
+                   
+                     <label>
+                         <i class="icon fas fa-building" style="margin-right: 16px;"></i>
+                        <input type="checkbox" id="showStateGov" class="main-option" name="option1" />
+                        <span class="text">State Government Offices - 112</span>
+                    </label> 
+                    <label>
+                        <i class="icon fas fa-building" style="margin-right: 15px;"></i>
+                        <input type="checkbox" id="showCentralGov" class="main-option" name="option1" />
+                        <span class="text"> Central Government Offices - 84</span>
+
+                    </label>
+					<label>
+										    <i class="icon fas fa-building"></i>
+										    <input type="checkbox" id="Manhole" class="main-option" name="option1" />
+										    <span class="text">Manhole</span>
+										</label>
+
+                </form>
+            </div>
+
+            <!-- Assets Tab Content -->
+            <div class="tab-pane fade" id="assets" role="tabpanel" aria-labelledby="assets-tab">
+                <!-- <h2>Assets</h2> -->
+                <form>
+                   
+                    <label>
+                        <i class="icon fas fa-building"></i>
+                        <input type="checkbox" id="Education_Road" class="main-option" name="option1" />
+                        <span class="text">Education's Road</span>
+                    </label>
+                    <label>
+                        <i class="icon fas fa-building"></i>
+                        <input type="checkbox" id="Bank_Road" class="main-option" name="option1" />
+                        <span class="text">Bank's Road</span>
+
+                    </label>
+                    <label>
+                        <i class="icon fas fa-building"></i>
+                        <input type="checkbox" id="Hospital_Road" class="main-option" name="option1" />
+                        <span class="text">Hospital's Road</span>
+
+                    </label>
+                    <label>
+                        <i class="icon fas fa-building"></i>
+                        <input type="checkbox" id="Park_Road" class="main-option" name="option1" />
+                        <span class="text">Park's Road</span>
+
+                    </label>
+                    <label>
+                        <i class="icon fas fa-building"></i>
+                        <input type="checkbox" id="Hotel_Road" class="main-option" name="option1" />
+                        <span class="text">Hotel's Road</span>
+
+                    </label>
+					
+
+                </form>
+            </div>
+        </div>
+    </div>
+    <!---------------------- sidebar section end -------------------------->
+	<div id="iframe-container" style="display:none;">
+							           <button id="close-btn" onclick="closeReport()">Close Report</button>
+							       <iframe id="data-iframe" width="100%" height="100%"
+								   src="https://lookerstudio.google.com/embed/reporting/805db749-83e9-4abe-8901-c49dd431864e/page/p_dcr6ismwhd" frameborder="0" style="border:0"></iframe>
+								
+								 </div>
+    <!---------------------- main-container section start -------------------------->
+    <div class="main-container">
+
+        <!---------------------- map section start ------------------>
+        <div id="map">
+            <div class="map-icons-left">
+                <button class="map-icon" id="View_point" title="Street View" onclick="street_view()"><i
+                                class="fas fa-street-view"></i></button>
+                       <!--  <h6 class="h6">Street View</h6> -->
+               
+
+                <button class="map-icon" title="Data Analysis" onclick="data_analysis()">
+                    <i class="fas fa-chart-simple"></i></a></button>
+              <!--   <h6 class="h6">Data Analysis</h6>  -->
+
+                <button class="map-icon" id="road_btn" title="Zone wise Road" onclick="road_filter()"><i
+                        class="fas fa-road"></i></button>
+              <!--   <h6 class="h6">Road Filter</h6> -->
+
+
+                <button class="map-icon" title="Decision Support System " onclick="re_direct()"><i
+                        class="fa-solid fa-chart-area"></i></i></button>
+             <!--    <h6 class="h6">DSS Road</h6>  -->
+
+			 <button class="map-icon" id="showBoxBtn" title="Road Selection" onclick="showSelectedRoadsLayer()"><i
+				         class="fa-solid fa-worm"></i></button>
+
+               
+               
+            </div>
+
+            <div class="map-icons">
+                <button class="map-icon" id="search-icon" title="Search"><i class="fas fa-search"></i></button>
+                <!-- <h6 class="h6"> Search </h6>  -->
+               
+                <button class="map-icon" id="table_icon" title="Summary Data" onclick="summary_table()"><i
+                        class="fas fa-table "></i></button>
+              <!--   <h6 class="h6"> Summary </h6>  -->
+
+                <button class="map-icon" id="query_btn" onclick="query_panel1()" title="Query Panel"><i
+                        class="fas fa-window-maximize"></i></button>
+              <!--   <h6 class="h6"> Query </h6>  -->
+			  
+			  <button class="map-icon" id="information-icon" title="Information" onclick="showSelectedRoadsLayer()"><i
+			            class="fa fa-info"></i></button>
+
+                <button class="map-icon" id="clear-icon" title="Clear" onclick="delete_layers()"><i
+                        class="fa fa-trash"></i></button>
+             <!--    <h6 class="h6">Clear</h6>  -->
+            </div>
+			
+			<div id="loadingSpinner" style="display:none; margin-top:2%;  margin-left:50%; position:absolute;">
+			  <div class="spinner"></div>
+			  <div id="progressLabel" style="color:#f5f855; margin-top:15%; font-size:22px;z-index: 1000;position: relative;">
+			  </div>
+        </div>
+        <!-------------------- map section end -------------------->
+
+        <!---------------------- query panel section start -------------------------->
+        <div id="query_tab" class="query-tab">
+            <span class="tab-cancel-icon"><i class="fas fa-times cancel-icon"></i></span>
+            <nav>
+                <div class="nav nav-tabs" id="nav-tab" role="tablist" style="font-size:11px;">
+                    <button class="nav-link " id="nav-attributes-tab" data-bs-toggle="tab"
+                        data-bs-target="#nav-attributes" type="button" role="tab" aria-controls="nav-attributes"
+                        aria-selected="true" style="font-size:12px;color:rgb(0, 0, 0)">Select by Attributes</button>
+                    <button class="nav-link" id="nav-draw-tab" data-bs-toggle="tab" data-bs-target="#nav-draw"
+                        type="button" role="tab" aria-controls="nav-draw" aria-selected="false"
+                        style="font-size:12px;color:rgb(0, 0, 0)">Select by Draw</button>
+                </div>
+            </nav>
+            <div class="tab-content" id="nav-tabContent">
+                <div class="tab-pane fade show active" id="nav-attributes" role="tabpanel"
+                    aria-labelledby="nav-attributes-tab">
+
+                    <select id="layer" class="form-select form-select-sm" aria-label=".form-select-sm example">
+                        <option selected>Select Layer</option>
+                    </select>
+                    <br>
+
+                    <select id="attributes" class="form-select form-select-sm" aria-label=".form-select-sm example">
+                        <option selected>Select Attribute</option>
+                    </select>
+                    <br>
+
+                    <select id="operator" class="form-select form-select-sm" aria-label=".form-select-sm example">
+                        <option selected>Select Operator</option>
+                    </select>
+                    <br>
+
+                    <input type="text" class="form-control form-select-sm" id="value" placeholder="Enter Value"
+                        name="value">
+                    <br>
+                    <button id="load-layer" onclick="query()" type="button" style="margin-left:10px;"
+                        class="btn btn-danger btn-sm">Load Layer</button>
+                    <br><br>
+                </div>
+
+                <div class="tab-pane fade" id="nav-draw" role="tabpanel" aria-labelledby="nav-draw-tab">
+
+                    <select id="layer1" class="form-select form-select-sm" aria-label=".form-select-sm example">
+                        <option selected>Select Layer</option>
+                    </select>
+                    <br>
+
+                    <select id="draw_type" class="form-select form-select-sm" aria-label=".form-select-sm example">
+                        <option value="select">Select Shape</option>
+                        <option value="Square">Square</option>
+                        <option value="Box">Box</option>
+                        <option value="Polygon">Polygon</option>
+                        <option value="Star">Star</option>
+                        <option value="clear">Clear</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div id="table_data" style="font-size:15px;"></div>
+        <!------------------ query panel section end--------------------->
+
+        <!------------------ measure-options section start ----------------->
+        <div class="measure-options" id="measure-tab">
+            <span class="tab-cancel-icon"><i class="fas fa-times cancel-icon"></i></span>
+            <label for="layer" style="margin-left:15px;">Measure Options</label>
+            <button onclick="startLineString()"><b>Line String</b></button>
+            <button onclick="startPolygon()"><b>Polygon</b></button>
+            <button onclick="clearMeasurement()"><b>Clear Measurement</b></button>
+        </div>
+        <!------------------- measure-options section end ----------------->
+
+        <!-------------------- zone wise road filter start -------------------------->
+        <div id="road-filter" class="road-filter">
+             <ul>
+                <label style="margin-left:20px;"><b style="color: black;">Select Roads</b></label>
+                <li><a class="dropdown"> Lucknow All Roads &raquo;</a>
+                    <ul class="dropdown-menu">
+                         <li>
+                                    <a class="dropdown" id="Priority_Data">Priority Based Road &raquo;</a>
+                                    <ul class="dropdown-menu dropdown-submenu">
+                                        <li id="P1"><a class="dropdown-item">First Priority</a></li>
+                                        <li id="P2"><a class="dropdown-item">Second Priority</a></li>
+                                        <li id="Not_Eligible"><a class="dropdown-item">Not Eligible</a></li>
+
+                                    </ul>
+                                </li> 
+
+								
+								<li>
+								 <a class="dropdown" id="Category"
+								 onclick="updateAyodhyaRoadLayer('Category'); updateNavBarWithFunctionName('Category wise Road ');">Road
+								 Category &raquo;</a>
+								 <ul class="dropdown-menu dropdown-submenu">
+
+								<li id="Local Street"><a class="dropdown-item"
+								 onclick="Lucknow_TypeSub_cat('category','Local Street'); updateNavBarWithFunctionName('Road Category : Local Street');">Local
+							      Street</a>
+							  </li>
+								<li id="Collector"><a class="dropdown-item"
+								onclick="Lucknow_TypeSub_cat('category','Collector'); updateNavBarWithFunctionName('Road Category : Collector');">Collector</a>
+								</li>
+								<li id="Arterial"><a class="dropdown-item"
+								onclick="Lucknow_TypeSub_cat('category','Arterial'); updateNavBarWithFunctionName('Road Category : Arterial');">Arterial</a>
+								 </li>
+								<li id="Sub Arterial"><a class="dropdown-item"
+								onclick="Lucknow_TypeSub_cat('category','Sub Arterial'); updateNavBarWithFunctionName('Road Category : Sub Arterial');">Sub Arterial</a>
+								</li>
+							
+								</ul>
+								</li>
+								
+								
+                        <li>
+                            <a class="dropdown" id="Condition"
+                                onclick="updateAyodhyaRoadLayer('condition'); updateNavBarWithFunctionName('Lucknow Road Condition');">
+                                Road Condition &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Good"><a class="dropdown-item"
+                                        onclick="Lucknow_Condition_cat('condition','Good'); updateNavBarWithFunctionName('Road Condition : Good');">Good</a>
+                                </li>
+                                <li id="Moderate"><a class="dropdown-item"
+                                        onclick="Lucknow_Condition_cat('condition','Moderate'); updateNavBarWithFunctionName('Road Condition :  Moderate');">Moderate</a>
+                                </li>
+                                <li id="Poor"><a class="dropdown-item"
+                                        onclick="Lucknow_Condition_cat('condition','Poor'); updateNavBarWithFunctionName('Road Condition :  Poor');">Poor</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Material"
+                                onclick="updateAyodhyaRoadLayer('material'); updateNavBarWithFunctionName('Lucknow Road Material');">Road
+                                Material &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Bitumen"><a class="dropdown-item"
+                                        onclick="Lucknow_Material_cat('material','Bitumen'); updateNavBarWithFunctionName('Road Material :  Bitumen');">Bitumen</a>
+                                </li>
+                                <li id="BOE"><a class="dropdown-item"
+                                        onclick="Lucknow_Material_cat('material','BOE'); updateNavBarWithFunctionName('Road Material :  BOE');">BOE</a>
+                                </li>
+                                <li id="CC"><a class="dropdown-item"
+                                        onclick="Lucknow_Material_cat('material','CC'); updateNavBarWithFunctionName('Road Material :  CC');">CC</a>
+                                </li>
+                                <li id="Interlocking"><a class="dropdown-item"
+                                        onclick="Lucknow_Material_cat('material','Interlocking'); updateNavBarWithFunctionName('Road Material :  Interlocking');">Interlocking</a>
+                                </li>
+                                <li id="Kachcha"><a class="dropdown-item"
+                                        onclick="Lucknow_Material_cat('material','Kachcha'); updateNavBarWithFunctionName('Road Material :  Kachcha');">Kachcha</a>
+                                </li>
+                                <li id="Stone"><a class="dropdown-item"
+                                            onclick="Lucknow_Material_cat('material','Stone'); updateNavBarWithFunctionName('Road Material :  Not Define');">Stone</a>
+                                    </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Ownership"
+                                onclick="updateAyodhyaRoadLayer('ownership'); updateNavBarWithFunctionName('Lucknow Road Ownership');">Road
+                                Ownership &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <!-- <li id="NHAI"><a class="dropdown-item"
+                                        onclick="Lucknow_Ownership_cat('ownership','NHAI'); updateNavBarWithFunctionName('Road Ownership :  National Highways Authority of India(NHAI)');">NHAI
+                                    </a></li> -->
+                                <li id="LNN"><a class="dropdown-item"
+                                        onclick="Lucknow_Ownership_cat('ownership','LNN'); updateNavBarWithFunctionName('Road Ownership :  Lucknow Nagar Nigam(LNN)');">Lucknow
+                                        Nagar Nigam
+                                    </a></li>
+                                <li id="Private Road"><a class="dropdown-item"
+                                        onclick="Lucknow_Ownership_cat('ownership','Private Road'); updateNavBarWithFunctionName('Road Ownership :  Private Road');">Private
+                                        Road</a>
+                                </li>
+                                <li id="PWD"><a class="dropdown-item"
+                                        onclick="Lucknow_Ownership_cat('ownership','PWD'); updateNavBarWithFunctionName('Road Ownership :  PWD');">PWD
+                                    </a></li>
+                                <li id="Railway"><a class="dropdown-item"
+                                        onclick="Lucknow_Ownership_cat('ownership','Railway'); updateNavBarWithFunctionName('Road Ownership :  Railway');">
+                                        Railway </a></li>
+                                <li id="Development_Authority"><a class="dropdown-item"
+                                        onclick="Lucknow_Ownership_cat('ownership','Development Authority'); updateNavBarWithFunctionName('Road Ownership :  Development Authority');">
+                                        Development Authority
+                                    </a></li>
+                                <!-- <li id="Defence"><a class="dropdown-item"
+                                        onclick="Lucknow_Ownership_cat('ownership','Defence'); updateNavBarWithFunctionName('Road Ownership :  Defence');">
+                                        Defence </a></li> -->
+                               
+                                <li id="Departmental Road"><a class="dropdown-item"
+                                        onclick="Lucknow_Ownership_cat('ownership','Department Roads'); updateNavBarWithFunctionName('Road Ownership :  Department Roads');">
+                                        Department Roads </a></li>
+                                <li id="Institutional Road"><a class="dropdown-item"
+                                        onclick="Lucknow_Ownership_cat('ownership','Institutional Road'); updateNavBarWithFunctionName('Road Ownership :  Institutional Road');">
+                                        Institutional Road </a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="CUS" 
+                                onclick="updateAyodhyaRoadLayer('cus'); updateNavBarWithFunctionName('Lucknow Road CUS ');">
+                                Road CUS &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu ward-list">
+                            
+                            
+                                <li id="14th_Finance"><a class="dropdown-item"
+                                        onclick="Lucknow_CUS_cat('cus','14th Finance'); updateNavBarWithFunctionName('Road CUS : 14th Finance');">14th
+                                        Finance</a>
+                                </li>
+                                <li id="15th_Finance"><a class="dropdown-item"
+                                        onclick="Lucknow_CUS_cat('cus','15th Finance'); updateNavBarWithFunctionName('Road CUS : 15th Finance');">15th
+                                        Finance</a>
+                                </li>
+                                <li id="Nagar_Nigam_Nidhi"><a class="dropdown-item"
+                                        onclick="Lucknow_CUS_cat('cus','Nagar Nigam Nidhi'); updateNavBarWithFunctionName('Road CUS : Nagar Nigam Nidhi');">Nagar
+                                        Nigam Nidhi</a>
+                                </li>
+                                <li id="PWD"><a class="dropdown-item"
+                                        onclick="Lucknow_CUS_cat('cus','PWD'); updateNavBarWithFunctionName('Road CUS : PWD');">PWD</a>
+                                </li>
+                                <li id="Railway"><a class="dropdown-item"
+                                        onclick="Lucknow_CUS_cat('cus','Railway'); updateNavBarWithFunctionName('Road CUS : Railway');">Railway</a>
+                                </li>
+                                <li id="LDA"><a class="dropdown-item"
+                                        onclick="Lucknow_CUS_cat('cus','LDA'); updateNavBarWithFunctionName('Road CUS : LDA');">LDA</a>
+                                </li>
+                                <li id="NA"><a class="dropdown-item"
+                                        onclick="Lucknow_CUS_cat('cus','NA'); updateNavBarWithFunctionName('Road CUS : NA');">NA</a>
+                                </li>
+                                <li id="Others"><a class="dropdown-item"
+                                        onclick="Lucknow_CUS_cat('cus_class','Others'); updateNavBarWithFunctionName('Road CUS : Others');">Others</a>
+                                </li>
+                            
+                            
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li><a class="dropdown" id="Zone1"
+                        onclick="Lucknow_Zone_no('zone_no','1'); updateNavBarWithFunctionName('Zone 1 Road ');">
+                        Zone 1 &raquo;</a>
+                    <ul class="dropdown-menu ">
+                        <li>
+                            <a class="dropdown" id="Ward">Wards &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Ward17"><a class="dropdown-item"
+                                        onclick="Lucknow_Ward_no('ward_no','17'); updateNavBarWithFunctionName('Ward 17 Road ');">Ward 17</a></li>
+                                <li id="Ward28"><a class="dropdown-item"
+                                        onclick="Lucknow_Ward_no('ward_no','28'); updateNavBarWithFunctionName('Ward 28 Road ');">Ward 28</a></li>
+                                <li id="Ward33"><a class="dropdown-item"
+                                        onclick="Lucknow_Ward_no('ward_no','33'); updateNavBarWithFunctionName('Ward 33 Road ');">Ward 33</a></li>
+                                <li id="Ward34"><a class="dropdown-item"
+                                        onclick="Lucknow_Ward_no('ward_no','34'); updateNavBarWithFunctionName('Ward 34 Road ');">Ward 34</a></li>
+                                <li id="Ward55"><a class="dropdown-item"
+                                        onclick="Lucknow_Ward_no('ward_no','55'); updateNavBarWithFunctionName('Ward 55 Road ');">Ward 55</a></li>
+                                <li id="Ward57"><a class="dropdown-item"
+                                        onclick="Lucknow_Ward_no('ward_no','57'); updateNavBarWithFunctionName('Ward 57 Road ');">Ward 57</a></li>
+                                <li id="Ward69"><a class="dropdown-item"
+                                        onclick="Lucknow_Ward_no('ward_no','69'); updateNavBarWithFunctionName('Ward 69 Road ');">Ward 69</a></li>
+                                <li id="Ward87"><a class="dropdown-item"
+                                        onclick="Lucknow_Ward_no('ward_no','87'); updateNavBarWithFunctionName('Ward 87 Road ');">Ward 87</a></li>
+                                <li id="Ward88"><a class="dropdown-item"
+                                        onclick="Lucknow_Ward_no('ward_no','88'); updateNavBarWithFunctionName('Ward 88 Road ');">Ward 88</a></li>
+                                <li id="Ward95"><a class="dropdown-item"
+                                        onclick="Lucknow_Ward_no('ward_no','95'); updateNavBarWithFunctionName('Ward 95 Road ');">Ward 95 </a></li>
+                                <li><a class="dropdown-item" id="Ward98"
+                                        onclick="Lucknow_Ward_no('ward_no','98'); updateNavBarWithFunctionName('Ward 98 Road ');">Ward 98</a></li>
+                                <li><a class="dropdown-item" id="Ward103"
+                                        onclick="Lucknow_Ward_no('ward_no','103'); updateNavBarWithFunctionName('Ward 103 Road ');">Ward 103</a></li>
+
+                            </ul>
+                        </li>
+
+                         <li>
+                            <a class="dropdown" id="AyodhayaDham_type"
+                                onclick="Lucknow_TypeSub_cat('zone_no','1'); updateNavBarWithFunctionName('Zone 1 Category wise Road ');">Road
+                                Category &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+
+                                <li id="Zone1_type_major"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('1','category','Local Street'); updateNavBarWithFunctionName('Zone 1 Road Category : Local Street');">Local
+                                        Street</a>
+                                </li>
+                                <li id="Zone1_type_Collector"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('1','category','Collector'); updateNavBarWithFunctionName('Zone 1 Road Category : Collector');">Collector</a>
+                                </li>
+                                <li id="Zone1_type_Arterial"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('1','category','Arterial'); updateNavBarWithFunctionName('Zone 1 Road Category : Arterial');">Arterial</a>
+                                </li>
+                                <li id="Zone1_type_Sub Arterial"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('1','category','Subarterial'); updateNavBarWithFunctionName('Zone 1 Road Category : Sub Arterial');">Sub Arterial</a>
+                                </li>
+                              
+                            </ul>
+                        </li>
+                       
+                        <li>
+                            <a class="dropdown" id="CivilLine_condition"
+                                onclick="Lucknow_Condition_cat('zone_no','1'); updateNavBarWithFunctionName('Zone 1 Condition wise Road ');">
+                                Road Condition &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Zone1_condition_good"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Condition('1','condition','Good'); updateNavBarWithFunctionName('Zone 1 Road Condition : Good');">Good</a>
+                                </li>
+                                <li id="Zone1_condition_moderate"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Condition('1','condition','Moderate'); updateNavBarWithFunctionName('Zone 1 Road Condition : Moderate');">Moderate</a>
+                                </li>
+                                <li id="Zone1_condition_poor"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Condition('1','condition','Poor'); updateNavBarWithFunctionName('Zone 1 Road Condition : Poor');">Poor</a>
+                                </li>
+                            
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="CivilLine_material"
+                                onclick="Lucknow_Material_cat('zone_no','1'); updateNavBarWithFunctionName('Zone 1 Material wise Road ');">Road
+                                Material &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="CivilLine_material_bitumen"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('1','material','Bitumen'); updateNavBarWithFunctionName('Zone 1 Road Material : Bitumen');">Bitumen</a>
+                                </li>
+                                <!-- <li id="CivilLine_material_BOE"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('1','material','BOE'); updateNavBarWithFunctionName('Zone 1 Road Material : BOE');">BOE</a>
+                                </li> -->
+                                <li id="CivilLine_material_CC"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('1','material','CC'); updateNavBarWithFunctionName('Zone 1 Road Material : CC');">CC</a>
+                                </li>
+                                <li id="CivilLine_material_interlocking"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('1','material','Interlocking'); updateNavBarWithFunctionName('Zone 1 Road Material : Interlocking');">Interlocking</a>
+                                </li>
+                                <li id="CivilLine_material_kachcha"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('1','material','Kachcha'); updateNavBarWithFunctionName('Zone 1 Road Material : Kachcha');">Kachcha</a>
+                                </li>
+                                <!-- <li id="CivilLine_material_NA"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('1','material','NA'); updateNavBarWithFunctionName('Zone 1 Road Material : NA');">Stone</a>
+                                </li> -->
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="CivilLine_ownership"
+                                onclick="Lucknow_Ownership_cat('zone_no','1'); updateNavBarWithFunctionName('Zone 1 Ownership wise Road ');">Road
+                                Ownership &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                               
+                                <li id="Zone1_ownership_LNN"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('1','ownership','LNN'); updateNavBarWithFunctionName('Zone 1 Road Ownership : Lucknow Nagar Nigam');">Lucknow
+                                        Nagar Nigam
+                                    </a></li>
+                               
+                                <li id="Zone1_ownership_PWD"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('1','ownership','PWD'); updateNavBarWithFunctionName('Zone 1 Road Ownership : PWD');">PWD
+                                    </a></li>
+                                <li id="Zone1_ownership_PrivateRoad"><a class="dropdown-item"
+                                                onclick="Lucknow_Zone_Ownership('1','ownership','Private Road'); updateNavBarWithFunctionName('Zone 1 Road Ownership : Private Road');">Private Road </a>
+                                        </li>
+                               
+                                <li id="Zone1_ownership_Railway"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('1','ownership','Railway'); updateNavBarWithFunctionName('Zone 1 Road Ownership : Railway');">
+                                        Railway </a></li>
+                                <li id="Zone1_ownership_Development Authority"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('1','ownership','Development Authority'); updateNavBarWithFunctionName('Zone 1 Road Ownership : Development Authority');">
+                                        Development Authority
+                                    </a></li>
+                               
+                               
+                                <li id="Zone1_ownership_DepartmentalRoad"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('1','ownership','Department Roads'); updateNavBarWithFunctionName('Zone 1 Road Ownership : Department Roads');">
+                                        Department Roads </a></li>
+                                <li id="Zone1_ownership_InstitutionalRoad"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('1','ownership','Institutional Road'); updateNavBarWithFunctionName('Zone 1 Road Ownership : Institutional Road');">
+                                        Institutional Road </a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="CUS"
+                                onclick="Lucknow_CUS_cat('zone_no','1'); updateNavBarWithFunctionName('Zone 1 Road CUS');">
+                                Road CUS &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu ward-list">
+                               
+                              
+                                 <li id="14th_Finance"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('1','cus','14th Finance'); updateNavBarWithFunctionName('Zone 1 Road CUS : 14th Finance');">14th
+                                        Finance</a>
+                                </li>
+                                <li id="15th_Finance"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('1','cus','15th Finance'); updateNavBarWithFunctionName('Zone 1 Road CUS : 15th Finance');">15th
+                                        Finance</a>
+                                </li>
+                                <li id="Nagar_Nigam_Nidhi"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('1','cus','Nagar Nigam Nidhi'); updateNavBarWithFunctionName('Zone 1 Road CUS : Nagar Nigam Nidhi');">Nagar
+                                        Nigam Nidhi</a>
+                                </li>
+                                <li id="PWD"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('1','cus','PWD'); updateNavBarWithFunctionName('Zone 1 Road CUS : PWD');">PWD</a>
+                                </li>
+                                <!-- <li id="Railway"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('1','cus','Railway'); updateNavBarWithFunctionName('Zone 1 Road CUS : Railway');">Railway</a>
+                                </li>
+                                <li id="LDA"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('1','cus','LDA'); updateNavBarWithFunctionName('Zone 1 Road CUS : LDA');">LDA</a>
+                                </li> -->
+                                <li id="NA"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('1','cus','NA'); updateNavBarWithFunctionName('Zone 1 Road CUS : NA');">NA</a>
+                                </li>
+                                <li id="Others"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('1','cus_class','Others'); updateNavBarWithFunctionName('Zone 1 Road CUS : Others');">Others</a>
+                                </li>
+                            
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li><a id="Zone 2" class="dropdown"
+                        onclick="Lucknow_Zone_no('zone_no','2'); updateNavBarWithFunctionName('Zone 2 Road ');">
+                        Zone 2 &raquo;</a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown" onclick="">Wards &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu ward-list">
+                                <li><a class="dropdown-item" id="Ward8"
+                                        onclick="Lucknow_Ward_no('ward_no','8'); updateNavBarWithFunctionName('Ward 8 Road ');">Ward
+                                        8</a></li>
+                                <li><a class="dropdown-item" id="Ward21"
+                                        onclick="Lucknow_Ward_no('ward_no','21'); updateNavBarWithFunctionName('Ward 21 Road ');">Ward
+                                        21</a></li>
+                                <li><a class="dropdown-item" id="Ward26"
+                                        onclick="Lucknow_Ward_no('ward_no','26'); updateNavBarWithFunctionName('Ward 26 Road ');">Ward
+                                        26</a></li>
+                               
+                                <li><a class="dropdown-item" id="Ward36"
+                                        onclick="Lucknow_Ward_no('ward_no','36'); updateNavBarWithFunctionName('Ward 36 Road ');">Ward
+                                        36</a></li>
+                                <li><a class="dropdown-item" id="Ward41"
+                                        onclick="Lucknow_Ward_no('ward_no','41'); updateNavBarWithFunctionName('Ward 41 Road ');">Ward
+                                        41</a></li>
+                                <li><a class="dropdown-item" id="Ward46"
+                                        onclick="Lucknow_Ward_no('ward_no','46'); updateNavBarWithFunctionName('Ward 46 Road ');">Ward
+                                        46</a></li>
+                                <li><a class="dropdown-item" id="Ward58"
+                                        onclick="Lucknow_Ward_no('ward_no','58'); updateNavBarWithFunctionName('Ward 58 Road ');">Ward
+                                        58</a></li>
+                                <li><a class="dropdown-item" id="Ward61"
+                                        onclick="Lucknow_Ward_no('ward_no','61'); updateNavBarWithFunctionName('Ward 61 Road ');">Ward
+                                        61 </a></li>
+                                <li><a class="dropdown-item" id="Ward78"
+                                        onclick="Lucknow_Ward_no('ward_no','78'); updateNavBarWithFunctionName('Ward 78 Road ');">Ward
+                                        78</a></li>
+                                <li><a class="dropdown-item" id="Ward79"
+                                        onclick="Lucknow_Ward_no('ward_no','79'); updateNavBarWithFunctionName('Ward 79 Road ');">Ward
+                                        79</a></li>
+
+                                <li><a class="dropdown-item" id="Ward90"
+                                        onclick="Lucknow_Ward_no('ward_no','90'); updateNavBarWithFunctionName('Ward 90 Road ');">Ward
+                                        90</a></li>
+
+                                <li><a class="dropdown-item" id="Ward104"
+                                        onclick="Lucknow_Ward_no('ward_no','104'); updateNavBarWithFunctionName('Ward 104 Road ');">Ward
+                                        104</a></li>
+                                <li><a class="dropdown-item" id="Ward107"
+                                        onclick="Lucknow_Ward_no('ward_no','107'); updateNavBarWithFunctionName('Ward 107 Road ');">Ward
+                                        107</a></li>
+
+
+                            </ul>
+                        </li>
+
+                         <li>
+                            <a class="dropdown" id="AyodhayaDham_type"
+                                onclick="Lucknow_TypeSub_cat('zone_no','2'); updateNavBarWithFunctionName('Zone 2 Category wise Road  ');">Road
+                                Category &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+
+                                <li id="Zone2_type_major"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('2','category','Local Street'); updateNavBarWithFunctionName('Zone 2 Road Category : Local Street');">Local
+                                        Street</a>
+                                </li>
+                                <li id="Zone2_type_Collector"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('2','category','Collector'); updateNavBarWithFunctionName('Zone 2 Road Category : Collector');">Collector</a>
+                                </li>
+                                <!-- <li id="Zone2_type_Arterial"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('2','category','Arterial'); updateNavBarWithFunctionName('Zone 2 Road Category : Arterial');">Arterial</a>
+                                </li> -->
+                                <li id="Zone2_type_Sub Arterial"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('2','category','Subarterial'); updateNavBarWithFunctionName('Zone 2 Road Category : Sub Arterial');">Sub Arterial</a>
+                                </li>
+                            
+                            </ul>
+                        </li>
+                       
+                        <li>
+                            <a class="dropdown" id="Zone2_condition"
+                                onclick="Lucknow_Condition_cat('zone_no','2'); updateNavBarWithFunctionName('Zone 2 Condition wise Road ');">
+                                Road Condition &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Zone2_condition_good"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Condition('2','condition','Good'); updateNavBarWithFunctionName('Zone 2 Road Condition : Good ');">Good</a>
+                                </li>
+                                <li id="Zone2_condition_moderate"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Condition('2','condition','Moderate'); updateNavBarWithFunctionName('Zone 2 Road Condition : Moderate ');">Moderate</a>
+                                </li>
+                                <li id="Zone2_condition_poor"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Condition('2','condition','Poor'); updateNavBarWithFunctionName('Zone 2 Road Condition : Poor ');">Poor</a>
+                                </li>
+                           
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone2_material"
+                                onclick="Lucknow_Material_cat('zone_no','2'); updateNavBarWithFunctionName('Zone 2 Material wise Road ');">Road
+                                Material &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Zone2_material_bitumen"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('2','material','Bitumen'); updateNavBarWithFunctionName('Zone 2 Road Material : Bitumen');">Bitumen</a>
+                                </li>
+                                <li id="Zone2_material_BOE"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('2','material','BOE'); updateNavBarWithFunctionName('Zone 2 Road Material : BOE');">BOE</a>
+                                </li>
+                                <li id="Zone2_material_CC"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('2','material','CC'); updateNavBarWithFunctionName('Zone 2 Road Material : CC');">CC</a>
+                                </li>
+                                <li id="Zone2_material_interlocking"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('2','material','Interlocking'); updateNavBarWithFunctionName('Zone 2 Road Material : Interlocking');">Interlocking</a>
+                                </li>
+                                <li id="Zone2_material_kachcha"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('2','material','Kachcha'); updateNavBarWithFunctionName('Zone 2 Road Material : Kachcha');">Kachcha</a>
+                                </li>
+                                <!-- <li id="Zone2_material_kachcha"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('2','material','NA'); updateNavBarWithFunctionName('Zone 2 Road Material : NA');">Stone</a>
+                                </li> -->
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone2_ownership"
+                                onclick="Lucknow_Ownership_cat('zone_no','2'); updateNavBarWithFunctionName('GovindNagar Ownership wise Road ');">Road
+                                Ownership &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                              
+                                <li id="Zone2_ownership_LNN"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('2','ownership','LNN'); updateNavBarWithFunctionName('Zone 2 Road Ownership : Lucknow Nagar Nigam');">Lucknow
+                                        Nagar Nigam
+                                    </a></li>
+                               
+                                <li id="Zone2_ownership_PrivateRoad"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('2','ownership','Private Road'); updateNavBarWithFunctionName('Zone 2 Road Ownership : Private Road');">Private
+                                        Road</a>
+                                </li>
+                                <li id="Zone2_ownership_PWD"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('2','ownership','PWD'); updateNavBarWithFunctionName('Zone 2 Road Ownership : PWD');">PWD
+                                    </a></li>
+                                <li id="Zone2_ownership_Railway"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('2','ownership','Railway'); updateNavBarWithFunctionName('Zone 2 Road Ownership : Railway');">
+                                        Railway </a></li>
+                                <li id="Zone2_ownership_Development Authority"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('2','ownership','Development Authority'); updateNavBarWithFunctionName('Zone 2 Road Ownership : Development Authority');">
+                                        Development Authority
+                                    </a></li>
+                              
+                               
+                                <li id="Zone2_ownership_DepartmentalRoad"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('2','ownership','Department Roads'); updateNavBarWithFunctionName('Zone 2 Road Ownership : Department Roads');">
+                                        Department Roads </a></li>
+                                <li id="Zone2_ownership_InstitutionalRoad"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('2','ownership','Institutional Road'); updateNavBarWithFunctionName('Zone 2 Road Ownership : Institutional Road');">
+                                        Institutional Road </a></li>
+                            </ul>
+
+                        </li>
+                        <li>
+                            <a class="dropdown" id="CUS"
+                                onclick="Lucknow_CUS_cat('zone_no','2'); updateNavBarWithFunctionName('Zone 2 Road CUS');">
+                                Road CUS &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu ward-list">
+                                
+                                 <li id="14th_Finance"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('2','cus','14th Finance'); updateNavBarWithFunctionName('Zone 2 Road CUS : 14th Finance');">14th
+                                        Finance</a>
+                                </li>
+                                <li id="15th_Finance"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('2','cus','15th Finance'); updateNavBarWithFunctionName('Zone 2 Road CUS : 15th Finance');">15th
+                                        Finance</a>
+                                </li>
+                                <li id="Nagar_Nigam_Nidhi"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('2','cus','Nagar Nigam Nidhi'); updateNavBarWithFunctionName('Zone 2 Road CUS : Nagar Nigam Nidhi');">Nagar
+                                        Nigam Nidhi</a>
+                                </li>
+                                <li id="PWD"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('2','cus','PWD'); updateNavBarWithFunctionName('Zone 2 Road CUS : PWD');">PWD</a>
+                                </li>
+                                <li id="Railway"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('2','cus','Railway'); updateNavBarWithFunctionName('Zone 2 Road CUS : Railway');">Railway</a>
+                                </li>
+                                <li id="LDA"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('2','cus','LDA'); updateNavBarWithFunctionName('Zone 2 Road CUS : LDA');">LDA</a>
+                                </li>
+                                <li id="NA"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('2','cus','NA'); updateNavBarWithFunctionName('Zone 2 Road CUS : NA');">NA</a>
+                                </li>
+                                <li id="Others"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('2','cus_class','Others'); updateNavBarWithFunctionName('Zone 2 Road CUS : Others');">Others</a>
+                                </li>
+                               
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li><a id="Zone3" class="dropdown"
+                        onclick="Lucknow_Zone_no('zone_no','3'); updateNavBarWithFunctionName('Zone 3 Road ');">
+                        Zone 3 &raquo;</a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown" onclick="">Wards &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu ward-list">
+                                <li><a class="dropdown-item" id="Ward16"
+                                        onclick="Lucknow_Ward_no('ward_no','16'); updateNavBarWithFunctionName('Ward 16 Road ');">Ward
+                                        16</a></li>
+
+                                <li><a class="dropdown-item" id="Ward22"
+                                        onclick="Lucknow_Ward_no('ward_no','22'); updateNavBarWithFunctionName('Ward 22 Road ');">Ward
+                                        22</a></li>
+                                <li><a class="dropdown-item" id="Ward31"
+                                        onclick="Lucknow_Ward_no('ward_no','31'); updateNavBarWithFunctionName('Ward 31 Road ');">Ward
+                                        31</a></li>
+                                <li><a class="dropdown-item" id="Ward44"
+                                        onclick="Lucknow_Ward_no('ward_no','44'); updateNavBarWithFunctionName('Ward 44 Road ');">Ward
+                                        44</a></li>
+                                <li><a class="dropdown-item" id="Ward47"
+                                        onclick="Lucknow_Ward_no('ward_no','47'); updateNavBarWithFunctionName('Ward 47 Road ');">Ward
+                                        47</a></li>
+                                <li><a class="dropdown-item" id="Ward48"
+                                        onclick="Lucknow_Ward_no('ward_no','48'); updateNavBarWithFunctionName('Ward 48 Road ');">Ward
+                                        48</a></li>
+                                <li><a class="dropdown-item" id="Ward49"
+                                        onclick="Lucknow_Ward_no('ward_no','49'); updateNavBarWithFunctionName('Ward 49 Road ');">Ward
+                                        49</a></li>
+                                <li><a class="dropdown-item" id="Ward53"
+                                        onclick="Lucknow_Ward_no('ward_no','53'); updateNavBarWithFunctionName('Ward 53 Road ');">Ward
+                                        53</a></li>
+                                <li><a class="dropdown-item" id="Ward63"
+                                        onclick="Lucknow_Ward_no('ward_no','63'); updateNavBarWithFunctionName('Ward 63 Road ');">Ward
+                                        63</a></li>
+                                <li><a class="dropdown-item" id="Ward67"
+                                        onclick="Lucknow_Ward_no('ward_no','67'); updateNavBarWithFunctionName('Ward 67 Road ');">Ward
+                                        67</a></li>
+                                <li><a class="dropdown-item" id="Ward71"
+                                        onclick="Lucknow_Ward_no('ward_no','71'); updateNavBarWithFunctionName('Ward 71 Road ');">Ward
+                                        71</a></li>
+                                <li><a class="dropdown-item" id="Ward73"
+                                        onclick="Lucknow_Ward_no('ward_no','73'); updateNavBarWithFunctionName('Ward 73 Road ');">Ward
+                                        73</a></li>
+                                <li><a class="dropdown-item" id="Ward74"
+                                        onclick="Lucknow_Ward_no('ward_no','74'); updateNavBarWithFunctionName('Ward 74 Road ');">Ward
+                                        74</a></li>
+                                <li><a class="dropdown-item" id="Ward75"
+                                        onclick="Lucknow_Ward_no('ward_no','75'); updateNavBarWithFunctionName('Ward 75 Road ');">Ward
+                                        75</a></li>
+                                <li><a class="dropdown-item" id="Ward82"
+                                        onclick="Lucknow_Ward_no('ward_no','82'); updateNavBarWithFunctionName('Ward 82 Road ');">Ward
+                                        82</a></li>
+                                <li><a class="dropdown-item" id="Ward84"
+                                        onclick="Lucknow_Ward_no('ward_no','84'); updateNavBarWithFunctionName('Ward 84 Road ');">Ward
+                                        84</a></li>
+                                <li><a class="dropdown-item" id="Ward91"
+                                        onclick="Lucknow_Ward_no('ward_no','91'); updateNavBarWithFunctionName('Ward 91 Road ');">Ward
+                                        91</a></li>
+                                <li><a class="dropdown-item" id="Ward109"
+                                        onclick="Lucknow_Ward_no('ward_no','109'); updateNavBarWithFunctionName('Ward 109 Road ');">Ward
+                                        109</a></li>
+                                <li><a class="dropdown-item" id="Ward110"
+                                        onclick="Lucknow_Ward_no('ward_no','110'); updateNavBarWithFunctionName('Ward 110 Road ');">Ward
+                                        110</a></li>
+                            </ul>
+                        </li>
+
+                         <li>
+                            <a class="dropdown" id="AyodhayaDham_type"
+                                onclick="Lucknow_TypeSub_cat('zone_no','3'); updateNavBarWithFunctionName('Zone 3 Category wise Road  ');">Road
+                                Category &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+
+                                <li id="Zone3_type_major"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('3','category','Local Street'); updateNavBarWithFunctionName('Zone 3 Road Category : Local Street');">Local
+                                        Street</a>
+                                </li>
+                                <li id="Zone3_type_Collector"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('3','category','Collector'); updateNavBarWithFunctionName('Zone 3 Road Category : Collector');">Collector</a>
+                                </li>
+                                <li id="Zone3_type_Arterial"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('3','category','Arterial'); updateNavBarWithFunctionName('Zone 3 Road Category : Arterial');">Arterial</a>
+                                </li>
+                                <li id="Zone3_type_Sub Arterial"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('3','category','Subarterial'); updateNavBarWithFunctionName('Zone 3 Road Category : Sub Arterial');">Sub Arterial</a>
+                                </li>
+                            
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone3_condition"
+                                onclick="Lucknow_Condition_cat('zone_no','3'); updateNavBarWithFunctionName('Zone 3 Condition wise Road ');">
+                                Road Condition &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Zone3_condition_good"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Condition('3','condition','Good'); updateNavBarWithFunctionName('Zone 3 Road Condition : Good ');">Good</a>
+                                </li>
+                                <li id="Zone3_condition_moderate"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Condition('3','condition','Moderate'); updateNavBarWithFunctionName('Zone 3 Road Condition : Moderate ');">Moderate</a>
+                                </li>
+                                <li id="Zone3_condition_poor"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Condition('3','condition','Poor'); updateNavBarWithFunctionName('Zone 3 Road Condition : Poor ');">Poor</a>
+                                </li>
+                           
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone3_material"
+                                onclick="Lucknow_Material_cat('zone_no','3'); updateNavBarWithFunctionName('Zone 3 Material wise Road ');">Road
+                                Material &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Zone3_material_bitumen"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('3','material','Bitumen'); updateNavBarWithFunctionName('Zone 3 Road Material : Bitumen ');">Bitumen</a>
+                                </li>
+                                <!-- <li id="Zone3_material_BOE"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('3','material','BOE'); updateNavBarWithFunctionName('Zone 3 Road Material :BOE ');">BOE</a>
+                                </li> -->
+                                <li id="Zone3_material_CC"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('3','material','CC'); updateNavBarWithFunctionName('Zone 3 Road Material :CC ');">CC</a>
+                                </li>
+                                <li id="Zone3_material_interlocking"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('3','material','Interlocking'); updateNavBarWithFunctionName('Zone 3 Road Material :Interlocking ');">Interlocking</a>
+                                </li>
+                                <li id="Zone3_material_kachcha"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('3','material','Kachcha'); updateNavBarWithFunctionName('Zone 3 Road Material :Kachcha ');">Kachcha</a>
+                                </li>
+                                <!-- <li id="Zone3_material_NA"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('3','material','NA'); updateNavBarWithFunctionName('Zone 3 Road Material :Stone ');">Stone</a>
+                                </li> -->
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone3_ownership"
+                                onclick="Lucknow_Ownership_cat('zone_no','3'); updateNavBarWithFunctionName('Zone 3 Ownership wise Road ');">Road
+                                Ownership &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu ">
+                                <li id="Zone3_ownership_NHAI"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('3','ownership','NHAI'); updateNavBarWithFunctionName('Zone 3 Road Ownership : National Highways Authority of India');">NHAI
+                                    </a></li>
+                                <li id="Zone3_ownership_LNN"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('3','ownership','LNN'); updateNavBarWithFunctionName('Zone 3 Road Ownership : Lucknow Nagar Nigam');">Lucknow
+                                        Nagar Nigam
+                                    </a></li>
+                               
+                                <li id="Zone3_ownership_PrivateRoad"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('3','ownership','Private Road'); updateNavBarWithFunctionName('Zone 3 Road Ownership : Private Road');">Private
+                                        Road</a>
+                                </li>
+                                <li id="Zone3_ownership_PWD"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('3','ownership','PWD'); updateNavBarWithFunctionName('Zone 3 Road Ownership : PWD');">PWD
+                                    </a></li>
+                               
+                                <li id="Zone3_ownership_Development Authority"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('3','ownership','Development Authority'); updateNavBarWithFunctionName('Zone 3 Road Ownership : Development Authority');">
+                                        Development Authority
+                                    </a></li>
+                              
+                              
+                                <li id="Zone3_ownership_DepartmentalRoad"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('3','ownership','Department Roads'); updateNavBarWithFunctionName('Zone 3 Road Ownership : Department Roads');">
+                                        Department Roads </a></li>
+                                <li id="Zone3_ownership_InstitutionalRoad"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('3','ownership','Institutional Road'); updateNavBarWithFunctionName('Zone 3 Road Ownership : Institutional Road');">
+                                        Institutional Road </a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="CUS"
+                                onclick="Lucknow_CUS_cat('zone_no','3'); updateNavBarWithFunctionName('Zone 3 Zone CUS');">
+                                Road CUS &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu ward-list">
+                               
+                                 <!-- <li id="14th_Finance"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('3','cus','14th Finance'); updateNavBarWithFunctionName('Zone 3 Road CUS : 14th Finance');">14th
+                                        Finance</a>
+                                </li> -->
+                                <li id="15th_Finance"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('3','cus','15th Finance'); updateNavBarWithFunctionName('Zone 3 Road CUS : 15th Finance');">15th
+                                        Finance</a>
+                                </li>
+                                <li id="Nagar_Nigam_Nidhi"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('3','cus','Nagar Nigam Nidhi'); updateNavBarWithFunctionName('Zone 3 Road CUS : Nagar Nigam Nidhi');">Nagar
+                                        Nigam Nidhi</a>
+                                </li>
+                                <li id="PWD"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('3','cus','PWD'); updateNavBarWithFunctionName('Zone 3 Road CUS : PWD');">PWD</a>
+                                </li>
+                                <!-- <li id="Railway"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('3','cus','Railway'); updateNavBarWithFunctionName('Zone 3 Road CUS : Railway');">Railway</a>
+                                </li> -->
+                                <li id="LDA"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('3','cus','LDA'); updateNavBarWithFunctionName('Zone 3 Road CUS : LDA');">LDA</a>
+                                </li>
+                                <li id="NA"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('3','cus','NA'); updateNavBarWithFunctionName('Zone 3 Road CUS : NA');">NA</a>
+                                </li>
+                                <li id="Others"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('3','cus_class','Others'); updateNavBarWithFunctionName('Zone 3 Road CUS : Others');">Others</a>
+                                </li>
+
+
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li><a id="Zone4" class="dropdown"
+                        onclick="Lucknow_Zone_no('zone_no','4'); updateNavBarWithFunctionName('Zone 4 Road ');">
+                        Zone 4 &raquo;</a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown" onclick="">Wards &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu ward-list">
+
+                                <li><a class="dropdown-item" id="Ward12"
+                                        onclick="Lucknow_Ward_no('ward_no','12'); updateNavBarWithFunctionName('Ward 12 Road ');">Ward
+                                        12</a></li>
+                                <li><a class="dropdown-item" id="Ward14"
+                                        onclick="Lucknow_Ward_no('ward_no','14'); updateNavBarWithFunctionName('Ward 14 Road ');">Ward
+                                        14</a></li>
+                                <li><a class="dropdown-item" id="Ward37"
+                                        onclick="Lucknow_Ward_no('ward_no','37'); updateNavBarWithFunctionName('Ward 37 Road ');">Ward
+                                        37</a></li>
+
+                                <li><a class="dropdown-item" id="Ward50"
+                                        onclick="Lucknow_Ward_no('ward_no','50'); updateNavBarWithFunctionName('Ward 50 Road ');">Ward
+                                        50</a></li>
+                                <li><a class="dropdown-item" id="Ward59"
+                                        onclick="Lucknow_Ward_no('ward_no','59'); updateNavBarWithFunctionName('Ward 59 Road ');">Ward
+                                        59</a></li>
+                                <li><a class="dropdown-item" id="Ward62"
+                                        onclick="Lucknow_Ward_no('ward_no','62'); updateNavBarWithFunctionName('Ward 62 Road ');">Ward
+                                        62</a></li>
+                                <li><a class="dropdown-item" id="Ward66"
+                                        onclick="Lucknow_Ward_no('ward_no','66'); updateNavBarWithFunctionName('Ward 66 Road ');">Ward
+                                        66</a></li>
+                                <li><a class="dropdown-item" id="Ward70"
+                                        onclick="Lucknow_Ward_no('ward_no','70'); updateNavBarWithFunctionName('Ward 70 Road ');">Ward
+                                        70</a></li>
+                                <li><a class="dropdown-item" id="Ward76"
+                                        onclick="Lucknow_Ward_no('ward_no','76'); updateNavBarWithFunctionName('Ward 76 Road ');">Ward
+                                        76</a></li>
+
+                                <li><a class="dropdown-item" id="Ward100"
+                                        onclick="Lucknow_Ward_no('ward_no','100'); updateNavBarWithFunctionName('Ward 100 Road ');">Ward
+                                        100</a></li>
+                            </ul>
+                        </li>
+
+                         <li>
+                            <a class="dropdown" id="AyodhayaDham_type"
+                                onclick="Lucknow_TypeSub_cat('zone_no','4'); updateNavBarWithFunctionName('Zone 4 Category wise Road  ');">Road
+                                Category &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+
+                                <li id="Zone4_type_major"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('4','category','Local Street'); updateNavBarWithFunctionName('Zone 4 Road Category : Local Street');">Local
+                                        Street</a>
+                                </li>
+                                <li id="Zone4_type_Collector"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('4','category','Collector'); updateNavBarWithFunctionName('Zone 4 Road Category : Collector');">Collector</a>
+                                </li>
+                                <li id="Zone4_type_Arterial"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('4','category','Arterial'); updateNavBarWithFunctionName('Zone 4 Road Category : Arterial');">Arterial</a>
+                                </li>
+                                <li id="Zone4_type_Sub Arterial"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('4','category','Subarterial'); updateNavBarWithFunctionName('Zone 4 Road Category : Sub Arterial');">Sub Arterial</a>
+                                </li>
+                              
+                            </ul>
+                        </li>
+                       
+                        <li>
+                            <a class="dropdown" id="Zone4_condition"
+                                onclick="Lucknow_Condition_cat('zone_no','4'); updateNavBarWithFunctionName('Zone 4 Condition wise Road ');">
+                                Road Condition &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Zone4_condition_good"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Condition('4','condition','Good'); updateNavBarWithFunctionName('Zone 4 Road Condition : Good ');">Good</a>
+                                </li>
+                                <li id="Zone4_condition_moderate"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Condition('4','condition','Moderate'); updateNavBarWithFunctionName('Zone 4 Road Condition : Moderate ');">Moderate</a>
+                                </li>
+                                <li id="Zone4_condition_poor"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Condition('4','condition','Poor'); updateNavBarWithFunctionName('Zone 4 Road Condition : Poor ');">Poor</a>
+                                </li>
+                            
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone4_material"
+                                onclick="Lucknow_Material_cat('zone_no','4'); updateNavBarWithFunctionName('Zone 4 Material wise Road ');">Road
+                                Material &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Zone4_material_bitumen"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('4','material','Bitumen'); updateNavBarWithFunctionName('Zone 4 Road Material : Bitumen ');">Bitumen</a>
+                                </li>
+                                <li id="Zone4_material_BOE"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('4','material','BOE'); updateNavBarWithFunctionName('Zone 4 Road Material :BOE ');">BOE</a>
+                                </li>
+                                <li id="Zone4_material_CC"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('4','material','CC'); updateNavBarWithFunctionName('Zone 4 Road Material :CC ');">CC</a>
+                                </li>
+                                <li id="Zone4_material_interlocking"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('4','material','Interlocking'); updateNavBarWithFunctionName('Zone 4 Road Material :Interlocking ');">Interlocking</a>
+                                </li>
+                                <li id="Zone4_material_kachcha"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('4','material','Kachcha'); updateNavBarWithFunctionName('Zone 4 Road Material :Kachcha ');">Kachcha</a>
+                                </li>
+                                <!-- <li id="Zone4_material_NA"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('4','material','NA'); updateNavBarWithFunctionName('Zone 4 Road Material :Stone ');">Stone</a>
+                                </li> -->
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone4_ownership"
+                                onclick="Lucknow_Ownership_cat('zone_no','4'); updateNavBarWithFunctionName('Zone 4 Ownership wise Road ');">Road
+                                Ownership &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu cus-list">
+                                <li id="Zone4_ownership_NHAI"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('4','ownership','NHAI'); updateNavBarWithFunctionName('Zone 4 Road Ownership : National Highways Authority of India');">NHAI
+                                    </a></li>
+                                <li id="Zone4_ownership_LNN"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('4','ownership','LNN'); updateNavBarWithFunctionName('Zone 4 Road Ownership : Lucknow Nagar Nigam');">Lucknow
+                                        Nagar Nigam
+                                    </a></li>
+
+                                <li id="Zone4_ownership_PrivateRoad"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('4','ownership','Private Road'); updateNavBarWithFunctionName('Zone 4 Road Ownership : Private Road');">Private
+                                        Road</a>
+                                </li>
+                                <li id="Zone4_ownership_PWD"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('4','ownership','PWD'); updateNavBarWithFunctionName('Zone 4 Road Ownership : PWD');">PWD
+                                    </a></li>
+                               
+                                <li id="Zone4_ownership_Development Authority"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('4','ownership','Development Authority'); updateNavBarWithFunctionName('Zone 4 Road Ownership : Development Authority');">
+                                        Development Authority
+                                    </a></li>
+                                <li id="Zone4_ownership_Defence"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('4','ownership','Defence'); updateNavBarWithFunctionName('Zone 4 Road Ownership : Defence');">
+                                        Defence </a></li>
+                               
+                                <li id="Zone4_ownership_DepartmentalRoad"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('4','ownership','Department Roads'); updateNavBarWithFunctionName('Zone 4 Road Ownership : Department Roads');">
+                                        Department Roads </a></li>
+                                <li id="Zone4_ownership_InstitutionalRoad"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('4','ownership','Institutional Road'); updateNavBarWithFunctionName('Zone 4 Road Ownership : Institutional Road');">
+                                        Institutional Road </a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="CUS"
+                                onclick="Lucknow_CUS_cat('zone_no','4'); updateNavBarWithFunctionName('Zone 3 Road CUS');">
+                                Road CUS &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu cus-list">
+                                 
+                                 <li id="14th_Finance"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('4','cus','14th Finance'); updateNavBarWithFunctionName('Zone 4 Road CUS : 14th Finance');">14th
+                                        Finance</a>
+                                </li>
+                                <li id="15th_Finance"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('4','cus','15th Finance'); updateNavBarWithFunctionName('Zone 4 Road CUS : 15th Finance');">15th
+                                        Finance</a>
+                                </li>
+                                <li id="Nagar_Nigam_Nidhi"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('4','cus','Nagar Nigam Nidhi'); updateNavBarWithFunctionName('Zone 4 Road CUS : Nagar Nigam Nidhi');">Nagar
+                                        Nigam Nidhi</a>
+                                </li>
+                                <!-- <li id="PWD"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('4','cus','PWD'); updateNavBarWithFunctionName('Zone 4 Road CUS : PWD');">PWD</a>
+                                </li>
+                                <li id="Railway"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('4','cus','Railway'); updateNavBarWithFunctionName('Zone 4 Road CUS : Railway');">Railway</a>
+                                </li>
+                                <li id="LDA"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('4','cus','LDA'); updateNavBarWithFunctionName('Zone 4 Road CUS : LDA');">LDA</a>
+                                </li> -->
+                                <li id="NA"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('4','cus','NA'); updateNavBarWithFunctionName('Zone 4 Road CUS : NA');">NA</a>
+                                </li>
+                                <li id="Others"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('4','cus_class','Others'); updateNavBarWithFunctionName('Zone 4 Road CUS : Others');">Others</a>
+                                </li>
+
+
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li><a id="Zone5" class="dropdown"
+                        onclick="Lucknow_Zone_no('zone_no','5'); updateNavBarWithFunctionName('Zone 5  Road ');">
+                        Zone 5 &raquo;</a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown" onclick="">Wards &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu ward-list">
+
+                                <li><a class="dropdown-item" id="Ward10"
+                                        onclick="Lucknow_Ward_no('ward_no','10'); updateNavBarWithFunctionName('Ward 10 Road ');">Ward
+                                        10</a></li>
+                                <li><a class="dropdown-item" id="Ward18"
+                                        onclick="Lucknow_Ward_no('ward_no','18'); updateNavBarWithFunctionName('Ward 18 Road ');">Ward
+                                        18</a></li>
+                                <li><a class="dropdown-item" id="Ward23"
+                                        onclick="Lucknow_Ward_no('ward_no','23'); updateNavBarWithFunctionName('Ward 23 Road ');">Ward
+                                        23</a></li>
+                                <li><a class="dropdown-item" id="Ward25"
+                                        onclick="Lucknow_Ward_no('ward_no','25'); updateNavBarWithFunctionName('Ward 25 Road ');">Ward
+                                        25</a></li>
+                                <li><a class="dropdown-item" id="Ward36"
+                                        onclick="Lucknow_Ward_no('ward_no','36'); updateNavBarWithFunctionName('Ward 36 Road ');">Ward
+                                        36</a></li>
+                                <li><a class="dropdown-item" id="Ward41"
+                                        onclick="Lucknow_Ward_no('ward_no','41'); updateNavBarWithFunctionName('Ward 41 Road ');">Ward
+                                        41</a></li>
+                                <li><a class="dropdown-item" id="Ward45"
+                                        onclick="Lucknow_Ward_no('ward_no','45'); updateNavBarWithFunctionName('Ward 45 Road ');">Ward
+                                        45</a></li>
+                                <li><a class="dropdown-item" id="Ward54"
+                                        onclick="Lucknow_Ward_no('ward_no','54'); updateNavBarWithFunctionName('Ward 54 Road ');">Ward
+                                        54</a></li>
+                                <li><a class="dropdown-item" id="Ward65"
+                                        onclick="Lucknow_Ward_no('ward_no','65'); updateNavBarWithFunctionName('Ward 65 Road ');">Ward
+                                        65</a></li>
+
+                            </ul>
+                        </li>
+
+
+                         <li>
+                            <a class="dropdown" id="AyodhayaDham_type"
+                                onclick="Lucknow_TypeSub_cat('zone_no','5'); updateNavBarWithFunctionName('Zone 5 Category wise Road  ');">Road
+                                Category &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+
+                                <li id="Zone5_type_major"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('5','category','Local Street'); updateNavBarWithFunctionName('Zone 5 Road Category : Local Street');">Local
+                                        Street</a>
+                                </li>
+                                <li id="Zone5_type_Collector"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('5','category','Collector'); updateNavBarWithFunctionName('Zone 5 Road Category : Collector');">Collector</a>
+                                </li>
+                                <li id="Zone5_type_Arterial"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('5','category','Arterial'); updateNavBarWithFunctionName('Zone 5 Road Category : Arterial');">Arterial</a>
+                                </li>
+                                <li id="Zone5_type_Sub Arterial"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('5','category','Subarterial'); updateNavBarWithFunctionName('Zone 5 Road Category : Sub Arterial');">Sub Arterial</a>
+                                </li>
+                           
+                            </ul>
+                        </li>
+                       
+                        <li>
+                            <a class="dropdown" id="Zone5_condition"
+                                onclick="Lucknow_Condition_cat('zone_no','5'); updateNavBarWithFunctionName('Zone 5 Condition wise Road ');">
+                                Road Condition &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Zone5_condition_good"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Condition('5','condition','Good'); updateNavBarWithFunctionName('Zone 5 Road Condition : Good ');">Good</a>
+                                </li>
+                                <li id="Zone5_condition_moderate"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Condition('5','condition','Moderate'); updateNavBarWithFunctionName('Zone 5 Road Condition : Moderate ');">Moderate</a>
+                                </li>
+                                <li id="Zone5_condition_poor"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Condition('5','condition','Poor'); updateNavBarWithFunctionName('Zone 5 Road Condition : Poor ');">Poor</a>
+                                </li>
+                           
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone5_material"
+                                onclick="Lucknow_Material_cat('zone_no','5'); updateNavBarWithFunctionName('Zone5 Material wise Road ');">Road
+                                Material &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Zone5_material_bitumen"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('5','material','Bitumen'); updateNavBarWithFunctionName('Zone 5 Road Material : Bitumen ');">Bitumen</a>
+                                </li>
+                                <li id="Zone5_material_BOE"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('5','material','BOE'); updateNavBarWithFunctionName('Zone 5 Road Material :BOE ');">BOE</a>
+                                </li>
+                                <li id="Zone5_material_CC"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('5','material','CC'); updateNavBarWithFunctionName('Zone 5 Road Material :CC ');">CC</a>
+                                </li>
+                                <li id="Zone5_material_interlocking"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('5','material','Interlocking'); updateNavBarWithFunctionName('Zone 5 Road Material :Interlocking ');">Interlocking</a>
+                                </li>
+                                <li id="Zone5_material_kachcha"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('5','material','Kachcha'); updateNavBarWithFunctionName('Zone 5 Road Material :Kachcha ');">Kachcha</a>
+                                </li>
+                                <!-- <li id="Zone5_material_NA"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('5','material','NA'); updateNavBarWithFunctionName('Zone 5 Road Material :Stone ');">Stone</a>
+                                </li> -->
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone5_ownership"
+                                onclick="Lucknow_Ownership_cat('zone_no','5'); updateNavBarWithFunctionName('Zone 5 Ownership wise Road ');">Road
+                                Ownership &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu ward-list">
+                               
+                                <li id="Zone5_ownership_NNA"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('5','ownership','LNN'); updateNavBarWithFunctionName('Zone 5 Road Ownership : Lucknow Nagar Nigam');">Lucknow
+                                        Nagar Nigam
+                                    </a></li>
+
+                                <li id="Zone5_ownership_PrivateRoad"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('5','ownership','Private Road'); updateNavBarWithFunctionName('Zone 5 Road Ownership : Private Road');">Private
+                                        Road</a>
+                                </li>
+                                <li id="Zone5_ownership_PWD"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('5','ownership','PWD'); updateNavBarWithFunctionName('Zone 5 Road Ownership : PWD');">PWD
+                                    </a></li>
+                                <li id="Zone5_ownership_Railway"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('5','ownership','Railway'); updateNavBarWithFunctionName('Zone 5 Road Ownership : Railway');">
+                                        Railway </a></li>
+                             
+                                <li id="Zone5_ownership_Defence"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('5','ownership','Defence'); updateNavBarWithFunctionName('Zone 5 Road Ownership : Defence');">
+                                        Defence </a></li>
+                               
+                                <li id="Zone5_ownership_DepartmentalRoad"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('5','ownership','Department Roads'); updateNavBarWithFunctionName('Zone 5 Road Ownership : Department Roads');">
+                                        Department Roads </a></li>
+                               
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="CUS"
+                                onclick="Lucknow_CUS_cat('zone_no','5'); updateNavBarWithFunctionName('Zone 5 Road CUS');">
+                                Road CUS &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu cus-list ">
+                               <!-- <li id="14th_Finance"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('5','cus','14th Finance'); updateNavBarWithFunctionName('Zone 5 Road CUS : 14th Finance');">14th
+                                        Finance</a>
+                                </li> -->
+                                <li id="15th_Finance"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('5','cus','15th Finance'); updateNavBarWithFunctionName('Zone 5 Road CUS : 15th Finance');">15th
+                                        Finance</a>
+                                </li>
+                                <li id="Nagar_Nigam_Nidhi"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('5','cus','Nagar Nigam Nidhi'); updateNavBarWithFunctionName('Zone 5 Road CUS : Nagar Nigam Nidhi');">Nagar
+                                        Nigam Nidhi</a>
+                                </li>
+                                <li id="PWD"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('5','cus','PWD'); updateNavBarWithFunctionName('Zone 5 Road CUS : PWD');">PWD</a>
+                                </li>
+                                <li id="Railway"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('5','cus','Railway'); updateNavBarWithFunctionName('Zone 5 Road CUS : Railway');">Railway</a>
+                                </li>
+                                <!-- <li id="LDA"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('5','cus','LDA'); updateNavBarWithFunctionName('Zone 5 Road CUS : LDA');">LDA</a>
+                                </li> -->
+                                <li id="NA"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('5','cus','NA'); updateNavBarWithFunctionName('Zone 5 Road CUS : NA');">NA</a>
+                                </li>
+                                <li id="Others"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('5','cus_class','Others'); updateNavBarWithFunctionName('Zone 5 Road CUS : Others');">Others</a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li><a id="Zone6" class="dropdown"
+                        onclick="Lucknow_Zone_no('zone_no','6'); updateNavBarWithFunctionName('Zone 6 Road ');">
+                        Zone 6 &raquo;</a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown" onclick="">Wards &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu ward-list">
+                                <li><a class="dropdown-item" id="Ward7"
+                                        onclick="Lucknow_Ward_no('ward_no','7'); updateNavBarWithFunctionName('Ward 7 Road ');">Ward
+                                        7</a></li>
+                                <li><a class="dropdown-item" id="Ward9"
+                                        onclick="Lucknow_Ward_no('ward_no','9'); updateNavBarWithFunctionName('Ward 9 Road ');">Ward
+                                        9</a></li>
+                                <li><a class="dropdown-item" id="Ward20"
+                                        onclick="Lucknow_Ward_no('ward_no','20'); updateNavBarWithFunctionName('Ward 20 Road ');">Ward
+                                        20</a></li>
+                                <li><a class="dropdown-item" id="Ward24"
+                                        onclick="Lucknow_Ward_no('ward_no','24'); updateNavBarWithFunctionName('Ward 24 Road ');">Ward
+                                        24</a></li>
+                                <li><a class="dropdown-item" id="Ward27"
+                                        onclick="Lucknow_Ward_no('ward_no','27'); updateNavBarWithFunctionName('Ward 27 Road ');">Ward
+                                        27</a></li>
+
+                                <li><a class="dropdown-item" id="Ward32"
+                                        onclick="Lucknow_Ward_no('ward_no','32'); updateNavBarWithFunctionName('Ward 32 Road ');">Ward
+                                        32</a></li>
+                                <li><a class="dropdown-item" id="Ward38"
+                                        onclick="Lucknow_Ward_no('ward_no','38'); updateNavBarWithFunctionName('Ward 38 Road ');">Ward
+                                        38</a></li>
+                                <li><a class="dropdown-item" id="Ward39"
+                                        onclick="Lucknow_Ward_no('ward_no','39'); updateNavBarWithFunctionName('Ward 39 Road ');">Ward
+                                        39</a></li>
+                                <li><a class="dropdown-item" id="Ward52"
+                                        onclick="Lucknow_Ward_no('ward_no','52'); updateNavBarWithFunctionName('Ward 52 Road ');">Ward
+                                        52</a></li>
+
+
+                                <li><a class="dropdown-item" id="Ward78"
+                                        onclick="Lucknow_Ward_no('ward_no','78'); updateNavBarWithFunctionName('Ward 78 Road ');">Ward
+                                        78</a></li>
+                                <li><a class="dropdown-item" id="Ward81"
+                                        onclick="Lucknow_Ward_no('ward_no','81'); updateNavBarWithFunctionName('Ward 81 Road ');">Ward
+                                        81</a></li>
+                                <li><a class="dropdown-item" id="Ward83"
+                                        onclick="Lucknow_Ward_no('ward_no','83'); updateNavBarWithFunctionName('Ward 83 Road ');">Ward
+                                        83</a></li>
+                                <li><a class="dropdown-item" id="Ward85"
+                                        onclick="Lucknow_Ward_no('ward_no','85'); updateNavBarWithFunctionName('Ward 85 Road ');">Ward
+                                        85</a></li>
+
+                                <li><a class="dropdown-item" id="Ward89"
+                                        onclick="Lucknow_Ward_no('ward_no','89'); updateNavBarWithFunctionName('Ward 89 Road ');">Ward
+                                        89</a></li>
+                                <li><a class="dropdown-item" id="Ward93"
+                                        onclick="Lucknow_Ward_no('ward_no','93'); updateNavBarWithFunctionName('Ward 93 Road ');">Ward
+                                        93</a></li>
+                                <li><a class="dropdown-item" id="Ward94"
+                                        onclick="Lucknow_Ward_no('ward_no','94'); updateNavBarWithFunctionName('Ward 94 Road ');">Ward
+                                        94</a></li>
+                                <li><a class="dropdown-item" id="Ward97"
+                                        onclick="Lucknow_Ward_no('ward_no','97'); updateNavBarWithFunctionName('Ward 97 Road ');">Ward
+                                        97</a></li>
+                                <li><a class="dropdown-item" id="Ward99"
+                                        onclick="Lucknow_Ward_no('ward_no','99'); updateNavBarWithFunctionName('Ward 99 Road ');">Ward
+                                        99</a></li>
+                                <li><a class="dropdown-item" id="Ward101"
+                                        onclick="Lucknow_Ward_no('ward_no','101'); updateNavBarWithFunctionName('Ward 101 Road ');">Ward
+                                        101</a></li>
+                                <li><a class="dropdown-item" id="Ward102"
+                                        onclick="Lucknow_Ward_no('ward_no','102'); updateNavBarWithFunctionName('Ward 102 Road ');">Ward
+                                        102</a></li>
+                                <li><a class="dropdown-item" id="Ward105"
+                                        onclick="Lucknow_Ward_no('ward_no','105'); updateNavBarWithFunctionName('Ward 105 Road ');">Ward
+                                        105</a></li>
+                                <li><a class="dropdown-item" id="Ward108"
+                                        onclick="Lucknow_Ward_no('ward_no','108'); updateNavBarWithFunctionName('Ward 108 Road ');">Ward
+                                        108</a></li>
+
+                            </ul>
+                        </li>
+
+                         <li>
+                            <a class="dropdown" id="AyodhayaDham_type"
+                                onclick="Lucknow_TypeSub_cat('zone_no','6'); updateNavBarWithFunctionName('Zone 6 Category wise Road  ');">Road
+                                Category &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+
+                                <li id="Zone6_type_major"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('6','category','Local Street'); updateNavBarWithFunctionName('Zone 6 Road Category : Local Street');">Local
+                                        Street</a>
+                                </li>
+                                <li id="Zone6_type_Collector"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('6','category','Collector'); updateNavBarWithFunctionName('Zone 6 Road Category : Collector');">Collector</a>
+                                </li>
+                                <li id="Zone6_type_Arterial"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('6','category','Arterial'); updateNavBarWithFunctionName('Zone 6 Road Category : Arterial');">Arterial</a>
+                                </li>
+                                <li id="Zone6_type_Sub Arterial"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('6','category','Subarterial'); updateNavBarWithFunctionName('Zone 6 Road Category : Sub Arterial');">Sub Arterial</a>
+                                </li>
+                           
+                            </ul>
+                        </li>
+                    
+                        <li>
+                            <a class="dropdown" id="Zone6_condition"
+                                onclick="Lucknow_Condition_cat('zone_no','6'); updateNavBarWithFunctionName('Zone 6 Condition wise Road ');">
+                                Road Condition &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Zone6_condition_good"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Condition('6','condition','Good'); updateNavBarWithFunctionName('Zone 6 Road Condition : Good ');">Good</a>
+                                </li>
+                                <li id="Zone6_condition_moderate"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Condition('6','condition','Moderate'); updateNavBarWithFunctionName('Zone 6 Road Condition : Moderate ');">Moderate</a>
+                                </li>
+                                <li id="Zone6_condition_poor"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Condition('6','condition','Poor'); updateNavBarWithFunctionName('Zone 6 Road Condition : Poor ');">Poor</a>
+                                </li>
+                           
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone6_material"
+                                onclick="Lucknow_Material_cat('zone_no','6'); updateNavBarWithFunctionName('Zone 6 Material wise Road ');">Road
+                                Material &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Zone6_material_bitumen"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('6','material','Bitumen'); updateNavBarWithFunctionName('Zone 6 Road Material : Bitumen ');">Bitumen</a>
+                                </li>
+                                <!-- <li id="Zone6_material_BOE"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('6','material','BOE'); updateNavBarWithFunctionName('Zone 6 Road Material :BOE ');">BOE</a>
+                                </li> -->
+                                <li id="Zone6_material_CC"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('6','material','CC'); updateNavBarWithFunctionName('Zone 6 Road Material :CC ');">CC</a>
+                                </li>
+                                <li id="Zone6_material_interlocking"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('6','material','Interlocking'); updateNavBarWithFunctionName('Zone 6 Road Material :Interlocking ');">Interlocking</a>
+                                </li>
+                                <li id="Zone6_material_kachcha"><a class="dropdown-item"   
+                                         onclick="Lucknow_Zone_Material('6','material','Kachcha'); updateNavBarWithFunctionName('Zone 6 Road Material :Kachcha ');">Kachcha</a>
+                                </li>
+                                <li id="Zone6_material_Stone"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('6','material','Stone'); updateNavBarWithFunctionName('Zone 6 Road Material : Stone ');">Stone</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone6_ownership"
+                                onclick="Lucknow_Ownership_cat('zone_no','6'); updateNavBarWithFunctionName('Zone 6 Ownership wise Road ');">Road
+                                Ownership &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                               
+                                <li id="Zone6_ownership_LNN"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('6','ownership','LNN'); updateNavBarWithFunctionName('Zone 6 Road Ownership : Lucknow Nagar Nigam');">Lucknow
+                                        Nagar Nigam
+                                    </a></li>
+
+                               
+                                <li id="Zone6_ownership_PWD"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('6','ownership','PWD'); updateNavBarWithFunctionName('Zone 6 Road Ownership : PWD');">PWD
+                                    </a></li>
+                                
+                                <li id="Zone6_ownership_Development Authority"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('6','ownership','Development Authority'); updateNavBarWithFunctionName('Zone 6 Road Ownership : Development Authority');">
+                                        Development Authority
+                                    </a></li>
+                               
+                                <li id="Zone6_ownership_DepartmentalRoad"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('6','ownership','Department Roads'); updateNavBarWithFunctionName('Zone 6 Road Ownership : Department Roads');">
+                                        Department Roads </a></li>
+                               
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="CUS"
+                                onclick="Lucknow_CUS_cat('zone_no','6'); updateNavBarWithFunctionName('Zone 6 Road CUS');">
+                                Road CUS &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu cus-list">
+                                 <li id="14th_Finance"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('6','cus','14th Finance'); updateNavBarWithFunctionName('Zone 6 Road CUS : 14th Finance');">14th
+                                        Finance</a>
+                                </li>
+                                <li id="15th_Finance"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('6','cus','15th Finance'); updateNavBarWithFunctionName('Zone 6 Road CUS : 15th Finance');">15th
+                                        Finance</a>
+                                </li>
+                                <li id="Nagar_Nigam_Nidhi"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('6','cus','Nagar Nigam Nidhi'); updateNavBarWithFunctionName('Zone 6 Road CUS : Nagar Nigam Nidhi');">Nagar
+                                        Nigam Nidhi</a>
+                                </li>
+                                <li id="PWD"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('6','cus','PWD'); updateNavBarWithFunctionName('Zone 6 Road CUS : PWD');">PWD</a>
+                                </li>
+                                <!-- <li id="Railway"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('6','cus','Railway'); updateNavBarWithFunctionName('Zone 6 Road CUS : Railway');">Railway</a>
+                                </li>
+                                <li id="LDA"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('6','cus','LDA'); updateNavBarWithFunctionName('Zone 6 Road CUS : LDA');">LDA</a>
+                                </li> -->
+                                <li id="NA"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('6','cus','NA'); updateNavBarWithFunctionName('Zone 6 Road CUS : NA');">NA</a>
+                                </li>
+                                <li id="Others"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('6','cus_class','Others'); updateNavBarWithFunctionName('Zone 6 Road CUS : Others');">Others</a>
+                                </li>
+
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li><a id="Zone7" class="dropdown"
+                        onclick="Lucknow_Zone_no('zone_no','7'); updateNavBarWithFunctionName('Zone 7 Zone Road ');">
+                        Zone 7 &raquo;</a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown" onclick="">Wards &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu ward-list">
+
+                                <li><a class="dropdown-item" id="Ward11"
+                                        onclick="Lucknow_Ward_no('ward_no','11'); updateNavBarWithFunctionName('Ward 11 Road ');">Ward
+                                        11</a></li>
+                                <li><a class="dropdown-item" id="Ward13"
+                                        onclick="Lucknow_Ward_no('ward_no','13'); updateNavBarWithFunctionName('Ward 13 Road ');">Ward
+                                        13</a></li>
+                                <li><a class="dropdown-item" id="Ward15"
+                                        onclick="Lucknow_Ward_no('ward_no','15'); updateNavBarWithFunctionName('Ward 15 Road ');">Ward
+                                        15</a></li>
+                                <li><a class="dropdown-item" id="Ward40"
+                                        onclick="Lucknow_Ward_no('ward_no','40'); updateNavBarWithFunctionName('Ward 40 Road ');">Ward
+                                        40</a></li>
+                                <li><a class="dropdown-item" id="Ward42"
+                                        onclick="Lucknow_Ward_no('ward_no','42'); updateNavBarWithFunctionName('Ward 42 Road ');">Ward
+                                        42</a></li>
+                                <li><a class="dropdown-item" id="Ward43"
+                                        onclick="Lucknow_Ward_no('ward_no','43'); updateNavBarWithFunctionName('Ward 43 Road ');">Ward
+                                        43</a></li>
+                                <li><a class="dropdown-item" id="Ward51"
+                                        onclick="Lucknow_Ward_no('ward_no','51'); updateNavBarWithFunctionName('Ward 51 Road ');">Ward
+                                        51</a></li>
+                                <li><a class="dropdown-item" id="Ward67"
+                                        onclick="Lucknow_Ward_no('ward_no','67'); updateNavBarWithFunctionName('Ward 67 Road ');">Ward
+                                        67</a></li>
+                                <li><a class="dropdown-item" id="Ward68"
+                                        onclick="Lucknow_Ward_no('ward_no','68'); updateNavBarWithFunctionName('Ward 68 Road ');">Ward
+                                        68</a></li>
+                                <li><a class="dropdown-item" id="Ward72"
+                                        onclick="Lucknow_Ward_no('ward_no','72'); updateNavBarWithFunctionName('Ward 72 Road ');">Ward
+                                        72</a></li>
+                                <li><a class="dropdown-item" id="Ward77"
+                                        onclick="Lucknow_Ward_no('ward_no','77'); updateNavBarWithFunctionName('Ward 77 Road ');">Ward
+                                        77</a></li>
+                                <li><a class="dropdown-item" id="Ward80"
+                                        onclick="Lucknow_Ward_no('ward_no','80'); updateNavBarWithFunctionName('Ward 80 Road ');">Ward
+                                        80</a></li>
+                                <li><a class="dropdown-item" id="Ward86"
+                                        onclick="Lucknow_Ward_no('ward_no','86'); updateNavBarWithFunctionName('Ward 86 Road ');">Ward
+                                        86</a></li>
+                                <li><a class="dropdown-item" id="Ward92"
+                                        onclick="Lucknow_Ward_no('ward_no','92'); updateNavBarWithFunctionName('Ward 92 Road ');">Ward
+                                        92</a></li>
+                                <li><a class="dropdown-item" id="Ward96"
+                                        onclick="Lucknow_Ward_no('ward_no','96'); updateNavBarWithFunctionName('Ward 96 Road ');">Ward
+                                        96</a></li>
+
+                            </ul>
+                        </li>
+
+                         <li>
+                            <a class="dropdown" id="AyodhayaDham_type"
+                                onclick="Lucknow_TypeSub_cat('zone_no','7'); updateNavBarWithFunctionName('Zone 7 Category wise Road  ');">Road
+                                Category &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+
+                                <li id="Zone7_type_major"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('7','category','Local Street'); updateNavBarWithFunctionName('Zone 7 Road Category : Local Street');">Local
+                                        Street</a>
+                                </li>
+                                <li id="Zone7_type_Collector"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('7','category','Collector'); updateNavBarWithFunctionName('Zone 7 Road Category : Collector');">Collector</a>
+                                </li>
+                                <li id="Zone7_type_Arterial"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('7','category','Arterial'); updateNavBarWithFunctionName('Zone 7 Road Category : Arterial');">Arterial</a>
+                                </li>
+                                <li id="Zone7_type_Sub Arterial"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('7','category','Subarterial'); updateNavBarWithFunctionName('Zone 7 Road Category : Sub Arterial');">Sub Arterial</a>
+                                </li>
+                            
+                            </ul>
+                        </li>
+                       
+                        <li>
+                            <a class="dropdown" id="Zone7_condition"
+                                onclick="Lucknow_Condition_cat('zone_no','7'); updateNavBarWithFunctionName('Zone 7 Condition wise Road ');">
+                                Road Condition &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Zone7_condition_good"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Condition('7','condition','Good'); updateNavBarWithFunctionName('Zone 7 Road Condition : Good ');">Good</a>
+                                </li>
+                                <li id="Zone7_condition_moderate"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Condition('7','condition','Moderate'); updateNavBarWithFunctionName('Zone 7 Road Condition : Moderate ');">Moderate</a>
+                                </li>
+                                <li id="Zone7_condition_poor"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Condition('7','condition','Poor'); updateNavBarWithFunctionName('Zone 7 Road Condition : Poor ');">Poor</a>
+                                </li>
+                        
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone7_material"
+                                onclick="Lucknow_Material_cat('zone_no','7'); updateNavBarWithFunctionName('Zone 7 Material wise Road ');">Road
+                                Material &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu ">
+                                <li id="Zone7_material_bitumen"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('7','material','Bitumen'); updateNavBarWithFunctionName('Zone 7 Road Material : Bitumen ');">Bitumen</a>
+                                </li>
+                                <li id="Zone7_material_BOE"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('7','material','BOE'); updateNavBarWithFunctionName('Zone 7 Road Material :BOE ');">BOE</a>
+                                </li>
+                                <li id="Zone7_material_CC"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('7','material','CC'); updateNavBarWithFunctionName('Zone 7 Road Material :CC ');">CC</a>
+                                </li>
+                                <li id="Zone7_material_interlocking"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('7','material','Interlocking'); updateNavBarWithFunctionName('Zone 7 Road Material :Interlocking ');">Interlocking</a>
+                                </li>
+                                <li id="Zone7_material_kachcha"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('7','material','Kachcha'); updateNavBarWithFunctionName('Zone 7 Road Material :Kachcha ');">Kachcha</a>
+                                </li>
+                               
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone7_ownership"
+                                onclick="Lucknow_Ownership_cat('zone_no','7'); updateNavBarWithFunctionName('Zone 7 Ownership wise Road ');">Road
+                                Ownership &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu cus-list1">
+                                <li id="Zone7_ownership_NHAI"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('7','ownership','NHAI'); updateNavBarWithFunctionName('Zone 7 Road Ownership : National Highways Authority of India');">NHAI
+                                    </a></li>
+                                <li id="Zone7_ownership_NNA"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('7','ownership','LNN'); updateNavBarWithFunctionName('Zone 7 Road Ownership : Lucknow Nagar Nigam');">Lucknow
+                                        Nagar Nigam
+                                    </a></li>
+
+                                <li id="Zone7_ownership_PrivateRoad"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('7','ownership','Private Road'); updateNavBarWithFunctionName('Zone 7 Road Ownership : Private Road');">Private
+                                        Road</a>
+                                </li>
+                                <li id="Zone7_ownership_PWD"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('7','ownership','PWD'); updateNavBarWithFunctionName('Zone 7 Road Ownership : PWD');">PWD
+                                    </a></li>
+                              
+                                <li id="Zone7_ownership_DepartmentalRoad"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('7','ownership','Department Roads'); updateNavBarWithFunctionName('Zone 7 Road Ownership : Department Roads');">
+                                        Department Roads </a></li>
+                                <li id="Zone7_ownership_InstitutionalRoad"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('7','ownership','Institutional Road'); updateNavBarWithFunctionName('Zone 7 Road Ownership : Institutional Road');">
+                                        Institutional Road </a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="CUS"
+                                onclick="Lucknow_CUS_cat('zone_no','7'); updateNavBarWithFunctionName('Zone 7 Road CUS');">
+                                Road CUS &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu cus-list">
+                              
+                                <li id="14th_Finance"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('7','cus','14th Finance'); updateNavBarWithFunctionName('Zone 7 Road CUS : 14th Finance');">14th
+                                        Finance</a>
+                                </li>
+                                <li id="15th_Finance"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('7','cus','15th Finance'); updateNavBarWithFunctionName('Zone 7 Road CUS : 15th Finance');">15th
+                                        Finance</a>
+                                </li>
+                                <li id="Nagar_Nigam_Nidhi"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('7','cus','Nagar Nigam Nidhi'); updateNavBarWithFunctionName('Zone 7 Road CUS : Nagar Nigam Nidhi');">Nagar
+                                        Nigam Nidhi</a>
+                                </li>
+                                <li id="PWD"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('7','cus','PWD'); updateNavBarWithFunctionName('Zone 7 Road CUS : PWD');">PWD</a>
+                                </li>
+                                <!-- <li id="Railway"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('7','cus','Railway'); updateNavBarWithFunctionName('Zone 7 Road CUS : Railway');">Railway</a>
+                                </li>
+                                <li id="LDA"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('7','cus','LDA'); updateNavBarWithFunctionName('Zone 7 Road CUS : LDA');">LDA</a>
+                                </li> -->
+                                <li id="NA"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('7','cus','NA'); updateNavBarWithFunctionName('Zone 7 Road CUS : NA');">NA</a>
+                                </li>
+                                <li id="Others"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('7','cus_class','Others'); updateNavBarWithFunctionName('Zone 7 Road CUS : Others');">Others</a>
+                                </li>
+
+
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li><a id="Zone8" class="dropdown"
+                        onclick="Lucknow_Zone_no('zone_no','8'); updateNavBarWithFunctionName('Zone 8 Road ');">
+                        Zone 8 &raquo;</a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown" onclick="">Wards &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu ward-list">
+
+                                <li><a class="dropdown-item" id="Ward1"
+                                        onclick="Lucknow_Ward_no('ward_no','1'); updateNavBarWithFunctionName('Ward 1 Road ');">Ward
+                                        1</a></li>
+                                <li><a class="dropdown-item" id="Ward2"
+                                        onclick="Lucknow_Ward_no('ward_no','2'); updateNavBarWithFunctionName('Ward 2 Road ');">Ward
+                                        2</a></li>
+                                <li><a class="dropdown-item" id="Ward3"
+                                        onclick="Lucknow_Ward_no('ward_no','3'); updateNavBarWithFunctionName('Ward 3 Road ');">Ward
+                                        3</a></li>
+                                <li><a class="dropdown-item" id="Ward4"
+                                        onclick="Lucknow_Ward_no('ward_no','4'); updateNavBarWithFunctionName('Ward 4 Road ');">Ward
+                                        4</a></li>
+                                <li><a class="dropdown-item" id="Ward5"
+                                        onclick="Lucknow_Ward_no('ward_no','5'); updateNavBarWithFunctionName('Ward 5 Road ');">Ward
+                                        5</a></li>
+                                <li><a class="dropdown-item" id="Ward6"
+                                        onclick="Lucknow_Ward_no('ward_no','6'); updateNavBarWithFunctionName('Ward 6 Road ');">Ward
+                                        6</a></li>
+                                <li><a class="dropdown-item" id="Ward19"
+                                        onclick="Lucknow_Ward_no('ward_no','19'); updateNavBarWithFunctionName('Ward 19 Road ');">Ward
+                                        19</a></li>
+                                <li><a class="dropdown-item" id="Ward23"
+                                        onclick="Lucknow_Ward_no('ward_no','23'); updateNavBarWithFunctionName('Ward 23 Road ');">Ward
+                                        23</a></li>
+                                <li><a class="dropdown-item" id="Ward29"
+                                        onclick="Lucknow_Ward_no('ward_no','29'); updateNavBarWithFunctionName('Ward 29 Road ');">Ward
+                                        29</a></li>
+                                <li><a class="dropdown-item" id="Ward30"
+                                        onclick="Lucknow_Ward_no('ward_no','30'); updateNavBarWithFunctionName('Ward 30 Road ');">Ward
+                                        30</a></li>
+                                <li><a class="dropdown-item" id="Ward35"
+                                        onclick="Lucknow_Ward_no('ward_no','35'); updateNavBarWithFunctionName('Ward 35 Road ');">Ward
+                                        35</a></li>
+                                <li><a class="dropdown-item" id="Ward54"
+                                        onclick="Lucknow_Ward_no('ward_no','54'); updateNavBarWithFunctionName('Ward 54 Road ');">Ward
+                                        54</a></li>
+                                <li><a class="dropdown-item" id="Ward60"
+                                        onclick="Lucknow_Ward_no('ward_no','60'); updateNavBarWithFunctionName('Ward 60 Road ');">Ward
+                                        60</a></li>
+                                <li><a class="dropdown-item" id="Ward64"
+                                        onclick="Lucknow_Ward_no('ward_no','64'); updateNavBarWithFunctionName('Ward 64 Road ');">Ward
+                                        64</a></li>
+                                <li><a class="dropdown-item" id="Ward92"
+                                        onclick="Lucknow_Ward_no('ward_no','92'); updateNavBarWithFunctionName('Ward 92 Road ');">Ward
+                                        92</a></li>
+                            </ul>
+                        </li>
+
+                         <li>
+                            <a class="dropdown" id="AyodhayaDham_type"
+                                onclick="Lucknow_TypeSub_cat('zone_no','8'); updateNavBarWithFunctionName('Zone 8 Category wise Road  ');">Road
+                                Category &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+
+                                <li id="Zone8_type_major"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('8','category','Local Street'); updateNavBarWithFunctionName('Zone 8 Road Category : Local Street');">Local
+                                        Street</a>
+                                </li>
+                                <li id="Zone8_type_Collector"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('8','category','Collector'); updateNavBarWithFunctionName('Zone 8 Road Category : Collector');">Collector</a>
+                                </li>
+                                <li id="Zone8_type_Arterial"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('8','category','Arterial'); updateNavBarWithFunctionName('Zone 8 Road Category : Arterial');">Arterial</a>
+                                </li>
+                                <li id="Zone8_type_Sub Arterial"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_TypeSub('8','category','Subarterial'); updateNavBarWithFunctionName('Zone 8 Road Category : Sub Arterial');">Sub Arterial</a>
+                                </li>
+                     
+                            </ul>
+                        </li>
+                     
+                        <li>
+                            <a class="dropdown" id="Zone8_condition"
+                                onclick="Lucknow_Condition_cat('zone_no','8'); updateNavBarWithFunctionName('Zone 8 Condition wise Road ');">
+                                Road Condition &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu">
+                                <li id="Zone8_condition_good"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Condition('8','condition','Good'); updateNavBarWithFunctionName('Zone 8 Road Condition : Good ');">Good</a>
+                                </li>
+                                <li id="Zone8_condition_moderate"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Condition('8','condition','Moderate'); updateNavBarWithFunctionName('Zone 8 Road Condition : Moderate ');">Moderate</a>
+                                </li>
+                                <li id="Zone8_condition_poor"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Condition('8','condition','Poor'); updateNavBarWithFunctionName('Zone 8 Road Condition : Poor ');">Poor</a>
+                                </li>
+
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone8_material"
+                                onclick="Lucknow_Material_cat('zone_no','8'); updateNavBarWithFunctionName('Zone 8 Material wise Road ');">Road
+                                Material &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu cus-list1">
+                                <li id="Zone8_material_bitumen"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('8','material','Bitumen'); updateNavBarWithFunctionName('Zone 8 Road Material : Bitumen ');">Bitumen</a>
+                                </li>
+                                <li id="Zone8_material_BOE"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('8','material','BOE'); updateNavBarWithFunctionName('Zone 8 Road Material :BOE ');">BOE</a>
+                                </li>
+                                <li id="Zone8_material_CC"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('8','material','CC'); updateNavBarWithFunctionName('Zone 8 Road Material :CC ');">CC</a>
+                                </li>
+                                <li id="Zone8_material_interlocking"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('8','material','Interlocking'); updateNavBarWithFunctionName('Zone 8 Road Material :Interlocking ');">Interlocking</a>
+                                </li>
+                                <li id="Zone8_material_kachcha"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Material('8','material','Kachcha'); updateNavBarWithFunctionName('Zone 8 Road Material :Kachcha ');">Kachcha</a>
+                                </li>
+                              
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="Zone8_ownership"
+                                onclick="Lucknow_Ownership_cat('zone_no','8'); updateNavBarWithFunctionName('Zone 8 Ownership wise Road ');">Road
+                                Ownership &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu cus-list">
+                                <li id="Zone8_ownership_NHAI"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('8','ownership','NHAI'); updateNavBarWithFunctionName('Zone 8 Road Ownership : National Highways Authority of India');">NHAI
+                                    </a></li>
+                                <li id="Zone8_ownership_NNA"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('8','ownership','LNN'); updateNavBarWithFunctionName('Zone 8 Road Ownership : Lucknow Nagar Nigam');">Lucknow
+                                        Nagar Nigam
+                                    </a></li>
+
+                                <li id="Zone8_ownership_PrivateRoad"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('8','ownership','Private Road'); updateNavBarWithFunctionName('Zone 8 Road Ownership : Private Road');">Private
+                                        Road</a>
+                                </li>
+                                <li id="Zone8_ownership_PWD"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('8','ownership','PWD'); updateNavBarWithFunctionName('Zone 8 Road Ownership : PWD');">PWD
+                                    </a></li>
+                                <li id="Zone8_ownership_Railway"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('8','ownership','Railway'); updateNavBarWithFunctionName('Zone 8 Road Ownership : Railway');">
+                                        Railway </a></li>
+                                <li id="Zone8_ownership_Development Authority"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('8','ownership','Development Authority'); updateNavBarWithFunctionName('Zone 8 Road Ownership : Development Authority');">
+                                        Development Authority
+                                    </a></li>
+                                <li id="Zone8_ownership_Defence"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('8','ownership','Defence'); updateNavBarWithFunctionName('Zone 8 Road Ownership : Defence');">
+                                        Defence </a></li>
+                               
+                                <li id="Zone8_ownership_DepartmentalRoad"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('8','ownership','Department Roads'); updateNavBarWithFunctionName('Zone 8 Road Ownership : Department Roads');">
+                                        Department Roads </a></li>
+                                <li id="Zone8_ownership_InstitutionalRoad"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_Ownership('8','ownership','Institutional Road'); updateNavBarWithFunctionName('Zone 8 Road Ownership : Institutional Road');">
+                                        Institutional Road </a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown" id="CUS"
+                                onclick="Lucknow_CUS_cat('zone_no','8'); updateNavBarWithFunctionName('Zone 8 Road CUS');">
+                                Road CUS &raquo;</a>
+                            <ul class="dropdown-menu dropdown-submenu cus-list">
+                                   <li id="14th_Finance"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('8','cus','14th Finance'); updateNavBarWithFunctionName('Zone 8 Road CUS : 14th Finance');">14th
+                                        Finance</a>
+                                </li>
+                                <li id="15th_Finance"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('8','cus','15th Finance'); updateNavBarWithFunctionName('Zone 8 Road CUS : 15th Finance');">15th
+                                        Finance</a>
+                                </li>
+                                <li id="Nagar_Nigam_Nidhi"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('8','cus','Nagar Nigam Nidhi'); updateNavBarWithFunctionName('Zone 8 Road CUS : Nagar Nigam Nidhi');">Nagar
+                                        Nigam Nidhi</a>
+                                </li>
+                                <li id="PWD"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('8','cus','PWD'); updateNavBarWithFunctionName('Zone 8 Road CUS : PWD');">PWD</a>
+                                </li>
+                                <!-- <li id="Railway"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('8','cus','Railway'); updateNavBarWithFunctionName('Zone 8 Road CUS : Railway');">Railway</a>
+                                </li> -->
+                                <li id="LDA"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('8','cus','LDA'); updateNavBarWithFunctionName('Zone 8 Road CUS : LDA');">LDA</a>
+                                </li>
+                                <li id="NA"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('8','cus','NA'); updateNavBarWithFunctionName('Zone 8 Road CUS : NA');">NA</a>
+                                </li>
+                                <li id="Others"><a class="dropdown-item"
+                                        onclick="Lucknow_Zone_CUS('8','cus_class','Others'); updateNavBarWithFunctionName('Zone 8 Road CUS : Others');">Others</a>
+                                </li>
+
+                                
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <!-------------------- zone wise road filter end -------------------------->
+
+        <!-----------------Legend btn code--------------->
+        <div class="legend-tab">
+            <!-- <button id=" ">Show Legend</button> -->
+            <div id="live_legend" style="display: none;">
+                <h6>Legend</h6>
+            </div>
+
+			<div id="sewage-legend"
+			     style="display:none; padding:8px; background:#fff; border:1px solid #ccc;">
+			  
+			  <div id="sewage-legend-title"
+			       style="font-weight:bold; margin-bottom:6px; color:#0a4a7a;">
+			    <!-- dynamic text -->
+			  </div>
+
+			  <img id="sewage-legend-img"
+			       style="max-width:220px;">
+			</div>
+
+
+            <div id="Priority_legend" Class="Legend_panel">
+                <h6>Legend</h6>
+                <ul>
+                    <li><span
+                            style="background-color: #EB5406; width: 20px; height: 2px; display: inline-block;"></span>
+                        First Priority</li>
+                    <li><span
+                            style="background-color: #00FF00; width: 20px; height: 2px; display: inline-block;"></span>
+                        Second Priority</li>
+                    <li><span
+                            style="background-color: #FFC300; width: 20px; height: 2px; display: inline-block;"></span>
+                        Not Eligible
+                    <li>
+                        <!-- Add more legend items as needed -->
+                </ul>
+            </div>
+            <div id="type_legend" Class="Legend_panel">
+                <h6>Legend By Type</h6>
+                <ul>
+                    <li><span
+                            style="background-color: #0000ff; width: 20px; height: 2px; display: inline-block;"></span>
+                        Major</li>
+                    <li><span
+                            style="background-color: #e2e832; width: 20px; height: 2px; display: inline-block;"></span>
+                        Minor</li>
+                    <!-- <li><span style="background-color: #32e1e3; width: 20px; height: 2px; display: inline-block;"></span>
+                Service Road</li>
+            
+                <li><span style="background-color: #ff00ff; width: 20px; height: 2px; display: inline-block;"></span>
+                    NA</li> -->
+
+                    <!-- Add more legend items as needed -->
+                </ul>
+            </div>
+            <div id="Condition_legend" Class="Legend_panel">
+                <h6>Legend By Condition</h6>
+                <ul>
+                    <li><span
+                            style="background-color: #71DC7F; width: 20px; height: 2px; display: inline-block;"></span>
+                        Good Road</li>
+                    <li><span
+                            style="background-color: #E0E31A; width: 20px; height: 2px; display: inline-block;"></span>
+                        Moderate Road</li>
+                    <li><span
+                            style="background-color: #EC3B20; width: 20px; height: 2px; display: inline-block;"></span>
+                        Poor Road</li>
+
+                   
+                    <!-- Add more legend items as needed -->
+                </ul>
+            </div>
+            <div id="CUS_legend" Class="Legend_panel">
+                <h6>Legend By CUS</h6>
+                <ul>
+                    <li><span
+                            style="background-color: #d61739; width: 20px; height: 2px; display: inline-block;"></span>
+                        14th Finance</li>
+                    <li><span
+                            style="background-color: #ea84aa; width: 20px; height: 2px; display: inline-block;"></span>
+                        15th Finance</li>
+                    <li><span
+                            style="background-color: #4ce2d9; width: 20px; height: 2px; display: inline-block;"></span>
+                        Nagar Nigam Nidhi</li>
+
+ <li><span
+                            style="background-color: #69E70F; width: 20px; height: 2px; display: inline-block;"></span>
+                        PWD</li>
+                         <li><span
+                            style="background-color: #dfee2a; width: 20px; height: 2px; display: inline-block;"></span>
+                        Railway</li>
+
+                       <!--  <li><span
+                            style="background-color: #d4b85a; width: 20px; height: 2px; display: inline-block;"></span>
+                        DUDA</li>-->
+                       <!--  <li><span
+                            style="background-color: #85d55fff; width: 20px; height: 2px; display: inline-block;"></span>
+                        Private Roads</li>-->
+                         <li><span
+                            style="background-color: #73e88e; width: 20px; height: 2px; display: inline-block;"></span>
+                        LDA</li>
+                         <li><span
+                            style="background-color: #e5a8d4; width: 20px; height: 2px; display: inline-block;"></span>
+                        NA</li>
+
+                    <li><span
+                            style="background-color: #831042; width: 20px; height: 2px; display: inline-block;"></span>
+                        Others</li>
+
+                    <!-- Add more legend items as needed -->
+                </ul>
+            </div>
+            <div id="Material_legend" Class="Legend_panel">
+                <h6>Legend By Material</h6>
+				<ul>
+					<li><span style="background-color:#9E1313; width: 20px; height: 2px; display: inline-block;"></span>
+						Bitumen Road</li>
+					<li><span style="background-color: #1AD7B0; width: 20px; height: 2px; display: inline-block;"></span>
+						CC Road</li>
+					<li><span style="background-color: #2392ED; width: 20px; height: 2px; display: inline-block;"></span>
+						Interlocking Road</li>
+				
+					<li><span style="background-color: #6036D0; width: 20px; height: 2px; display: inline-block;"></span>
+						Kachcha Road</li>
+					<li><span style="background-color: #DA6076; width: 20px; height: 2px; display: inline-block;"></span>
+						BOE Road</li>
+					<li><span style="background-color: #e5a8d4; width: 20px; height: 2px; display: inline-block;"></span>
+						N/A</li>
+					<!-- <li><span style="background-color: rgb(209, 216, 149); width: 20px; height: 2px; display: inline-block;"></span>
+																                               NA</li> -->
+					<!-- Add more legend items as needed -->
+				</ul>
+            </div>
+            <div id="Ownership_legend" Class="Legend_panel">
+                <h6>Legend By Ownership</h6>
+				<ul>
+					<li><span style="background-color: #2F5EEA; width: 20px; height: 2px; display: inline-block;"></span>
+						NHAI</li>
+					<li><span style="background-color: #23E7E4; width: 20px; height: 2px; display: inline-block;"></span>
+						LNN</li>
+					<li><span style="background-color: #69E70F; width: 20px; height: 2px; display: inline-block;"></span>
+						PWD</li>
+					<li><span style="background-color: #B91B1E; width: 20px; height: 2px; display: inline-block;"></span>
+						Private Roads</li>
+				
+					<li><span style="background-color: #dfee2a; width: 20px; height: 2px; display: inline-block;"></span>
+						Railway </li>
+				
+					<li><span style="background-color: #E58F2D; width: 20px; height: 2px; display: inline-block;"></span>
+						Development Authority</li>
+					<li><span style="background-color: #EEC82E; width: 20px; height: 2px; display: inline-block;"></span>
+						Defence</li>
+					<li><span style="background-color: #8D139B; width: 20px; height: 2px; display: inline-block;"></span>
+						Department Roads</li>
+					<li><span style="background-color: #168DE7; width: 20px; height: 2px; display: inline-block;"></span>
+						Institutional Roads</li>
+				
+					<!-- Add more legend items as needed -->
+				</ul>
+            </div>
+            <div id="RoadCategory_legend" Class="Legend_panel">
+                <h6>Legend By Road Category</h6>
+				<ul>
+					<li><span style="background-color: #14cee3; width: 20px; height: 2px; display: inline-block;"></span>
+						Local Street</li>
+					<li><span style="background-color: #e63dee; width: 20px; height: 2px; display: inline-block;"></span>
+						Collector</li>
+					<li><span style="background-color: #ec1248; width: 20px; height: 2px; display: inline-block;"></span>
+						Expressway</li>
+					<li><span style="background-color: #83e45c; width: 20px; height: 2px; display: inline-block;"></span>
+						Sub Arterial</li>
+					<li><span style="background-color: #e1ca4c; width: 20px; height: 2px; display: inline-block;"></span>
+						Arterial</li>
+				
+					<!-- Add more legend items as needed -->
+				</ul>
+            </div>
+        </div>
+
+		
+		
+		
+		
+		
+		
+		
+		
+        <!----------------- Legend btn code end --------------->
+
+        <div id="Scoreing_tableContainer">
+            <nav class="feature_nav">
+				<a >Feature Name - </a>
+				                <a id="featureName" class="feature_name1"></a>
+                <div style="display: flex; align-items: center; margin-left: auto;">
+                    <!-- <i class="fas fa-window-minimize" onclick="minimize1()" style="margin-right: 10px;color: rgb(0, 0, 0);"></i>
+                    <i class="fas fa-window-maximize" onclick="maximize1()" style="margin-right: 10px;color: rgb(0, 0, 0);"></i>
+                   -->
+                    <span class="table-cancel-btn1" style="color: rgb(0, 0, 0);">
+                        <i id="cancelbtn_table" class="fas fa-times cancel-btn"></i>
+                    </span>
+                </div>
+            </nav>
+            <table id="Scoreing_dataTable">
+                <thead>
+                    <tr>
+                        <th style="width:150px;"> GIS Id </th>
+						<th style="width:150px;"> Road Id </th>
+                        <th style="width:180px;"> Zone No. </th>
+                        <!-- <th> Zone Name </th> -->
+                        <th style="width:180px;"> Ward No </th>
+
+                        <th style="width:180px;"> Road Name </th>
+                        <th style="width:180px;"> ROW Meter </th>
+                        <th style="width:180px;"> Length (km) </th>
+                        <th style="width:180px;"> Condition </th>
+                        <th> Total Score </th>
+                        <!-- <th> Score Percentage</th> -->
+                        <th> Priority </th>
+                    </tr>
+                </thead>
+                <tbody id="dataBody_Scoring">
+
+                </tbody>
+            </table>
+        </div>
+
+        <!--------spping boot live Road Table data getting--->
+
+        
+
+        <!--------------------------show table on click table summary data---------->
+        <!--------spping boot live Road Table data getting----->
+		<div id="tableContainer_summary" class="tablediv">
+		    <!-- Navigation Bar -->
+		    <nav class="feature_nav">
+		        <a >Feature Name - </a>
+		        <a id="featureName" class="feature_name1"></a>
+		        <div style="display: flex; align-items: center; margin-left: auto;">
+					<div  class="pagination-bar" >
+											<!--<div  class="pagination-bar" >  -->
+												 <span id="tableIndexInfo" class="pagination-info"></span> 
+												 <button class="page-btn" onclick="prevPage()">‹ Prev</button> 
+												 <button class="page-btn" onclick="nextPage()">Next ›</button>
+					<div class="download-wrapper">
+					                       <i class="fa-solid fa-print" id="downloadBtn"
+					                           style="margin-right: 10px; color: rgb(0, 0, 0); cursor: pointer;"></i>
+
+					                       <div id="downloadMenu" class="download-menu hidden">
+					                           <div data-type="excel">📊 Excel</div>
+					                           <div data-type="pdf">📄 PDF</div>
+					                           <div data-type="kml">🌍 KML</div>
+					                           <div data-type="print">🗺️ Print Map</div>
+					                       </div>
+					                   </div>
+					<!--<i class="fa-solid fa-print" style="margin-right: 10px;color: rgb(0, 0, 0);"></i>  -->
+
+		            <i class="fas fa-window-minimize" onclick="minimize1()"
+		                style="margin-right: 10px;color: rgb(0, 0, 0);"></i>
+		            <i class="fas fa-window-maximize" onclick="maximize1()"
+		                style="margin-right: 10px;color: rgb(0, 0, 0);"></i>
+		            <span class="table-cancel-btn1" style="color: rgb(0, 0, 0);">
+		                <i id="cancelbtn_table" class="fas fa-times cancel-btn"></i>
+		            </span>
+		        </div>
+		    </nav>
+            <table id="dataTable_summary">
+                <thead>
+                    <tr>
+                        <th> Gis Id </th>
+						<th> Road Id </th>
+                        <th> Zone No </th>
+                        <th> Zone Name </th>
+                        <th> Ward No </th>
+                        <th> Ward Name </th>
+                        <th> Ownership </th>
+                        <!-- <th> Type </th> -->
+                        <th> Road Category </th>
+                        <th> Road Name </th>
+                        <th> Row (meter) </th>
+                        <th> Row Class </th>
+                        <th> Carriage Width </th>
+                        <th> Material </th>
+                        <th> Length (km) </th>
+                        <th> Condition </th>
+                        <th> Year Of Construction/Relaying </th>
+                        <th> CUS &nbsp;&nbsp;
+                           
+                        </th>
+                    </tr>
+                </thead>
+                <tbody id="dataBody_summary">
+
+                </tbody>
+            </table>
+			<!--<div id="progressLabel" style="text-align:center; color:white; padding:6px; font-weight:bold;">
+			</div> -->
+        </div>
+        <!----------------------Road Age Table----------------->
+
+      
+        <!--------wms & wfs Road Table data getting layer----->
+        <div id="tableContainer_summaryfilter">
+            <nav class="feature_nav">
+                <a>Filter Data According to zone
+                    and Column </a>
+                <a id="featureName" ></a>
+                <div style="display: flex; align-items: center; margin-left: auto;">
+                    <i class="fas fa-window-minimize" onclick="minimize1()"
+                        style="margin-right: 10px;color: rgb(0, 0, 0);"></i>
+                    <i class="fas fa-window-maximize" onclick="maximize1()"
+                        style="margin-right: 10px;color: rgb(0, 0, 0);"></i>
+                    <span class="table-cancel-btn1" style="color: rgb(0, 0, 0);">
+                        <i id="cancelbtn_table" class="fas fa-times cancel-btn"></i>
+                    </span>
+                </div>
+            </nav>
+            <table id="dataTable_summaryfilter">
+                <thead>
+                    <tr>
+                        <th> Gis Id </th>
+						<th> Road Id </th>
+                        <th> Zone No
+                            <select class="zone-dropdown" style="overflow-y:scroll" id="zoneSelect"></select>
+                        </th>
+                        <th> Zone Name </th>
+                        <th> Ward No
+                            <select class="ward-dropdown" style="overflow-y:scroll" id="wardSelect"></select>
+                            </select>
+                        </th>
+                        <th> Ward Name </th>
+                        <th> Ownership
+                            <select class="ownership-dropdown">
+                                <option value="">Ownership</option>
+                                <option value="LNN">LNN</option>
+                                <option value="Private Roads">PVT</option>
+                                <option value="NHAI">NHAI</option>
+                                <option value="PWD">PWD</option>
+                                <option value="Railway">Railway</option>
+                                <option value="Development Authority">Development Authority</option>
+                                <option value="Defence">Defence</option>
+                                <option value="Department Roads">Department Roads</option>
+                                <option value="Institutional Road">Institutional Road</option>
+                                <!-- Add more ownership options here -->
+                            </select>
+                        </th>
+                      
+						<th> Road Category
+						                            <select class="category-dropdown">
+						                                <option value="">Category</option>
+						                                <option value="Local Street">Local Street </option>
+						                                <option value="Collector">Collector</option>
+						                                <option value="Arterial">Arterial</option>
+						                                <option value="Sub Arterial">Sub Arterial</option>
+						                            </select>
+						                        </th>
+                        <th> Road Name </th>
+                        <th> Row (meter) </th>
+                        <th> Row Class </th>
+                        <th> carriage Width </th>
+                        <th> Material
+                            <select class="material-dropdown">
+                                <option value="">Material</option>
+                                <option value="Kachcha">Kachcha</option>
+                                <option value="Bitumen">Bitumen</option>
+                                <option value="CC">CC (Concrete)</option>
+                                <option value="Interlocking">Interlocking</option>
+                                <option value="BOE">BOE</option>
+                                <option value="Stone">Stone</option>
+                            </select>
+                        </th>
+                        <th> Length (km) </th>
+                        <th> Condition
+                            <select class="condition-dropdown">
+                        <option value="">Condition</option>
+                        <option value="Good">Good</option>
+                        <option value="Poor">Poor</option>
+                        <option value="Moderate">Moderate</option>
+                       
+                    </select>   
+                        </th>
+                        <th> Year Of Construction/Relaying </th>
+                        <th> CUS &nbsp;&nbsp;
+                           
+                        </th>
+                    </tr>
+                </thead>
+                <tbody id="dataBody_summaryfilter">
+                </tbody>
+            </table>
+        </div>
+
+
+
+        <!------------------------ live table end --------------------->
+        <!-- Your amenities popup content -->
+      <div id="popup" class="ol-popup"></div>
+
+
+        <!-- popup for park polygon  -->
+        <div id="popup_1" class="popup_1"></div>
+
+  
+
+        <!---------------------------- update road data form------------------------>
+
+        <!------------------------- summary table start ------------------->
+        <div class="table_summary" id="summary-table">
+            <div class="topnav" id="topnav">
+                <div class="nav-links">
+                    <a href="#Summary" id="summary_id" onclick="navigateTo('Summary')">Summary</a>
+                    <!-- Zones Dropdown -->
+                    <div class="dropdown">
+                        <a href="#Zones" class="dropbtn">Zones</a>
+                        <div class="dropdown-content" id="zonesDropdown">
+                            <!-- Dropdown content will be dynamically inserted here -->
+
+                        </div>
+                    </div>
+                    <div class="dropdown">
+                        <a href="#Wards" class="dropbtn">Wards</a>
+                        <div class="dropdown-content" id="zonesDropdownwards">
+                            <!-- Dropdown content will be dynamically inserted here -->
+
+                        </div>
+                    </div>
+                    
+                </div>
+                <div class="icons">
+                    <i class="fas fa-window-minimize" onclick="minimize()"></i>
+                    <i class="fas fa-window-maximize" onclick="maximize()"></i>
+                    <i class="fas fa-window-close" onclick="closeNav()"></i>
+                </div>
+            </div>
+            <div class="content-wrapper" id="content-wrapper">
+                <div id="content" class="card-container">
+                    <!-- Cards will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+
+        <!------------------------ summary table end --------------------->
+
+    </div>
+    <!--------- main-container section end -------------->
+
+    <!----------- footer section start ---------->
+    <div class="footer">
+        &copy; 2024 UP Remote Sensing Applications Centre. All rights reserved.
+    </div>
+    <!--------- footer section end ----------->
+    <script src="../config.js"></script>
+   <!-- <script src="../javascript/lucknow.js"></script>-->
+	<script src="../javascript/lucknow.js"></script>
+
+
+ <script>
+
+        function re_direct() {
+            window.location.href = "lko_analysis.html";
+        }
+
+    </script>
+</body>
+
+</html>

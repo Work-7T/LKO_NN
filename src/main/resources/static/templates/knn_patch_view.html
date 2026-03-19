@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Kanpur</title>
+
+	<!-- CSS libs -->
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v9.2.4/ol.css" integrity="sha384-PpyAaiUdY+s8ycCAmYsYkyq9cQgPWrtjtiv4/NzjY5FHo+7R5wdgdpqPAOl+No0J" crossorigin="anonymous">
+				<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+					        integrity="sha384-5e2ESR8Ycmos6g3gAKr1Jvwye8sW4U1u/cAKulfVJnkakCcMqhOudbtPnvJ+nbv7" crossorigin="anonymous">
+				<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js" integrity="sha384-d3UHjPdzJkZuk5H3qKYMLRyWLAQBJbby2yr2Q58hXXtAGF8RSNO9jpLDlKKPv5v3" crossorigin="anonymous"></script>
+
+
+				<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" integrity="sha384-OXVF05DQEe311p6ohU11NwlnX08FzMCsyoXzGOaL+83dKAb3qS17yZJxESl8YrJQ" crossorigin="anonymous">
+							
+				<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" integrity="sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw" crossorigin="anonymous"></script>
+							
+				<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
+
+				<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" integrity="sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H" crossorigin="anonymous"></script>
+				<!-- 1️⃣ jsPDF CORE (UMD build) -->
+				<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+				<!-- 2️⃣ jsPDF AutoTable plugin -->
+				<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
+
+	<!-- JS libs -->
+	<script src="/libs/bootstrap-5.1.3-dist/js/bootstrap.bundle.min.js"></script>
+	<script src="/libs/jquery.js"></script>
+	<script src="/libs/v6.13.0-dist/ol.js"></script>
+	<script src="/libs/ol-layerswitcher-master/dist/ol-layerswitcher.js"></script>
+	<script src="/libs/ol-geocoder/ol-geocoder.js"></script>
+	<script src="/libs/ol-popup/ol-popup.js"></script>
+	<script src="/libs/jquery-ui-1.12.1/jquery-ui.js"></script>
+
+
+
+	<!-- Favicon -->
+	<link rel="shortcut icon" type="image/x-icon" class="fabicon" href="../assets/icons/logo_tree.png" />
+
+	<!-- Your existing CSS -->
+	<link rel="stylesheet" href="../style/knn_chain2.css" />
+
+	<!-- NEW: production responsive layout CSS (add this file) -->
+	<link rel="stylesheet" href="../style/knn_chain_responsive.css" />
+</head>
+
+<body>
+
+	<div class="app-shell">
+
+		<!-- HEADER -->
+		<header class="header">
+			<div class="center-content">
+				<img src="../assets/logo/Kanpur_logo.jpg" class="logo" alt="Kanpur logo" />
+				<h2 class="title">Kanpur Nagar Nigam</h2>
+				<img src="../assets/logo/images.jpg" class="logo" alt="logo 2" />
+				<img src="../assets/logo/download.png" class="logo1" alt="logo 3" />
+				<!-- Logout Button -->
+				<div class="logout-container">
+					<button class="logout-button" id="logoutButton">
+						<i class="fas fa-sign-out-alt"></i>
+					</button>
+				</div>
+				<!-- Logout Button End -->
+				<button class="back-icon" title="Back">
+					<i class="fa fa-arrow-circle-left"></i>
+				</button>
+
+			</div>
+		</header>
+		<!--------------------Popup section start----------------->
+		<div id="projectPopup" class="project-popup">
+			  <div class="popup-header">
+				    <span>PROJECT DETAILS</span>
+				   <button id="projectMinBtn">_</button>
+				<button id="projectMaxBtn" class="hidden">⬜</button>
+				  
+			</div>
+
+			  <div id="projectPopupContent" class="popup-content"></div>
+		</div>
+		<!--------------------Patch Table section start----------------->
+		<div id="patchDataTable"></div>
+		<!--------------------Patch selector section start----------------->
+		<div id="patchSelector" class="patch-selector">
+			  <div class="patch-header">PATCH SELECT</div>
+			  <div id="patchList" class="patch-list"></div>
+		</div>
+		<!-- MAIN -->
+		<main class="app-main">
+			<div class="map-shell">
+
+				
+				<!-- MAP -->
+				<div id="map"></div>
+
+				<!-- SCALE BARS -->
+				<div id="scale_bar"></div>
+				<div id="scale_bar1"></div>
+
+
+				<!-- PREVIEW MODAL -->
+
+
+			</div>
+
+
+		</main>
+
+	</div>
+	<!-- FOOTER -->
+	<footer class="footer">
+		&copy; 2024 UP Remote Sensing Applications Centre. All rights reserved.
+	</footer>
+
+	</div>
+
+	<!-- Config + Page JS -->
+	<script src="../config.js"></script>
+	<script src="../javascript/knn_patch_view.js"></script>
+</body>
+
+</html>
